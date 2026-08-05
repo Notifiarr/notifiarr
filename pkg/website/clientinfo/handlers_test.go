@@ -22,6 +22,7 @@ func TestAppStatsForVersionInstanceMissingOrDisabled(t *testing.T) {
 		Radarr:   []apps.Radarr{{Name: "Films"}},
 		Readarr:  []apps.Readarr{{Name: "Books"}},
 		Sonarr:   []apps.Sonarr{{Name: "Shows"}, {Name: "Anime"}},
+		Sportarr: []apps.Sportarr{{Name: "Sports"}},
 		Prowlarr: []apps.Prowlarr{},
 	}}
 
@@ -43,6 +44,9 @@ func TestAppStatsForVersionInstanceMissingOrDisabled(t *testing.T) {
 		{app: "sonarr", instance: 2, name: "Anime", err: disabled},
 		{app: "sonarr", instance: 0, err: missing},
 		{app: "sonarr", instance: 3, err: missing},
+		{app: "sportarr", instance: 1, name: "Sports", err: disabled},
+		{app: "sportarr", instance: 0, err: missing},
+		{app: "sportarr", instance: 2, err: missing},
 		{app: "prowlarr", instance: 1, err: missing},
 	}
 
@@ -123,6 +127,9 @@ func versionConTest(t *testing.T, got *AppStatuses, app string) conTest {
 	case "sonarr":
 		require.Len(t, got.Sonarr, 1)
 		return got.Sonarr[0].conTest
+	case "sportarr":
+		require.Len(t, got.Sportarr, 1)
+		return got.Sportarr[0].conTest
 	case "prowlarr":
 		require.Len(t, got.Prowlarr, 1)
 		return got.Prowlarr[0].conTest
