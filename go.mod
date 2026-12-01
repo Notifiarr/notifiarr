@@ -47,7 +47,7 @@ require (
 	golift.io/goty v0.0.5
 	golift.io/mulery v0.0.12
 	golift.io/nzbget v0.1.7
-	golift.io/qbit v0.1.0
+	golift.io/qbit v0.2.0
 	golift.io/rotatorr v0.1.0
 	golift.io/starr v1.4.1
 	golift.io/version v0.0.2
