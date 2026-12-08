@@ -52,7 +52,7 @@ require (
 	golift.io/starr v1.4.1
 	golift.io/version v0.0.2
 	golift.io/xtractr v0.10.0
-	modernc.org/sqlite v1.63.0
+	modernc.org/sqlite v1.64.0
 )
 
 require (
