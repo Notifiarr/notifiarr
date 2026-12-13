@@ -48,10 +48,12 @@
           <td class="text-nowrap">
             <Modal pageId="{app}Status" data={status} bind:this={statusModal} />
             <a href="#{app}Status" onclick={statusModal?.toggle}>
-              <T id="Integrations.titles.StatusAge" /></a>
+              <T id="Integrations.titles.StatusAge" />
+            </a>
           </td>
           <td class="text-break">
-            {age(profile.now - new Date(statusAge ?? 0).getTime())}</td>
+            {age(profile.now - new Date(statusAge ?? 0).getTime())}
+          </td>
         </tr>
         <tr>
           <td class="text-nowrap"><T id="Integrations.titles.Version" /></td>
@@ -79,9 +81,11 @@
                 <thead>
                   <tr>
                     <th class="text-nowrap">
-                      <T id="Integrations.mediaTitles.PlexUsername" /></th>
+                      <T id="Integrations.mediaTitles.PlexUsername" />
+                    </th>
                     <th class="text-nowrap">
-                      <T id="Integrations.mediaTitles.CustomName" /></th>
+                      <T id="Integrations.mediaTitles.CustomName" />
+                    </th>
                     <th><T id="Integrations.mediaTitles.Email" /></th>
                   </tr>
                 </thead>
@@ -95,10 +99,12 @@
                           width="25"
                           height="25"
                           src={user.thumb}
-                          alt={user.username} />{user.username}</td>
+                          alt={user.username} />{user.username}
+                      </td>
                       <td>{user.friendly_name}</td>
                       <td class="text-break">
-                        <a href="mailto:{user.email}">{user.email}</a></td>
+                        <a href="mailto:{user.email}">{user.email}</a>
+                      </td>
                     </tr>
                   {/each}
                 </tbody>
@@ -114,7 +120,8 @@
             <Modal pageId="{app}UsersJson" data={users} bind:this={usersJson} />
           </td>
           <td class="text-break">
-            {age(profile.now - new Date(usersAge ?? 0).getTime())}</td>
+            {age(profile.now - new Date(usersAge ?? 0).getTime())}
+          </td>
         </tr>
       {/if}
     </tbody>

@@ -67,9 +67,11 @@
       </DropdownToggle>
       <DropdownMenu>
         <DropdownItem onclick={() => open('CreateFolder')}>
-          <T id="buttons.CreateFolder" /></DropdownItem>
+          <T id="buttons.CreateFolder" />
+        </DropdownItem>
         <DropdownItem onclick={() => open('CreateFile')}>
-          <T id="buttons.CreateFile" /></DropdownItem>
+          <T id="buttons.CreateFile" />
+        </DropdownItem>
       </DropdownMenu>
     </Dropdown>
   {/if}

@@ -57,7 +57,8 @@
               </Popover>
               <th id="followTooltip">
                 <a href="#moreInfo" onclick={e => e.preventDefault()}>
-                  <Fa i={ArrowsClockwise} scale={1.2} /></a>
+                  <Fa i={ArrowsClockwise} scale={1.2} />
+                </a>
               </th>
               <th>
                 <T id="LogFiles.titles.Name" />

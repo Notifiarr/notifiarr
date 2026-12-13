@@ -78,7 +78,8 @@
           <td class="text-nowrap">
             <Modal pageId="{app}Status" data={status} bind:this={statusModal} />
             <a href="#{app}{index}Status" onclick={statusModal?.toggle}>
-              <T id="Integrations.titles.StatusAge" /></a>
+              <T id="Integrations.titles.StatusAge" />
+            </a>
           </td>
           <td>{age(profile.now - new Date(statusAge ?? 0).getTime())}</td>
         </tr>
@@ -101,10 +102,12 @@
           <td class="text-nowrap">
             <Modal pageId="{app}Queue" data={queue} bind:this={queueModal} />
             <a href="#{app}{index}Queue" onclick={queueModal?.toggle}>
-              <T id="Integrations.starrTitles.QueueAge" /></a>
+              <T id="Integrations.starrTitles.QueueAge" />
+            </a>
           </td>
           <td class="text-break">
-            {age(profile.now - new Date(queueAge ?? 0).getTime())}</td>
+            {age(profile.now - new Date(queueAge ?? 0).getTime())}
+          </td>
         </tr>
         <tr>
           <td class="text-nowrap"><T id="Integrations.starrTitles.QueueSize" /></td>
@@ -119,10 +122,12 @@
               <td class="text-nowrap">
                 <Modal pageId="{app}Dashboard" {data} bind:this={dashboardModal} />
                 <a href="#{app}{index}Dashboard" onclick={dashboardModal?.toggle}>
-                  <T id="Integrations.titles.DashboardAge" /></a>
+                  <T id="Integrations.titles.DashboardAge" />
+                </a>
               </td>
               <td class="text-break">
-                {age(profile.now - new Date(dashboardAge ?? 0).getTime())}</td>
+                {age(profile.now - new Date(dashboardAge ?? 0).getTime())}
+              </td>
             </tr>
             <tr>
               <td class="text-nowrap"><T id="Integrations.starrTitles.Elapsed" /></td>
