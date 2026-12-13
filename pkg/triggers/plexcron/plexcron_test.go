@@ -1,4 +1,4 @@
-package plexcron
+package plexcron //nolint:testpackage // plexWebhookLogMsg is unexported.
 
 import "testing"
 
