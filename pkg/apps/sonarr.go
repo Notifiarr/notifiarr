@@ -116,7 +116,10 @@ func (s Sonarr) Version() string {
 // SetVersion records a Sonarr server version for the next client check-in.
 // A parsed major of 5 or more switches this client to the v5 API. A parsed
 // older major switches it back to v3. An empty or unparsed version does not
-// change the API. Copies of this client see the switch.
+// change the API. Copies see the API switch because they share the starr client.
+//
+// setupSonarr always sets meta. A nil meta is allocated only on this pointer,
+// so a version stored that way is not visible to other copies of the client.
 func (s *Sonarr) SetVersion(version string) {
 	if s.meta == nil {
 		s.meta = &sonarrMeta{}
@@ -1082,7 +1085,7 @@ func sonarrGetTags(req *http.Request) (int, any) {
 	return http.StatusOK, tags
 }
 
-// @Description	Updates the label for an existing Sonarr tag.
+// @Description	Updates a Sonarr tag label. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so "Foo_Bar" and "foo bar" both become "foo-bar".
 // @Summary		Update Sonarr Tag Label
 // @Tags			Sonarr
 // @Produce		json
@@ -1106,7 +1109,7 @@ func sonarrUpdateTag(req *http.Request) (int, any) {
 	return http.StatusOK, tag.ID
 }
 
-// @Description	Create a brand new tag in Sonarr.
+// @Description	Creates a Sonarr tag. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so "Foo_Bar" and "foo bar" both become "foo-bar".
 // @Summary		Create Sonarr Tag
 // @Tags			Sonarr
 // @Produce		json
