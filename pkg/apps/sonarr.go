@@ -1085,7 +1085,8 @@ func sonarrGetTags(req *http.Request) (int, any) {
 	return http.StatusOK, tags
 }
 
-// @Description	Updates a Sonarr tag label. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so "Foo_Bar" and "foo bar" both become "foo-bar".
+// @Description	Updates a Sonarr tag label. The label is lowercased.
+// @Description	Characters outside [a-z0-9-] become hyphens, so "Foo_Bar" and "foo bar" both become "foo-bar".
 // @Summary		Update Sonarr Tag Label
 // @Tags			Sonarr
 // @Produce		json
@@ -1109,7 +1110,8 @@ func sonarrUpdateTag(req *http.Request) (int, any) {
 	return http.StatusOK, tag.ID
 }
 
-// @Description	Creates a Sonarr tag. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so "Foo_Bar" and "foo bar" both become "foo-bar".
+// @Description	Creates a Sonarr tag. The label is lowercased.
+// @Description	Characters outside [a-z0-9-] become hyphens, so "Foo_Bar" and "foo bar" both become "foo-bar".
 // @Summary		Create Sonarr Tag
 // @Tags			Sonarr
 // @Produce		json

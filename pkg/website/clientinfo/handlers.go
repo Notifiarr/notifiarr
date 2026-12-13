@@ -249,23 +249,7 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 
 		return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: disabledInstance(instance, c.Readarr[idx].Name)}}}
 	case "sonarr":
-		idx, configured := instanceIndex(instance, len(c.Sonarr))
-		if configured && c.Sonarr[idx].Enabled() {
-			stat, err := c.Sonarr[idx].GetSystemStatusContext(ctx)
-			data.SaveWithID(app+mnd.Status, idx, stat)
-
-			if err == nil && stat != nil {
-				c.Sonarr[idx].SetVersion(stat.Version)
-			}
-
-			return &AppStatuses{Sonarr: []*SonarrConTest{{c.getConTest(reqID, app, c.Sonarr[idx].Name, instance, err), stat}}}
-		}
-
-		if !configured {
-			return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: missingInstance(instance)}}}
-		}
-
-		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, c.Sonarr[idx].Name)}}}
+		return c.sonarrVersionInstance(ctx, reqID, instance)
 	case "prowlarr":
 		idx, configured := instanceIndex(instance, len(c.Prowlarr))
 		if configured && c.Prowlarr[idx].Enabled() {
@@ -299,6 +283,29 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 	}
 
 	return nil
+}
+
+// sonarrVersionInstance polls one Sonarr and caches its version for the API switch.
+func (c *Config) sonarrVersionInstance(ctx context.Context, reqID string, instance int) *AppStatuses {
+	idx, configured := instanceIndex(instance, len(c.Sonarr))
+	if !configured {
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: missingInstance(instance)}}}
+	}
+
+	if !c.Sonarr[idx].Enabled() {
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, c.Sonarr[idx].Name)}}}
+	}
+
+	stat, err := c.Sonarr[idx].GetSystemStatusContext(ctx)
+	data.SaveWithID("sonarr"+mnd.Status, idx, stat)
+
+	if err == nil && stat != nil {
+		c.Sonarr[idx].SetVersion(stat.Version)
+	}
+
+	return &AppStatuses{Sonarr: []*SonarrConTest{{
+		c.getConTest(reqID, "sonarr", c.Sonarr[idx].Name, instance, err), stat,
+	}}}
 }
 
 // instanceIndex converts a 1-based instance number into a slice index.

@@ -17647,7 +17647,7 @@
         },
         "/sonarr/{instance}/tag/{label}": {
             "put": {
-                "description": "Creates a Sonarr tag. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so \"Foo_Bar\" and \"foo bar\" both become \"foo-bar\".",
+                "description": "Creates a Sonarr tag. The label is lowercased.\nCharacters outside [a-z0-9-] become hyphens, so \"Foo_Bar\" and \"foo bar\" both become \"foo-bar\".",
                 "parameters": [
                     {
                         "description": "instance ID",
@@ -17713,7 +17713,7 @@
         },
         "/sonarr/{instance}/tag/{tagID}/{label}": {
             "put": {
-                "description": "Updates a Sonarr tag label. The label is lowercased, and any character outside [a-z0-9-] becomes a hyphen, so \"Foo_Bar\" and \"foo bar\" both become \"foo-bar\".",
+                "description": "Updates a Sonarr tag label. The label is lowercased.\nCharacters outside [a-z0-9-] become hyphens, so \"Foo_Bar\" and \"foo bar\" both become \"foo-bar\".",
                 "parameters": [
                     {
                         "description": "instance ID",
