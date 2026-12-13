@@ -201,62 +201,82 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 	reqID := mnd.Log.Trace(mnd.GetID(ctx), "start: Config.appStatsForVersionInstance", app, instance)
 	defer mnd.Log.Trace(reqID, "end: Config.appStatsForVersionInstance", app, instance)
 
-	switch idx := instance - 1; app {
+	switch app {
 	case "lidarr":
-		if instance <= len(c.Lidarr) && c.Apps.Lidarr[idx].Enabled() {
-			stat, err := c.Apps.Lidarr[idx].GetSystemStatusContext(ctx)
+		idx, configured := instanceIndex(instance, len(c.Lidarr))
+		if configured && c.Lidarr[idx].Enabled() {
+			stat, err := c.Lidarr[idx].GetSystemStatusContext(ctx)
 			data.SaveWithID(app+mnd.Status, idx, stat)
 
-			return &AppStatuses{Lidarr: []*LidarrConTest{{c.getConTest(reqID, app, c.Apps.Lidarr[idx].Name, instance, err), stat}}}
+			return &AppStatuses{Lidarr: []*LidarrConTest{{c.getConTest(reqID, app, c.Lidarr[idx].Name, instance, err), stat}}}
 		}
 
-		return &AppStatuses{Lidarr: []*LidarrConTest{{
-			Instance: instance, Up: false, Name: c.Apps.Lidarr[idx].Name, Error: mnd.ErrDisabledInstance.Error(),
-		}}}
+		name := ""
+		if configured {
+			name = c.Lidarr[idx].Name
+		}
+
+		return &AppStatuses{Lidarr: []*LidarrConTest{{conTest: disabledInstance(instance, name)}}}
 	case "radarr":
-		if instance <= len(c.Radarr) && c.Apps.Radarr[idx].Enabled() {
-			stat, err := c.Apps.Radarr[idx].GetSystemStatusContext(ctx)
+		idx, configured := instanceIndex(instance, len(c.Radarr))
+		if configured && c.Radarr[idx].Enabled() {
+			stat, err := c.Radarr[idx].GetSystemStatusContext(ctx)
 			data.SaveWithID(app+mnd.Status, idx, stat)
 
-			return &AppStatuses{Radarr: []*RadarrConTest{{c.getConTest(reqID, app, c.Apps.Radarr[idx].Name, instance, err), stat}}}
+			return &AppStatuses{Radarr: []*RadarrConTest{{c.getConTest(reqID, app, c.Radarr[idx].Name, instance, err), stat}}}
 		}
 
-		return &AppStatuses{Radarr: []*RadarrConTest{{
-			Instance: instance, Up: false, Name: c.Apps.Radarr[idx].Name, Error: mnd.ErrDisabledInstance.Error(),
-		}}}
+		name := ""
+		if configured {
+			name = c.Radarr[idx].Name
+		}
+
+		return &AppStatuses{Radarr: []*RadarrConTest{{conTest: disabledInstance(instance, name)}}}
 	case "readarr":
-		if instance <= len(c.Readarr) && c.Apps.Readarr[idx].Enabled() {
-			stat, err := c.Apps.Readarr[idx].GetSystemStatusContext(ctx)
+		idx, configured := instanceIndex(instance, len(c.Readarr))
+		if configured && c.Readarr[idx].Enabled() {
+			stat, err := c.Readarr[idx].GetSystemStatusContext(ctx)
 			data.SaveWithID(app+mnd.Status, idx, stat)
 
-			return &AppStatuses{Readarr: []*ReadarrConTest{{c.getConTest(reqID, app, c.Apps.Readarr[idx].Name, instance, err), stat}}}
+			return &AppStatuses{Readarr: []*ReadarrConTest{{c.getConTest(reqID, app, c.Readarr[idx].Name, instance, err), stat}}}
 		}
 
-		return &AppStatuses{Readarr: []*ReadarrConTest{{
-			Instance: instance, Up: false, Name: c.Apps.Readarr[idx].Name, Error: mnd.ErrDisabledInstance.Error(),
-		}}}
+		name := ""
+		if configured {
+			name = c.Readarr[idx].Name
+		}
+
+		return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: disabledInstance(instance, name)}}}
 	case "sonarr":
-		if instance <= len(c.Sonarr) && c.Apps.Sonarr[idx].Enabled() {
-			stat, err := c.Apps.Sonarr[idx].GetSystemStatusContext(ctx)
+		idx, configured := instanceIndex(instance, len(c.Sonarr))
+		if configured && c.Sonarr[idx].Enabled() {
+			stat, err := c.Sonarr[idx].GetSystemStatusContext(ctx)
 			data.SaveWithID(app+mnd.Status, idx, stat)
 
-			return &AppStatuses{Sonarr: []*SonarrConTest{{c.getConTest(reqID, app, c.Apps.Sonarr[idx].Name, instance, err), stat}}}
+			return &AppStatuses{Sonarr: []*SonarrConTest{{c.getConTest(reqID, app, c.Sonarr[idx].Name, instance, err), stat}}}
 		}
 
-		return &AppStatuses{Sonarr: []*SonarrConTest{{
-			Instance: instance, Up: false, Name: c.Apps.Sonarr[idx].Name, Error: mnd.ErrDisabledInstance.Error(),
-		}}}
+		name := ""
+		if configured {
+			name = c.Sonarr[idx].Name
+		}
+
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, name)}}}
 	case "prowlarr":
-		if instance <= len(c.Prowlarr) && c.Apps.Prowlarr[idx].Enabled() {
-			stat, err := c.Apps.Prowlarr[idx].GetSystemStatusContext(ctx)
+		idx, configured := instanceIndex(instance, len(c.Prowlarr))
+		if configured && c.Prowlarr[idx].Enabled() {
+			stat, err := c.Prowlarr[idx].GetSystemStatusContext(ctx)
 			data.SaveWithID(app+mnd.Status, idx, stat)
 
-			return &AppStatuses{Prowlarr: []*ProwlarrConTest{{c.getConTest(reqID, app, c.Apps.Prowlarr[idx].Name, instance, err), stat}}}
+			return &AppStatuses{Prowlarr: []*ProwlarrConTest{{c.getConTest(reqID, app, c.Prowlarr[idx].Name, instance, err), stat}}}
 		}
 
-		return &AppStatuses{Prowlarr: []*ProwlarrConTest{{
-			Instance: instance, Up: false, Name: c.Apps.Prowlarr[idx].Name, Error: mnd.ErrDisabledInstance.Error(),
-		}}}
+		name := ""
+		if configured {
+			name = c.Prowlarr[idx].Name
+		}
+
+		return &AppStatuses{Prowlarr: []*ProwlarrConTest{{conTest: disabledInstance(instance, name)}}}
 	case "plex":
 		stat := &AppStatuses{Plex: c.plexVersionReply(ctx)}
 		stat.Plex[0].Name = c.Plex.Name()
@@ -276,6 +296,26 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 	}
 
 	return nil
+}
+
+// instanceIndex converts a 1-based instance number into a slice index.
+// The boolean is false for instance 0 and for any instance past the configured list.
+func instanceIndex(instance, count int) (int, bool) {
+	idx := instance - 1
+	if idx < 0 || idx >= count {
+		return 0, false
+	}
+
+	return idx, true
+}
+
+func disabledInstance(instance int, name string) conTest {
+	return conTest{
+		Instance: instance,
+		Up:       false,
+		Name:     name,
+		Error:    mnd.ErrDisabledInstance.Error(),
+	}
 }
 
 func (c *Config) getLidarrVersion(ctx context.Context, wait *sync.WaitGroup, lidarrs []apps.Lidarr, lid []*LidarrConTest) {
