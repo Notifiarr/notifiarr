@@ -2,6 +2,7 @@ package plexcron
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"time"
 
@@ -144,9 +145,18 @@ func (c *cmd) sendWebhook(hook *plex.IncomingWebhook) {
 		Route:      website.PlexRoute,
 		Event:      website.EventHook,
 		Payload:    &website.Payload{Snap: c.getMetaSnap(ctx), Load: hook, Plex: sessions},
-		LogMsg:     "Plex Webhook (and sessions)",
+		LogMsg:     plexWebhookLogMsg(len(sessions.Sessions)),
 		LogPayload: true,
 	})
+}
+
+// plexWebhookLogMsg is the website send line for a Plex webhook that also includes sessions.
+func plexWebhookLogMsg(count int) string {
+	if count == 1 {
+		return "Plex Webhook (1 session)"
+	}
+
+	return fmt.Sprintf("Plex Webhook (%d sessions)", count)
 }
 
 // GetSessions returns the plex sessions up to 1 minute old. This uses a channel so concurrent requests are avoided.
