@@ -4,6 +4,7 @@ package frontend
 
 //nolint:gochecknoglobals
 var langs = []string{
+	"ar",
 	"de",
 	"en",
 	"es",

@@ -158,7 +158,9 @@
                 i={ok ? CheckCircle : XCircle}
                 c1={ok ? 'green' : 'firebrick'}
                 c2="white"
-                d2="black">{@html maxLength(body, 200)}</Fa>
+                d2="black">
+                {@html maxLength(body, 200)}
+              </Fa>
             </Alert>
           </div>
         {/if}

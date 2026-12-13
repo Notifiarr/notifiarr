@@ -52,3 +52,15 @@ describe('Simplified Chinese locale', () => {
     expect(locale.current).toBe('zh-Hant')
   })
 })
+
+describe('Arabic locale', () => {
+  it('collapses a regional ar tag to ar', async () => {
+    await locale.set('ar-SA')
+
+    expect(locale.current).toBe('ar')
+    expect(get(svelteLocale)).toBe('ar')
+    expect(get(_)('ProcessList.footer', { values: { count: 42 } })).toBe(
+      'عُثر على 42 عملية.',
+    )
+  })
+})

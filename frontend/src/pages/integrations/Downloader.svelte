@@ -58,7 +58,8 @@
                 </a>
               </td>
               <td class="text-break">
-                {age(profile.now - new Date(dashboardAge ?? 0).getTime())}</td>
+                {age(profile.now - new Date(dashboardAge ?? 0).getTime())}
+              </td>
             </tr>
             <tr>
               <td class="text-nowrap"><T id="Integrations.starrTitles.Elapsed" /></td>
@@ -66,17 +67,20 @@
             </tr>
             <tr>
               <td class="text-nowrap">
-                <T id="Integrations.downloadTitles.Downloads" /></td>
+                <T id="Integrations.downloadTitles.Downloads" />
+              </td>
               <td class="text-break">{data.downloads}</td>
             </tr>
             <tr>
-              <td class="text-nowrap"
-                ><T id="Integrations.downloadTitles.Incomplete" /></td>
+              <td class="text-nowrap">
+                <T id="Integrations.downloadTitles.Incomplete" />
+              </td>
               <td class="text-break">{data.incomplete}</td>
             </tr>
             <tr>
               <td class="text-nowrap">
-                <T id="Integrations.downloadTitles.Downloading" /></td>
+                <T id="Integrations.downloadTitles.Downloading" />
+              </td>
               <td class="text-break">{data.downloading}</td>
             </tr>
             <tr>
@@ -85,7 +89,8 @@
             </tr>
             <tr>
               <td class="text-nowrap">
-                <T id="Integrations.downloadTitles.TotalSize" /></td>
+                <T id="Integrations.downloadTitles.TotalSize" />
+              </td>
               <td class="text-break">{formatBytes(data.size)}</td>
             </tr>
             <tr>
@@ -94,23 +99,27 @@
             </tr>
             <tr>
               <td class="text-nowrap">
-                <T id="Integrations.downloadTitles.Downloaded" /></td>
+                <T id="Integrations.downloadTitles.Downloaded" />
+              </td>
               <td class="text-break">{formatBytes(data.downloaded ?? 0)}</td>
             </tr>
             {#if app == 'deluge' || app == 'qbit' || app == 'rtorrent'}
               <tr>
                 <td class="text-nowrap">
-                  <T id="Integrations.downloadTitles.Uploading" /></td>
+                  <T id="Integrations.downloadTitles.Uploading" />
+                </td>
                 <td class="text-break">{data.uploading}</td>
               </tr>
               <tr>
                 <td class="text-nowrap">
-                  <T id="Integrations.downloadTitles.Seeding" /></td>
+                  <T id="Integrations.downloadTitles.Seeding" />
+                </td>
                 <td class="text-break">{data.seeding}</td>
               </tr>
               <tr>
                 <td class="text-nowrap">
-                  <T id="Integrations.downloadTitles.Uploaded" /></td>
+                  <T id="Integrations.downloadTitles.Uploaded" />
+                </td>
                 <td class="text-break">{formatBytes(data.uploaded ?? 0)}</td>
               </tr>
             {:else if app == 'sabnzbd'}
@@ -124,7 +133,8 @@
               </tr>
               <tr>
                 <td class="text-nowrap border-0">
-                  <T id="Integrations.downloadTitles.Day" /></td>
+                  <T id="Integrations.downloadTitles.Day" />
+                </td>
                 <td class="text-break border-0">{formatBytes(data.day ?? 0)}</td>
               </tr>
             {/if}

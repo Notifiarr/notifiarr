@@ -50,7 +50,8 @@
             id={id + 'state'}
             color={chk.colors[result.state]}
             class="badge py-0 px-1">
-            {chk.states[result.state]}</Button>
+            {chk.states[result.state]}
+          </Button>
           <ButtonGroup
             class="card-icons float-end"
             size="sm"
@@ -144,7 +145,8 @@
           <div transition:slide={{ duration: 320 }}>
             <CardFooter>
               <span class="text-muted">
-                {$_('monitoring.check.typeExpect')}: {result.type}</span>
+                {$_('monitoring.check.typeExpect')}: {result.type}
+              </span>
               <pre class="pre">{result.output}</pre>
             </CardFooter>
           </div>

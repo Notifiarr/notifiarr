@@ -9,7 +9,9 @@
   {#each dirs as dir}
     <li class="px-2">
       <a href="#{fb.wd.path}{fb.wd.sep}{dir}" onclick={e => fb.cd(e, dir)}>{dir}</a><span
-        class="text-muted">{fb.wd.sep}</span>
+        class="text-muted">
+        {fb.wd.sep}
+      </span>
     </li>
   {/each}
   <!-- File list. -->
@@ -17,7 +19,8 @@
     {#each files as file}
       <li class="px-2">
         <a href="#{fb.wd.path}{fb.wd.sep}{file}" onclick={e => fb.select(e, file)}>
-          {file}</a>
+          {file}
+        </a>
       </li>
     {/each}
   {/if}

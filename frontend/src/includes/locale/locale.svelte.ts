@@ -14,6 +14,7 @@ https://lokalise.com/blog/svelte-i18n/
  * For example, "es" is "🇪🇸" for Spain, but "🇲🇽" for Mexico.
  */
 export const Flags: Record<string, string> = {
+  ar: '🇸🇦',
   de: '🇩🇪',
   en: '🇺🇸',
   es: '🇲🇽',
