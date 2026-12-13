@@ -29,7 +29,9 @@
         <tr>
           <td class="text-break"><T id="system.OperatingSystem.Platform" /></td>
           <td class="text-break">
-            {snapshot.system.platform} {snapshot.system.platformVersion}</td>
+            {snapshot.system.platform}
+            {snapshot.system.platformVersion}
+          </td>
         </tr>
         <tr>
           <td class="text-break"><T id="profile.username.label" /></td>
@@ -66,7 +68,8 @@
         </tr>
         <tr>
           <td class="text-break">
-            <T id="Integrations.Snapshot.titles.SystemCPUTime" /></td>
+            <T id="Integrations.Snapshot.titles.SystemCPUTime" />
+          </td>
           <td class="text-break">
             {age(snapshot.system.cpuTime.system * 1000)}
             ({((snapshot.system.cpuTime.system / totalCPUTime) * 100).toFixed(1)}%)

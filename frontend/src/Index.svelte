@@ -40,7 +40,8 @@
           <Card outline theme={$theme} color="notifiarr">
             <CardBody class="text-nowrap fs-3">
               <!-- This is before translations are loaded. This 'typo' is on purpose, sue me. -->
-              <Spinner /> Translateratating!...</CardBody>
+              <Spinner /> Translateratating!...
+            </CardBody>
           </Card>
         </Col>
       {:else}
@@ -49,7 +50,9 @@
           <Col xs={{ size: 8, offset: 2 }} md={{ size: 4, offset: 4 }}>
             <Card outline theme={$theme} color="notifiarr">
               <CardBody class="text-nowrap fs-3">
-                <Spinner /> {$_('phrases.Loading')}</CardBody>
+                <Spinner />
+                {$_('phrases.Loading')}
+              </CardBody>
             </Card>
           </Col>
         {:then error}
