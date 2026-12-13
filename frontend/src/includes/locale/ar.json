@@ -1,0 +1,1875 @@
+{
+  "words": {
+    "select-option": {
+      "Off": "إيقاف",
+      "Enabled": "مفعّل",
+      "Disabled": "معطّل",
+      "minute": "دقيقة",
+      "minutes": "دقائق",
+      "hour": "ساعة",
+      "hours": "ساعات",
+      "second": "ثانية",
+      "seconds": "ثوانٍ",
+      "megabytes": "ميغابايت",
+      "bytes": "بايت",
+      "Daily": "يومي",
+      "custom": "مخصص",
+      "Information": "معلومات",
+      "InstanceDisabled": "النسخة معطّلة",
+      "NoTimeout": "بلا مهلة",
+      "ChecksDisabled": "الفحوصات معطّلة"
+    },
+    "instance-options": {
+      "interval": {
+        "label": "فترة فحص الحالة",
+        "description": "عدد مرات التحقق من إمكانية الوصول إلى النسخة."
+      },
+      "timeout": {
+        "label": "مهلة الطلب",
+        "description": "مدة انتظار الرد من النسخة."
+      },
+      "validSsl": {
+        "label": "التحقق من شهادة SSL",
+        "description": "تحديد هذا المربع يتحقق من أن النسخة تستخدم شهادة SSL صالحة."
+      },
+      "deletes": {
+        "label": "حذف المحتوى",
+        "description": "يحدّ هذا من عدد طلبات الحذف التي يمكن إرسالها إلى هذه النسخة في الساعة.",
+        "tooltip": "يتحكم هذا في عدد طلبات الحذف المسموح بها في الساعة. القيمة 0 تعطّل إرسال طلبات الحذف. يقصد بها حذف الوسائط، وقد تشمل إجراءات أخرى. هذا حدّ لمنع المخترقين من محو محتواك.",
+        "countPerHour": "{count} في الساعة"
+      }
+    },
+    "clock": {
+      "days": {
+        "Sunday": "الأحد",
+        "Monday": "الاثنين",
+        "Tuesday": "الثلاثاء",
+        "Wednesday": "الأربعاء",
+        "Thursday": "الخميس",
+        "Friday": "الجمعة",
+        "Saturday": "السبت"
+      },
+      "short": {
+        "ms": "{milliseconds} ملي ث",
+        "s": "{seconds} ث",
+        "m": "{minutes} د",
+        "h": "{hours} س",
+        "d": "{days} ي",
+        "w": "{weeks} أس"
+      },
+      "format": "{weeks}{days}{hours}{minutes}{seconds}{milliseconds}",
+      "ago": "منذ {timeDuration}"
+    },
+    "bytes": {
+      "short": {
+        "B": "{bytes} بايت",
+        "KB": "{bytes} ك.ب",
+        "MB": "{bytes} م.ب",
+        "GB": "{bytes} غ.ب",
+        "TB": "{bytes} ت.ب"
+      }
+    }
+  },
+  "buttons": {
+    "Login": "تسجيل الدخول",
+    "LoginTitle": "تسجيل الدخول",
+    "Confirm": "تأكيد",
+    "Cancel": "إلغاء",
+    "Create": "إنشاء",
+    "Save": "حفظ",
+    "Close": "إغلاق",
+    "SaveChanges": "حفظ التغييرات",
+    "SaveConfiguration": "حفظ الإعدادات",
+    "ResetForm": "إعادة تعيين النموذج",
+    "NoStayHere": "لا! أبقَ هنا",
+    "YesDeleteMyChanges": "نعم! احذف تغييراتي",
+    "Execute": "تنفيذ",
+    "HideMenu": "إخفاء القائمة",
+    "ShowMenu": "إظهار القائمة",
+    "ShowOutput": "إظهار المخرجات",
+    "HideOutput": "إخفاء المخرجات",
+    "RefreshOutput": "تحديث المخرجات",
+    "Go": "انتقال",
+    "Menu": "القائمة",
+    "CreateFolder": "إنشاء مجلد",
+    "CreateFile": "إنشاء ملف"
+  },
+  "RegexTester": {
+    "RegularExpressionTester": "أداة اختبار التعابير النمطية",
+    "testPattern": {
+      "label": "نص الاختبار",
+      "description": "نص أو سطر سجل كمثال لاختبار التعبير النمطي عليه.",
+      "placeholder": "[INFO] 2025-05-25 16:20:01 - هذا سطر سجل للاختبار."
+    },
+    "testRegex": {
+      "label": "تعبير الاختبار",
+      "description": "التعبير الذي يُطابَق مع نص الاختبار.",
+      "placeholder": "GET .*some/path"
+    },
+    "TestResult": "نتيجة الاختبار",
+    "Test": "اختبار",
+    "Expression": "التعبير",
+    "Result": "النتيجة",
+    "NoMatch": "لا يوجد تطابق"
+  },
+  "phrases": {
+    "ToggleSpoilerVisibility": "انقر لإظهار المحتوى المخفي أو إخفائه.",
+    "EnvironmentVariable": "اسم متغير البيئة: <code>{variableName}</code>",
+    "VariableDescription": "<span class=\"text-warning\">تنبيه:</span> قيمة هذا الإعداد مأخوذة من متغير بيئة. تغيير القيمة هنا يكتب القيمة الجديدة في ملف الإعدادات، لكنها لن تُطبَّق، وستُستبدل في المرة القادمة التي تنقر فيها حفظ. لتغيير القيمة، غيّر قيمة متغير البيئة أو احذف المتغير من البيئة.",
+    "ERROR": "خطأ",
+    "LoggingIn": "جارٍ تسجيل الدخول...",
+    "LoggedIn": "تم تسجيل الدخول!",
+    "Loading": "جارٍ التحميل...",
+    "UpdateBackend": "تحديث الخادم",
+    "BackEndUpdated": "تم تحديث الخادم منذ {timeDuration}.",
+    "UpdatingBackEnd": "جارٍ تحديث الخادم...",
+    "FailedToUpdateBackEnd": "فشل تحديث الخادم: {error}",
+    "TryRefreshingThePage": "جرّب تحديث الصفحة.",
+    "ConfigurationSavedReloading": "تم حفظ الإعدادات! جارٍ إعادة تحميل العميل...",
+    "ConfigurationSaved": "تم حفظ الإعدادات منذ {timeDuration}!",
+    "SavingConfiguration": "جارٍ حفظ الإعدادات...",
+    "Version": "الإصدار {version}",
+    "Every12Hours": "كل 12 ساعة",
+    "Every6Hours": "كل 6 ساعات",
+    "Every3Hours": "كل 3 ساعات",
+    "EveryDuration": "كل {timeDuration}",
+    "Reloading": "جارٍ إعادة التحميل...",
+    "FailedToReload": "فشلت إعادة التحميل: {error}",
+    "ConfirmReload": "تأكيد إعادة التحميل",
+    "ConfirmReloadBody": "هل أنت متأكد من إعادة تحميل العميل؟",
+    "ReloadSuccess": "نجحت إعادة التحميل! تمت إعادة تحميل العميل.",
+    "ReloadCheckTimedOut": "انتهت مهلة التحقق من إعادة تحميل الخادم بعد 20 محاولة",
+    "ConfirmShutdown": "تأكيد الإيقاف",
+    "ConfirmShutdownBody": "هل أنت متأكد من إيقاف العميل؟ ستحتاج إلى إعادة تشغيله من الجهاز الذي يعمل عليه.",
+    "ShutdownSuccess": "نجح الإيقاف! توقف العميل.",
+    "FailedToShutdown": "فشل الإيقاف: {error} - جرّب إعادة تحميل الصفحة.",
+    "LoginHelp": "مساعدة تسجيل الدخول",
+    "LoginHelpBody": "إذا كانت هذه أول مرة تسجّل فيها الدخول، فاستخدم بريدك الإلكتروني وكلمة المرور من notifiarr.com. يمكنك تعيين كلمة مرور محلية بعد تسجيل الدخول. إذا نسيت كلمة المرور المحلية، فراجع صفحة الويكي <a href=\"https://notifiarr.wiki/pages/client/troubleshooting/#forgotten-passwords\" target=\"_blank\">كلمات المرور المنسية</a>.",
+    "Changed": "تم التغيير",
+    "New": "جديد",
+    "Invalid": "غير صالح",
+    "DeleteInstance": "حذف النسخة",
+    "DeletedNumber": "تم حذف {number}",
+    "ItsGone": "تم الحذف! لا تنسَ الحفظ.",
+    "URLMustBeginWithHttp": "يجب أن يبدأ الرابط بـ http:// أو https://",
+    "NameMustNotBeEmpty": "يجب ألا يكون الاسم فارغًا.",
+    "HostMustNotBeEmpty": "يجب ألا يكون المضيف فارغًا.",
+    "UsernameMustNotBeEmpty": "يجب ألا يكون اسم المستخدم فارغًا.",
+    "NameInUseByInstance": "هذا الاسم مستخدم في النسخة {number}.",
+    "APIKeyMustBeCountCharacters": "يجب أن يتكون مفتاح API من {count} حرفًا.",
+    "APIKeyMustBeCountCharactersOrLonger": "يجب أن يتكون مفتاح API من {count} حرفًا أو أكثر.",
+    "InvalidAPIKey": "مفتاح API لـ Notifiarr غير صالح، حدّثه في الإعدادات.",
+    "TokenMustBeCountCharacters": "يجب أن يتكون الرمز من {count} حرفًا أو أكثر.",
+    "LeavePage": "هل تريد فعلًا مغادرة هذه الصفحة؟",
+    "Landing": {
+      "SelectASection": "اختر قسمًا من قائمة التنقل للبدء.",
+      "Welcome": "مرحبًا، {username}!"
+    },
+    "ShowMore": "إظهار مزيد من المعلومات",
+    "ShowPassword": "إظهار كلمة المرور",
+    "HidePassword": "إخفاء كلمة المرور",
+    "CheckInstance": "فحص النسخة",
+    "ValidateSSL": "التحقق من شهادة SSL",
+    "RunAsShell": "التشغيل كأمر shell",
+    "FollowRedirects": "اتباع عمليات إعادة التوجيه",
+    "BrowseFiles": "تصفح الملفات",
+    "APIKey": {
+      "title": "أدخل مفتاح API",
+      "placeholder": "مفتاح API العام من notifiarr.com",
+      "setMsg": "تم تعيين مفتاح API بنجاح!",
+      "Setting": "جارٍ تعيين مفتاح API...",
+      "description": "يحتاج عميل Notifiarr إلى مفتاح API صالح ليعمل. يُستخدم هذا المفتاح للمصادقة مع موقع Notifiarr لاستلام التحديثات وإرسال الإشعارات. لن يعمل العميل بدونه، لذا أدخل مفتاح API أدناه."
+    }
+  },
+  "navigation": {
+    "titles": {
+      "Plex": "خطافات Plex",
+      "Settings": "الإعدادات",
+      "Insights": "إحصاءات",
+      "Configuration": "الإعدادات",
+      "SiteTunnel": "نفق الموقع",
+      "StarrApps": "تطبيقات Starr",
+      "Downloaders": "تطبيقات التنزيل",
+      "MediaApps": "تطبيقات الوسائط",
+      "SnapshotApps": "تطبيقات اللقطات",
+      "FileWatcher": "مراقب الملفات",
+      "Endpoints": "نقاط النهاية",
+      "Commands": "الأوامر",
+      "Services": "الخدمات",
+      "Actions": "الإجراءات",
+      "Integrations": "التكاملات",
+      "Monitoring": "المراقبة",
+      "Metrics": "المقاييس",
+      "LogFiles": "ملفات السجل",
+      "System": "النظام",
+      "TrustProfile": "ملف الثقة",
+      "Landing": "الصفحة الرئيسية لـ Notifiarr",
+      "UnsavedChanges": "تغييرات غير محفوظة",
+      "ApiDocs": "توثيق API الخاص بالعميل"
+    },
+    "pageDescription": {
+      "Plex": "معلومات لتشخيص مشاكل خطافات Plex.",
+      "Configuration": "اضبط إعدادات عميل Notifiarr هنا.",
+      "SiteTunnel": "يحافظ هذا العميل على اتصال websocket دائم بـ notifiarr.com عبر <a href=\"https://github.com/golift/mulery\" target=\"_blank\">نفق Mulery</a>. يتيح هذا النفق للموقع إرسال طلبات إلى عميلك دون الحاجة لفتح منفذ أو امتلاك عنوان IP ثابت. تتيح لك هذه الصفحة اختيار النفق الأساسي، والنفق الاحتياطي الذي تريد استخدامه إذا تعذّر الوصول إلى الأساسي.",
+      "StarrApps": "إعداد تكاملات Starr.",
+      "Downloaders": "إدارة برامج التنزيل.",
+      "MediaApps": "إدارة مشغّلات الوسائط والخدمات المرتبطة بها.",
+      "SnapshotApps": "معظم إعدادات اللقطات موجودة في موقع Notifiarr.com. ستجد أدناه إعدادات 'إضافات' التطبيقات لميزة اللقطات.",
+      "FileWatcher": "راقب تغييرات الملفات وشغّل الإجراءات! يستطيع عميل Notifiarr مراقبة ملفات (السجل) بحثًا عن أسطر تطابق تعبيرًا نمطيًا. يشبه هذا <code>tail -f file | grep string</code> ويتيح لك إرسال إشعارات، مثلًا عند كتابة سطر جديد في ملف سجل يطابق تعبيرًا نمطيًا.",
+      "Endpoints": "اضبط روابط نقاط النهاية الوسيطة وجداولها.",
+      "Commands": "أعدّ أوامر ونصوصًا برمجية مخصصة ونفّذها.",
+      "Services": "يستطيع تطبيق عميل Notifiarr مراقبة الخدمات عبر فحوصات HTTP أو فحوصات منافذ TCP أو فحوصات تشغيل العمليات (أو عدم تشغيلها). <b>تعمل فحوصات الحالة في العميل مع تكامل الشبكة في Notifiarr.com.</b>",
+      "Actions": "تجد هنا الإجراءات الداخلية لعميل Notifiarr. تُنفَّذ بواسطة المؤقتات والجداول والأحداث القادمة من الموقع أو من خادم دردشة. ورغم أنها مخصصة عادةً لتشخيص المشاكل، يمكنك تشغيلها يدويًا من هذه الواجهة.",
+      "Integrations": "تعرض هذه الصفحة البيانات التي خزّنها تطبيق العميل في الذاكرة للتكاملات المختلفة المضبوطة.",
+      "Monitoring": "عرض نتائج فحوصات حالة الخدمات والشبكة.",
+      "Metrics": "عرض مجاميع المقاييس لإعدادات العميل.",
+      "LogFiles": "عرض ملفات سجل العميل ومتابعتها وتنزيلها ورفعها.",
+      "System": "عرض معلومات النظام والعميل.",
+      "TrustProfile": "اضبط طريقة تسجيل الدخول إلى تطبيق عميل Notifiarr هذا.",
+      "Landing": "هذا أعظم مكان على وجه الأرض!"
+    }
+  },
+  "config": {
+    "errors": {
+      "SetAPIKeyFailed": "فشل تعيين مفتاح API: {error}",
+      "InvalidCreds": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+      "LoginRequestTimedOut": "انتهت مهلة طلب تسجيل الدخول",
+      "LoginFailed": "فشل تسجيل الدخول: {error}",
+      "ProfileReqTimedOut": "انتهت مهلة طلب الملف الشخصي",
+      "AnUnknownErrorOccurred": "حدث خطأ غير معروف",
+      "ConfigUpdateFailed": "فشل تحديث الإعدادات: {error}",
+      "PleaseEnterBothUsernameAndPassword": "أدخل اسم المستخدم وكلمة المرور معًا."
+    },
+    "titles": {
+      "Configuration": "الإعدادات",
+      "General": "عام",
+      "Network": "الشبكة",
+      "System": "النظام",
+      "WatchFile": "مراقبة ملف",
+      "Endpoint": "نقطة نهاية",
+      "Command": "أمر",
+      "SSLConfiguration": "إعدادات SSL",
+      "Services": "الخدمات",
+      "Logging": "السجلات",
+      "Dark": "داكن",
+      "Light": "فاتح"
+    },
+    "apiKey": {
+      "label": "مفتاح API",
+      "description": "مفتاح API من حسابك في Notifiarr.com.",
+      "tooltip": "تجده بتسجيل الدخول إلى Notifiarr.com، ثم الملف الشخصي، ثم مفاتيح API.",
+      "placeholder": "أدخل مفتاح API هنا"
+    },
+    "extraKeys": {
+      "label": "مفاتيح إضافية",
+      "description": "مفاتيح API إضافية لتكاملات الجهات الخارجية. افصل بينها بأسطر جديدة.",
+      "placeholder": "مفتاح في كل سطر..."
+    },
+    "bindAddr": {
+      "label": "عنوان الربط",
+      "description": "عنوان IP والمنفذ اللذان يستمع عليهما التطبيق. استخدم 0.0.0.0 للاستماع على جميع الواجهات.",
+      "placeholder": "0.0.0.0:5454"
+    },
+    "sslKeyFile": {
+      "label": "ملف مفتاح SSL",
+      "description": "مسار ملف مفتاح SSL.",
+      "placeholder": "/path/to/ssl-key.pem",
+      "tooltip": "يستطيع هذا التطبيق تقديم HTTPS. فعّل ذلك بتحديد مسار ملف الشهادة ومسار ملف المفتاح."
+    },
+    "sslCertFile": {
+      "label": "ملف شهادة SSL",
+      "description": "مسار ملف شهادة SSL.",
+      "placeholder": "/path/to/ssl-cert.pem",
+      "tooltip": "يستطيع هذا التطبيق تقديم HTTPS. فعّل ذلك بتحديد مسار ملف الشهادة ومسار ملف المفتاح."
+    },
+    "debug": {
+      "label": "سجل التصحيح",
+      "description": "تفعيل سجل التصحيح أو تعطيله.",
+      "tooltip": "تفعيل التصحيح يكتب بيانات أكثر بكثير في السجل. استخدم إعدادات الحد الأقصى لحجم المحتوى للتحكم في أحجام البيانات."
+    },
+    "quiet": {
+      "label": "السجل الهادئ",
+      "description": "تفعيل السجل الهادئ أو تعطيله.",
+      "tooltip": "تفعيل الوضع الهادئ يجعل التطبيق لا يطبع شيئًا إلى stdout. هذا مفيد عند تفعيل ملف سجل وعدم رغبتك في تدفق السجلات إلى خدمة بدء التشغيل أيضًا."
+    },
+    "trace": {
+      "label": "سجل التتبع",
+      "description": "تفعيل سجل التتبع أو تعطيله.",
+      "tooltip": "تفعيل التتبع يكتب تفاصيل مسار التنفيذ بإسهاب شديد في السجل. استخدمه للتصحيح المعمّق."
+    },
+    "logFile": {
+      "label": "ملف سجل التطبيق",
+      "description": "مسار ملف سجل التطبيق أو مجلده.",
+      "placeholder": "/path/to/notifiarr.log",
+      "tooltip": "إذا حددت مجلدًا دون اسم ملف، فسينشئ التطبيق ملفًا باسم Notifiarr.log في المجلد."
+    },
+    "httpLog": {
+      "label": "ملف سجل HTTP",
+      "description": "مسار ملف سجل HTTP أو مجلده.",
+      "placeholder": "/path/to/http-notifiarr.log",
+      "tooltip": "تعيين مسار ملف سجل هنا يجعل التطبيق يكتب سجلات HTTP في ملف مخصص بتنسيق سجلات apache. يُنصح به بشدة. إذا حددت مجلدًا دون اسم ملف، فسينشئ التطبيق ملفًا باسم Notifiarr.http.log في المجلد."
+    },
+    "debugLog": {
+      "label": "ملف سجل التصحيح",
+      "description": "مسار ملف سجل التصحيح أو مجلده.",
+      "placeholder": "/path/to/debug-notifiarr.log",
+      "tooltip": "تعيين مسار ملف سجل هنا يجعل التطبيق يكتب سجلات التصحيح في ملف مخصص. عند عدم تعيينه تُكتب سجلات التصحيح في ملف سجل التطبيق. إذا حددت مجلدًا دون اسم ملف، فسينشئ التطبيق ملفًا باسم Notifiarr.debug.log في المجلد."
+    },
+    "maxBody": {
+      "label": "الحد الأقصى لحجم المحتوى",
+      "description": "الحد الأقصى لحجم محتوى طلبات HTTP.",
+      "tooltip": "عند تفعيل التصحيح، يحدّ هذا الإعداد من كمية البيانات المكتوبة في السجل، المرسلة إلى Notifiarr.com أو القادمة منه."
+    },
+    "logFileMb": {
+      "label": "حجم ملف السجل",
+      "description": "الحد الأقصى لحجم ملف السجل قبل تدويره.",
+      "tooltip": "عند تفعيل التدوير (بجعل الحد الأقصى لعدد ملفات السجل أكبر من 1)، يتحكم هذا الإعداد في الحجم الذي يجب أن يبلغه الملف لبدء التدوير."
+    },
+    "logFiles": {
+      "label": "عدد ملفات السجل",
+      "description": "عدد ملفات السجل المحتفظ بها.",
+      "tooltip": "عندما تكون قيمة هذا الإعداد 0 أو 1، يتعطل تدوير ملفات السجل. يسري هذا الإعداد على جميع ملفات السجل، ويحتفظ بهذا العدد من كل منها على القرص."
+    },
+    "noUploads": {
+      "label": "منع الرفع",
+      "description": "<b>معطّل</b> يسمح لمسؤولي Notifiarr.com بجعل هذا العميل يرفع ملفات السجل إلى الموقع. <b>مفعّل</b> يمنع رفع ملفات السجل.",
+      "tooltip": "يتحكم هذا الإعداد في قدرة موقع Notifiarr.com ومسؤولي Notifiarr على جعل هذا العميل يرفع ملفات السجل إلى الموقع. نحتاج أحيانًا إلى رؤية إدخالات السجل أثناء تشخيص المشاكل، ويتيح لنا ذلك جعل العميل يرفع ملفات سجل التطبيق والتصحيح."
+    },
+    "snapshot": {
+      "timeout": {
+        "label": "المهلة",
+        "description": "مهلة عمليات اللقطات."
+      }
+    },
+    "services": {
+      "disabled": {
+        "label": "فحوصات الحالة",
+        "description": "تفعيل فحوصات الحالة أو تعطيلها.",
+        "tooltip": "عطّل مراقبة جميع فحوصات الحالة أو فعّلها من هنا."
+      },
+      "interval": {
+        "label": "فترة التحديث",
+        "description": "فترة تحديث فحوصات الحالة.",
+        "tooltip": "يتحكم هذا في عدد مرات إرسال نتائج فحوصات الحالة المجمّعة إلى Notifiarr.com. إذا تغيرت حالة أحد الفحوصات، فإنها تُرسل فورًا دائمًا."
+      },
+      "logFile": {
+        "label": "ملف سجل الخدمات",
+        "description": "مسار ملف سجل الخدمات أو مجلده.",
+        "tooltip": "يُستخدم ملف السجل لتخزين نتائج فحوصات الحالة. إذا تُرك فارغًا، تُكتب مخرجات فحوصات الحالة في ملف سجل التطبيق. إذا حددت مجلدًا دون اسم ملف، فسينشئ التطبيق ملفًا باسم Notifiarr.services.log في المجلد.",
+        "placeholder": "/path/to/services-notifiarr.log"
+      }
+    },
+    "ui": {
+      "darkMode": {
+        "label": "الوضع الداكن",
+        "description": "تفعيل الوضع الداكن أو تعطيله."
+      },
+      "language": {
+        "label": "اللغة",
+        "description": "لغة واجهة التطبيق."
+      }
+    },
+    "watchFile": {
+      "path": {
+        "label": "مسار الملف",
+        "description": "مسار الملف المراد مراقبته."
+      }
+    },
+    "endpoint": {
+      "name": {
+        "label": "الاسم",
+        "description": "اسم نقطة النهاية."
+      }
+    },
+    "command": {
+      "name": {
+        "label": "الاسم",
+        "description": "اسم الأمر.",
+        "required": "الأمر مطلوب."
+      }
+    },
+    "service": {
+      "name": {
+        "label": "الاسم",
+        "description": "اسم الخدمة."
+      }
+    },
+    "urlbase": {
+      "label": "المسار الأساسي للرابط",
+      "description": "يقدّم هذا التطبيق HTTP على / افتراضيًا. يمكنك تغيير ذلك بكتابة مسار آخر هنا.",
+      "placeholder": "/notifiarr/",
+      "tooltip": "مثال: /notifiarr/"
+    },
+    "hostId": {
+      "label": "معرّف المضيف",
+      "description": "يُستخدم معرّف المضيف لتمييز تثبيت هذا العميل بشكل فريد.",
+      "tooltip": "لا يُنصح بتغيير هذه القيمة؛ يجب أن تُكتشف تلقائيًا. لا تنسخ هذه القيمة إلى تثبيت آخر لعميل Notifiarr."
+    },
+    "clientName": {
+      "label": "اسم العميل",
+      "description": "الاسم الذي يُرسل إلى Notifiarr.com بدلًا من اسم مضيف النظام. تغيير هذه القيمة يعيد تسمية العميل في الموقع.",
+      "tooltip": "حفظ اسم للعميل يُبقي الاسم نفسه عند تغيّر اسم مضيف النظام، كما يحدث عند إعادة إنشاء حاوية Docker."
+    },
+    "serial": {
+      "label": "المسارات المتوازية",
+      "description": "تعطيل هذا الإعداد يجعل التطبيق يستخدم عددًا أقل من go routines (المسارات) عند جمع البيانات من التطبيقات المضبوطة.",
+      "tooltip": "يوزّع استخدام المعالج ويقلل استهلاك الذاكرة."
+    },
+    "retries": {
+      "label": "إعادة المحاولات",
+      "description": "تفشل الاتصالات بـ Notifiarr.com أحيانًا. يتحكم هذا في عدد مرات محاولة كل طلب عند حدوث فشل.",
+      "tooltip": "الافتراضي: 4 (القيمة 0 تستخدم الافتراضي 4)"
+    },
+    "apt": {
+      "label": "خطاف APT",
+      "description": "تتضمن حزم Notifiarr لنظامي Debian (وUbuntu) تكاملًا مع APT.",
+      "tooltip": "تتضمن حزم Notifiarr لنظامي Debian (وUbuntu) تكاملًا مع APT. يعمل هذا التكامل في كل مرة يُنفَّذ فيها أمر <b class=\"text-warning\">apt</b>. لتفعيله، اجعل هذا الحقل مفعّلًا، ثم <b>فعّل تكامل مدير الحزم في Notifiarr.com.</b> لا تتطلب هذه الميزة أن يكون العميل قيد التشغيل؛ يكفي تثبيت حزمة deb الخاصة بالعميل. لا يعمل هذا على RHEL أو توزيعات Linux غير المبنية على Debian."
+    },
+    "timeout": {
+      "label": "المهلة",
+      "description": "مهلة طلبات API إلى Notifiarr.com."
+    },
+    "fileMode": {
+      "label": "صلاحيات Unix لملف السجل",
+      "description": "صلاحيات ملفات Unix المستخدمة عند كتابة ملفات سجل جديدة.",
+      "tooltip": "القيم المقترحة من الأضيق إلى الأوسع: 0600، 0640، 0644"
+    },
+    "autoUpdate": {
+      "label": "التحديث التلقائي",
+      "description": "عدد مرات بحث التطبيق عن تحديثات. عند العثور على تحديث يُثبَّت تلقائيًا.",
+      "tooltip": "يعمل هذا على Windows فقط."
+    },
+    "unstableCh": {
+      "label": "القناة غير المستقرة",
+      "description": "تفعيل قناة التحديثات غير المستقرة يجعل التطبيق يبحث عن التحديثات التلقائية في موقع الإصدارات غير المستقرة بدلًا من GitHub.",
+      "tooltip": "متاح فقط للمستخدمين الذين لديهم صلاحية المطوّر."
+    }
+  },
+  "profile": {
+    "title": {
+      "Authentication": "المصادقة",
+      "Authorization": "التفويض"
+    },
+    "phrase": {
+      "ShowMoreDesc": "ثلاثة أنواع من المصادقة مدعومة حاليًا. خيارا وكيل المصادقة وبلا كلمة مرور متاحان فقط إذا جاء الطلب الحالي من عنوان IP وسيط صالح ومضبوط.",
+      "PasswordOnlyUsed": "لا يُستخدم اسم المستخدم وكلمة المرور إلا إذا كان نوع المصادقة كلمة المرور.",
+      "HeaderOnlyUsed": "لا يُستخدم ترويسة المصادقة إلا إذا كان نوع المصادقة ترويسة أو بلا كلمة مرور.",
+      "AuthTypeChange": "إذا تغيّر نوع المصادقة، فسجّل الخروج لإكمال العملية.",
+      "ProfileUpdated": "تم تحديث الملف الشخصي بنجاح منذ {timeDuration}!",
+      "EnterCurrentPassword": "أدخل كلمة المرور الحالية لإجراء التغييرات.",
+      "ProxyAuthDisabled": "مصادقة الوكيل معطّلة لأن الخادم الوسيط ({upstreamIp}) ليس في قائمة الخوادم الوسيطة المسموح بها.",
+      "Addit": "أضفه.",
+      "SeeWikiForAuthProxyHelp": "راجع <a href=\"https://notifiarr.wiki/pages/client/reverseProxy/\" target=\"_blank\">الويكي</a> لتعليمات إعداد وكيل المصادقة.",
+      "ShowMeMore": "أظهر المزيد.",
+      "ShowMeLess": "أظهر أقل."
+    },
+    "authType": {
+      "label": "نوع المصادقة",
+      "description": "اختر طريقة المصادقة مع العميل",
+      "options": {
+        "password": "كلمة المرور: اسم مستخدم محلي",
+        "header": "وكيل المصادقة: ترويسة",
+        "website": "بيانات اعتماد الموقع",
+        "noauth": "بلا كلمة مرور (خطر)"
+      },
+      "option_desc": {
+        "password": "هذا هو نوع المصادقة الافتراضي. اختر كلمة المرور لتسجيل الدخول إلى هذا التطبيق باسم مستخدم وكلمة مرور مضبوطين. يُدعم اسم مستخدم وكلمة مرور واحدان فقط. عند اختيار هذا الخيار يجب ملء حقلي اسم المستخدم وكلمة المرور الجديدة. إذا كان هذا هو نوع المصادقة الحالي، فيجب أيضًا ملء حقل كلمة المرور الحالية لإجراء التغييرات.",
+        "header": "اختر هذا الخيار لتسجيل الدخول إلى هذا التطبيق عبر ترويسة HTTP تحتوي على اسم المستخدم. يُعرف هذا عادةً بمصادقة الوكيل. لدينا <a href=\"https://notifiarr.wiki/pages/client/reverseProxy/\" target=\"_blank\">صفحة في الويكي</a> فيها تعليمات ضبط Nginx لهذه الميزة. عند اختيار هذا الخيار يجب أيضًا اختيار ترويسة لوكيل المصادقة. إذا لم تظهر أي ترويسات، فهذا يعني أن الوكيل الوسيط لم يرسل ترويسات صالحة.",
+        "website": "اختر هذا الخيار لتسجيل الدخول إلى هذا التطبيق ببيانات اعتماد الموقع. يتيح لك ذلك تسجيل الدخول إلى العميل ببريدك الإلكتروني أو اسم المستخدم وكلمة المرور من Notifiarr.com. كلمة مرورك آمنة دائمًا وتُشفَّر قبل إرسالها إلى العميل.",
+        "noauth": "لا يُنصح بهذا الإعداد. يسمح نوع المصادقة بلا كلمة مرور بأي طلب من أي <code>upstream IP</code> مضبوط. ويعمل أيضًا مع وكيل مصادقة لتعيين اسم المستخدم. إذا لم يوجد اسم مستخدم في الترويسة المرسلة، فيكون admin افتراضيًا."
+      }
+    },
+    "upstreams": {
+      "label": "الخوادم الوسيطة",
+      "description": "عناوين IP أو شبكات CIDR للوكلاء الموثوقين. افصل بين الشبكات بمسافات.",
+      "placeholder": "127.0.0.1 ::1",
+      "tooltip": "إذا كان عميل Notifiarr خلف وكيل عكسي (swag أو nginx وغيرهما)، فأضف عنوان IP لذلك الوكيل هنا. يمكنك أيضًا تحديد شبكات كاملة. يتحكم هذا في عنوان IP الذي يُكتب في ملف سجل خادم الويب، سواء عنوان مُرسل الطلب أو ترويسة <span class=\"text-warning\">X-Forwarded-For</span>. مطلوب عند استخدام ترويسة طلب للمصادقة، أو عند تعطيل المصادقة."
+    },
+    "header": {
+      "label": "ترويسة المصادقة",
+      "description": "اختر الترويسة التي تحتوي على اسم المستخدم",
+      "tooltip": "يعرض هذا الترويسات التي يرسلها العميل أو الخادم الوسيط والتي يمكن استخدامها لمصادقة الوكيل. يُستخدم هذا الاختيار إذا كان نوع المصادقة ترويسة أو بلا كلمة مرور. اختر الترويسة التي تعرض اسم المستخدم الصحيح. عند استخدام بلا كلمة مرور، تُستخدم الترويسة لتعيين اسم المستخدم لكنها ليست مطلوبة."
+    },
+    "username": {
+      "label": "اسم المستخدم",
+      "description": "اسم المستخدم لتسجيل الدخول",
+      "placeholder": "الافتراضي: admin"
+    },
+    "password": {
+      "label": "كلمة المرور الحالية",
+      "description": "أدخل كلمة المرور الحالية لإجراء التغييرات",
+      "placeholder": "أدخل كلمة المرور الحالية"
+    },
+    "newPass": {
+      "label": "كلمة المرور الجديدة",
+      "description": "كلمة مرور الدخول الجديدة",
+      "placeholder": "9 أحرف على الأقل"
+    }
+  },
+  "system": {
+    "BuildInformation": {
+      "title": "معلومات البناء",
+      "Branch": "الفرع",
+      "BuildUser": "مستخدم البناء",
+      "BuildDate": "تاريخ البناء",
+      "GoVersion": "إصدار Go",
+      "Integrity": "السلامة"
+    },
+    "OperatingSystem": {
+      "title": "نظام التشغيل",
+      "Hostname": "اسم المضيف",
+      "UniqueID": "المعرّف الفريد",
+      "Platform": "المنصة",
+      "KernelVersion": "إصدار النواة",
+      "VirtualizationSystem": "نظام المحاكاة الافتراضية"
+    },
+    "ClientInformation": {
+      "title": "معلومات العميل",
+      "Application": "التطبيق",
+      "Version": "الإصدار",
+      "Started": "وقت البدء",
+      "Uptime": "مدة التشغيل"
+    },
+    "StorageData": {
+      "title": "بيانات التخزين",
+      "Device": "الجهاز",
+      "Mount": "نقطة التركيب",
+      "Total": "الإجمالي",
+      "Used": "المستخدم",
+      "Free": "المتاح",
+      "FS": "نظام الملفات",
+      "ro": "للقراءة فقط"
+    },
+    "NetworkInformation": {
+      "title": "معلومات الشبكة",
+      "IPAddress": "عنوان IP",
+      "Gateway": "البوابة",
+      "Netmask": "قناع الشبكة",
+      "Interface": "الواجهة"
+    },
+    "StartupParams": {
+      "title": "معاملات التشغيل",
+      "BinaryPath": "مسار الملف التنفيذي",
+      "ConfigFile": "ملف الإعدادات",
+      "EnvironmentPrefix": "بادئة متغيرات البيئة",
+      "ExtraConfigFiles": "ملفات إعدادات إضافية",
+      "CustomAssets": "ملفات واجهة مخصصة",
+      "UserID": "معرّف المستخدم",
+      "GroupID": "معرّف المجموعة",
+      "IPAddress": "عنوان IP"
+    },
+    "UserInformation": {
+      "title": "معلومات المستخدم",
+      "Patron": "داعم",
+      "Subscriber": "مشترك",
+      "AbsoluteBadAss": "رائع بلا منازع",
+      "YesYesYouAre": "نعم، أنت كذلك فعلًا! 💚",
+      "HellaAwesome": "رائع جدًا",
+      "YoureSoGifted": "أنت موهوب جدًا، ونحن نحبك! 💜",
+      "DateFormat": "تنسيق التاريخ",
+      "InvalidAPIKey": "لم يتم تسجيل الدخول إلى Notifiarr؛ رُفض مفتاح API."
+    },
+    "EnvironmentVariables": {
+      "title": "متغيرات البيئة"
+    }
+  },
+  "MediaApps": {
+    "Plex": {
+      "title": "Plex",
+      "description": "تكامل Plex شامل، والكثير من إعداداته تُضبط في <a href=\"https://notifiarr.com/\" target=\"_blank\">موقع Notifiarr.com</a>.",
+      "name": {
+        "label": "اسم الخادم",
+        "description": "اسم خادم Plex.",
+        "placeholder": "يُعيَّن تلقائيًا من الخادم",
+        "tooltip": "يُستخدم اسم Plex Media Server في الإشعارات والسجلات وفحوصات الحالة. يعيّنه خادم Plex تلقائيًا."
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط خادم Plex.",
+        "placeholder": "http://plex.server.tv:32400"
+      },
+      "token": {
+        "label": "الرمز",
+        "description": "رمز خادم Plex.",
+        "placeholder": "pl3x-to_Ken",
+        "tooltip": "تجد طريقة العثور على رمز Plex في <a href=\"https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/\" target=\"_blank\">مقالة Plex هذه</a>."
+      }
+    },
+    "Tautulli": {
+      "title": "Tautulli",
+      "description": "يوفّر Tautulli ميزة تتيح لك إعطاء مستخدمي Plex أسماء مخصصة. بربط عميل Notifiarr مع Tautulli، تظهر تلك الأسماء المخصصة في إشعارات خادم الدردشة. عند عدم التفعيل، تُستخدم أسماء مستخدمي Plex أو عناوين بريدهم بدلًا منها. هذا اختياري تمامًا. يوفّر موقع Notifiarr الميزة نفسها ويتيح لك ربط مستخدمي Plex بأسماء مخصصة. يمكنك أيضًا إضافة نسخة Tautulli هنا لمراقبتها بفحوصات الحالة فقط.",
+      "name": {
+        "label": "اسم Tautulli",
+        "description": "اسم خدمة Tautulli."
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط خدمة Tautulli.",
+        "placeholder": "http://tautulli.server.tv:8181"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لخدمة Tautulli.",
+        "placeholder": "tautulli-api-key"
+      }
+    }
+  },
+  "SnapshotApps": {
+    "MySQL": {
+      "title": "MySQL",
+      "description": "يمكنك إضافة بيانات اعتماد MySQL إلى إعدادات عميل Notifiarr لأخذ لقطات من حالة خدمة MySQL. تلتقط هذه الميزة بيانات <code>SHOW PROCESSLIST</code> و<code>SHOW STATUS</code>. لا يلزم الوصول إلى قاعدة بيانات. مثال على الصلاحية: <code>GRANT PROCESS ON *.* to 'notifiarr'@'localhost'</code>",
+      "addInstance": "إضافة خادم MySQL",
+      "name": {
+        "label": "اسم الخادم",
+        "description": "اسم خادم MySQL.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "host": {
+        "label": "المضيف",
+        "description": "المضيف أو عنوان IP لخادم MySQL.",
+        "placeholder": "127.0.0.1"
+      },
+      "port": {
+        "label": "المنفذ",
+        "description": "منفذ خادم MySQL.",
+        "placeholder": "3306"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لخادم MySQL.",
+        "placeholder": "root"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لخادم MySQL.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Nvidia": {
+      "title": "Nvidia",
+      "description": "يعرض هذا التكامل معلومات بطاقات Nvidia الرسومية في إشعارات اللقطات. في Docker، استخدم صورة CUDA (<code>ghcr.io/notifiarr/notifiarr:cuda</code> أو <code>golift/notifiarr:cuda</code>)، وثبّت <a href=\"https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html\" target=\"_blank\" rel=\"noopener\">NVIDIA Container Toolkit</a> على الجهاز المضيف، ومرّر البطاقة الرسومية بـ <code>--gpus all</code> أو في Compose بـ <code>gpus: all</code>. لا يلزم وجود إصدار معيّن من CUDA toolkit على الجهاز المضيف.",
+      "disabled": {
+        "label": "لقطات البطاقة الرسومية",
+        "description": "تفعيل لقطات البطاقة الرسومية أو تعطيلها."
+      },
+      "busIds": {
+        "label": "معرّفات الناقل",
+        "description": "قائمة معرّفات الناقل المراد التقاطها، مفصولة بفواصل.",
+        "placeholder": "0000:00:00.0,0000:00:00.1",
+        "tooltip": "هذا معرّف الناقل للبطاقة الرسومية. تجده بتشغيل <code>nvidia-smi</code> والنظر في عمود <code>Bus Id</code>. البطاقات ذات معرّفات الناقل الأخرى تُتجاهل في اللقطة. اترك هذا الحقل فارغًا في الغالب. أضف أكثر من معرّف بأسطر جديدة."
+      },
+      "smiPath": {
+        "label": "مسار nvidia-smi",
+        "description": "مسار أمر nvidia-smi.",
+        "placeholder": "/usr/bin/nvidia-smi",
+        "tooltip": "إذا لم يكن nvidia-smi (أو nvidia-smi.exe على Windows) ضمن متغير البيئة PATH، فيمكنك إدخال المسار الكامل للملف التنفيذي هنا."
+      }
+    }
+  },
+  "StarrApps": {
+    "Radarr": {
+      "title": "Radarr",
+      "addInstance": "إضافة نسخة Radarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Radarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Radarr.",
+        "placeholder": "http://radarr.server.tv:7878"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Radarr.",
+        "placeholder": "radarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Radarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Radarr.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Sonarr": {
+      "title": "Sonarr",
+      "addInstance": "إضافة نسخة Sonarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Sonarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Sonarr.",
+        "placeholder": "http://sonarr.server.tv:8989"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Sonarr.",
+        "placeholder": "sonarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Sonarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Sonarr.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Readarr": {
+      "title": "Readarr",
+      "addInstance": "إضافة نسخة Readarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Readarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Readarr.",
+        "placeholder": "http://readarr.server.tv:8787"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Readarr.",
+        "placeholder": "readarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Readarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Readarr.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Lidarr": {
+      "title": "Lidarr",
+      "addInstance": "إضافة نسخة Lidarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Lidarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Lidarr.",
+        "placeholder": "http://lidarr.server.tv:8686"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Lidarr.",
+        "placeholder": "lidarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Lidarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Lidarr.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Prowlarr": {
+      "title": "Prowlarr",
+      "addInstance": "إضافة نسخة Prowlarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Prowlarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Prowlarr.",
+        "placeholder": "http://prowlarr.server.tv:9696"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Prowlarr.",
+        "placeholder": "prowlarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Prowlarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Prowlarr.",
+        "placeholder": "كلمة المرور"
+      }
+    }
+  },
+  "Downloaders": {
+    "Qbittorrent": {
+      "title": "Qbittorrent",
+      "addInstance": "إضافة نسخة Qbittorrent",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Qbittorrent.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Qbittorrent.",
+        "placeholder": "http://qbittorrent.server.tv:8080"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Qbittorrent.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Qbittorrent.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Rtorrent": {
+      "title": "Rtorrent",
+      "addInstance": "إضافة نسخة Rtorrent",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Rtorrent.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Rtorrent.",
+        "placeholder": "http://rtorrent.server.tv:8080"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Rtorrent.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Rtorrent.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Transmission": {
+      "title": "Transmission",
+      "addInstance": "إضافة نسخة Transmission",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Transmission.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Transmission. <b>يجب</b> أن ينتهي بـ <code>/transmission/rpc</code>.",
+        "placeholder": "http://transmission.server.tv:9091"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Transmission.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Transmission.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "Deluge": {
+      "title": "Deluge",
+      "addInstance": "إضافة نسخة Deluge",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Deluge.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Deluge.",
+        "placeholder": "http://deluge.server.tv:8112"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Deluge.",
+        "placeholder": "كلمة المرور"
+      }
+    },
+    "SabNZB": {
+      "title": "SabNZB",
+      "addInstance": "إضافة نسخة SabNZB",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة SabNZB.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة SabNZB.",
+        "placeholder": "http://sabnzb.server.tv:8080"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة SabNZB.",
+        "placeholder": "sabnzb-api-key"
+      }
+    },
+    "NZBGet": {
+      "title": "NZBGet",
+      "addInstance": "إضافة نسخة NZBGet",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة NZBGet.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة NZBGet.",
+        "placeholder": "http://nzbget.server.tv:6789"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة NZBGet.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة NZBGet.",
+        "placeholder": "كلمة المرور"
+      }
+    }
+  },
+  "SiteTunnel": {
+    "subText": "انقر زر <span class=\"text-success\">فحص الأنفاق</span>، واختر النفق صاحب أسرع زمن استجابة ليكون الأساسي. اختر نفقًا سريعًا آخر احتياطيًا.",
+    "phrases": {
+      "PrimaryTunnel": "النفق الأساسي",
+      "BackupTunnel": "النفق الاحتياطي",
+      "Ping": "فحص الأنفاق",
+      "Pinging": "جارٍ الفحص ...",
+      "ActiveTunnel": "النفق النشط: {tunnel}",
+      "TunnelStats": "إحصاءات النفق",
+      "Disconnects": "مرات الانقطاع",
+      "ConnectionPoolSize": "حجم مجمّع الاتصالات",
+      "Connecting": "جارٍ الاتصال",
+      "Idle": "خامل",
+      "Running": "يعمل",
+      "LastConnection": "آخر اتصال",
+      "LastActiveCheck": "آخر فحص نشاط",
+      "SocketURLActive": "رابط المقبس (نشط)",
+      "SocketURLInactive": "رابط المقبس (غير نشط)",
+      "SelectTunnel": "اختر نفقًا",
+      "TunnelsSaved": "تم حفظ الأنفاق منذ {timeDuration}!",
+      "TunnelStatsStale": "البيانات أعلاه قديمة دائمًا. لتحديثها، انقر رابط تحديث الخادم في رأس الصفحة."
+    }
+  },
+  "FileWatcher": {
+    "title": "الملفات المراقَبة",
+    "description": "يجب تفعيل ميزة مراقب السجلات واختيار قناة في موقع Notifiarr ليعمل هذا!",
+    "addInstance": "مراقبة ملف آخر",
+    "DeleteWatcher": "حذف المراقب",
+    "badges": {
+      "CurrentlyWatching": "قيد المراقبة",
+      "WatcherStopped": "المراقب متوقف"
+    },
+    "buttons": {
+      "StopWatcher": "إيقاف المراقب",
+      "StartWatcher": "تشغيل المراقب"
+    },
+    "titles": {
+      "RegularExpressionTester": "أداة اختبار التعابير النمطية",
+      "Expression": "التعبير",
+      "TestString": "نص الاختبار"
+    },
+    "path": {
+      "label": "مسار الملف",
+      "description": "مسار الملف المراد مراقبته. يُنصح باستخدام المسارات الكاملة.",
+      "placeholder": "/var/log/nginx/access.log",
+      "required": "المسار مطلوب",
+      "clientLog": "لا يمكن مراقبة ملف سجل العميل نفسه؛ سيؤدي ذلك إلى حلقة لا تنتهي. أخطاء العميل تُرسل أصلًا بصفة client_error_log."
+    },
+    "disabled": {
+      "label": "نشط",
+      "description": "تعطيل هذا المراقب."
+    },
+    "regex": {
+      "label": "التعبير النمطي",
+      "description": "التعبير النمطي الذي يُطابَق مع الملف.",
+      "tooltip": "تُحاط التعابير تلقائيًا بمطابق عام: <code>.*</code> لذا لا تستخدم <code>^</code> أو <code>$</code> في تعبيرك. استخدم البادئة <code>(?i)</code> لجعل التعبير غير حساس لحالة الأحرف.",
+      "placeholder": "GET.*some/path",
+      "required": "التعبير النمطي مطلوب"
+    },
+    "skip": {
+      "label": "تعابير التجاهل",
+      "description": "كل ما يطابق هذا التعبير يُتجاهل.",
+      "placeholder": "GET.*some/path"
+    },
+    "poll": {
+      "label": "الاستطلاع الدوري للملف",
+      "description": "فحص الملف دوريًا بحثًا عن تغييرات.",
+      "tooltip": "لا تعمل أحداث نظام الملفات على بعض الأنظمة. إذا لم تحدث أي مطابقة، ففعّل هذا لتشغيل الفحص الدوري للملف."
+    },
+    "pipe": {
+      "label": "أنبوب FIFO",
+      "description": "المسار أنبوب FIFO مسمّى.",
+      "tooltip": "فعّل هذا إذا كان الملف الذي تراقبه أنبوب FIFO مسمّى. غالبًا لن تحتاج إليه."
+    },
+    "mustExist": {
+      "label": "يجب أن يكون الملف موجودًا",
+      "description": "تخطّي مراقبة الملف إذا كان مفقودًا.",
+      "tooltip": "تفعيل هذا يتخطى مراقبة الملف إذا لم يكن موجودًا عند بدء التطبيق. مراقبة الملفات غير الموجودة ما زالت فيها أخطاء وقد لا تعمل أبدًا."
+    },
+    "logMatch": {
+      "label": "تسجيل المطابقات",
+      "description": "كتابة الأسطر المطابقة في سجل notifiarr.",
+      "tooltip": "تفعيل هذا يكتب السطر المطابق في سجل notifiarr. مفيد للتصحيح، لكنه قد يملأ السجل."
+    }
+  },
+  "Commands": {
+    "title": "قائمة الأوامر",
+    "addInstance": "إنشاء أمر",
+    "DeleteCommand": "حذف الأمر",
+    "description": "يُنفّذ العميل (الخادم) الأوامر. يمكن تشغيلها من هذه الواجهة أو من خادم دردشة. إذا عدّلت أمرًا فيجب حفظ الإعدادات قبل تشغيله من واجهة الويب.",
+    "Executions": "مرات التنفيذ: {count}",
+    "Failures": "مرات الفشل: {count}",
+    "LastExecution": "آخر تنفيذ",
+    "neverExecuted": "لم يُنفَّذ بعد",
+    "enterCommandArguments": "أدخل معاملات الأمر",
+    "commandRequiresArguments": "يتطلب هذا الأمر {count, plural, =1 {معاملًا واحدًا. أدخله أدناه.} =2 {معاملين. أدخلهما أدناه.} few {# معاملات. أدخلها أدناه.} other {# معاملًا. أدخلها أدناه.}}",
+    "noOutput": "لا توجد مخرجات بعد. جرّب تنفيذ الأمر ثم انقر تحديث.",
+    "refreshed": "تم التحديث منذ {timeDuration}",
+    "regexMismatch": "المعامل لا يطابق التعبير النمطي.",
+    "name": {
+      "label": "الاسم",
+      "description": "اسم الأمر. يظهر في السجل وفي الإشعارات.",
+      "placeholder": "اسم مخصص للإشعارات"
+    },
+    "command": {
+      "label": "الأمر",
+      "description": "الأمر المراد تشغيله.",
+      "required": "الأمر مطلوب",
+      "placeholder": "echo 'Hello, world!'",
+      "tooltip": "هذا هو الأمر الذي يُنفَّذ عند تشغيله.<br />انقر أيقونة علامتي الصح لتشغيل الأمر الآن. بعد انتهائه، انقر تحديث ثم إظهار المخرجات لرؤية النتائج.<br /><br />حدّد المربع لتشغيل الأمر داخل shell. على Windows يُشغَّل الأمر بـ <code>cmd.exe</code>، وعلى أنظمة التشغيل الأخرى يُشغَّل بـ <code>/bin/bash</code>. هذا مفيد للأوامر التي تحتاج ميزات shell مثل الأنابيب وإعادة التوجيه. يمكن تعريف معاملات موضعية مخصصة بهذا التنسيق: <code>({regex})</code> - أي تعبير نمطي محاط بأقواس معقوفة وأقواس عادية، مثل <code>({[a-z]})</code>. يمكن لمن يشغّل الأمر ملء هذه المعاملات، سواء في واجهة الويب هذه أو في خادم الدردشة. إذا كان للأمر معامل فهو مطلوب؛ وإذا كانت له عدة معاملات فكلها مطلوبة.<br /><br /> <h5>أمثلة</h5>أمر يستخدم معاملين: <code>/bin/ls ({-la|-l|-a|-al}) ({/tmp|/|/home|/lib})</code><br />يتيح الأمر أعلاه للمستخدم تنفيذ أي تركيبة من <code>ls -la</code> على <code>/tmp</code> أو <code>/</code> أو <code>/home</code> أو <code>/lib</code>."
+    },
+    "notify": {
+      "label": "إشعار",
+      "description": "إرسال إشعار بعد تنفيذ الأمر.",
+      "tooltip": "استلام إشعار يحتوي على مخرجات الأمر."
+    },
+    "log": {
+      "label": "تسجيل المخرجات",
+      "description": "تسجيل مخرجات الأمر.",
+      "tooltip": "كتابة مخرجات الأمر في سجل تطبيق هذا العميل."
+    },
+    "timeout": {
+      "label": "أقصى مدة للتشغيل",
+      "description": "المدة التي يمكن أن يعمل فيها الأمر قبل إنهائه."
+    }
+  },
+  "scheduler": {
+    "title": "الجدول",
+    "daysOfWeek": "أيام الأسبوع",
+    "daysOfMonth": "أيام الشهر",
+    "frequency": "التكرار",
+    "selectAFrequency": "اختر تكرارًا لإنشاء جدول.",
+    "AddATime": "إضافة وقت",
+    "empty": "إذا أردت التشغيل كل يوم، فاختر التكرار اليومي.",
+    "required": {
+      "daysOfWeek": "يجب اختيار يوم واحد على الأقل من أيام الأسبوع.",
+      "daysOfMonth": "يجب اختيار يوم واحد على الأقل من أيام الشهر.",
+      "atTimes": "يجب اختيار وقت واحد على الأقل لتشغيل الجدول."
+    },
+    "ops": {
+      "noSchedule": "بلا جدول",
+      "minutely": "كل دقيقة",
+      "hourly": "كل ساعة",
+      "daily": "يومي",
+      "weekly": "أسبوعي",
+      "monthly": "شهري"
+    },
+    "times": {
+      "noneSelected": "(لم يُحدَّد شيء)",
+      "noDaysSelected": "(لم تُحدَّد أيام)",
+      "everyMinute": "{count, plural, =1 {مرة واحدة} =2 {مرتان} few {# مرات} other {# مرة}} كل دقيقة عند الثواني {times}",
+      "everyHour": "{count, plural, =1 {مرة واحدة} =2 {مرتان} few {# مرات} other {# مرة}} كل ساعة عند الدقيقة:الثانية {times}",
+      "everyDay": "{count, plural, =1 {مرة واحدة} =2 {مرتان} few {# مرات} other {# مرة}} كل يوم في الأوقات {times}",
+      "everyWeek": "{count, plural, =1 {مرة واحدة} =2 {مرتان} few {# مرات} other {# مرة}} كل أسبوع في {daysOfWeek} في الأوقات {times}",
+      "everyMonth": "{count, plural, =1 {مرة واحدة} =2 {مرتان} few {# مرات} other {# مرة}} كل شهر في الأيام {daysOfMonth} في الأوقات {times}"
+    }
+  },
+  "Endpoints": {
+    "title": "روابط الترحيل",
+    "addInstance": "إضافة رابط ترحيل",
+    "DeleteEndpoint": "حذف الرابط",
+    "badge": {
+      "header": "{count, plural, =1 {ترويسة واحدة} =2 {ترويستان} few {# ترويسات} other {# ترويسة}}",
+      "query": "{count, plural, =1 {معامل استعلام واحد} =2 {معاملا استعلام} few {# معاملات استعلام} other {# معامل استعلام}}",
+      "body": "{count, plural, =1 {حرف واحد} =2 {حرفان} few {# أحرف} other {# حرفًا}}"
+    },
+    "name": {
+      "label": "الاسم",
+      "description": "اسم رابط الترحيل.",
+      "placeholder": "اسم مخصص للإشعارات"
+    },
+    "template": {
+      "label": "قالب البيانات",
+      "description": "تحويل البيانات وفق هذا القالب.",
+      "placeholder": "pihole",
+      "tooltip": "يستخدم الموقع القالب لمعرفة كيفية تحويل البيانات إلى إشعار في الدردشة. تجد قائمة القوالب المتاحة أو تنشئ قالبك في <a href=\"https://notifiarr.com/\" target=\"_blank\">الموقع</a> ضمن <code>Integrations: Endpoints</code>.",
+      "required": "القالب مطلوب. أدخل 'test' إذا لم تكن متأكدًا مما تُدخله."
+    },
+    "timeout": {
+      "label": "مهلة الطلب",
+      "description": "مدة انتظار اكتمال طلب HTTP."
+    },
+    "method": {
+      "label": "الطريقة",
+      "description": "طلب HTTP"
+    },
+    "url": {
+      "label": "رابط الترحيل",
+      "description": "رابط الخدمة البعيدة التي تُرحَّل بياناتها إلى الموقع.",
+      "placeholder": "https://pihole.myhome.lan/api/stats"
+    },
+    "header": {
+      "label": "ترويسات HTTP",
+      "description": "ترويسات طلب HTTP، واحدة في كل سطر.",
+      "placeholder": "Content-Type: application/json",
+      "tooltip": "تُرسل ترويسات طلب HTTP إلى الرابط كما هي. يجب أن يكون التنسيق <code>key: value</code> في كل سطر. المسافة والنقطتان مطلوبتان. تُتجاهل القيم غير الصالحة وتُحذف المسافات الزائدة."
+    },
+    "query": {
+      "label": "معاملات الاستعلام",
+      "description": "معاملات الاستعلام المراد إضافتها إلى الرابط، واحد في كل سطر.",
+      "placeholder": "apiKey=1234567890",
+      "tooltip": "تُلحق معاملات الاستعلام بالرابط. يجب أن يكون التنسيق <code>key=value</code> في كل سطر. تُتجاهل القيم غير الصالحة وتُحذف المسافات الزائدة. لا تضع الحرف <code>?</code> أو علامة العطف (<code>&</code>) في بداية السطر. تُرمَّز المفاتيح والقيم تلقائيًا للروابط."
+    },
+    "body": {
+      "label": "جسم الطلب",
+      "description": "الجسم المُرسل إلى الرابط في طلبات POST وPUT وPATCH.",
+      "placeholder": "{\"message\": \"Hello, world!\"}"
+    }
+  },
+  "metrics": {
+    "CountersReset": "تُصفَّر العدادات في هذه الصفحة عند خروج التطبيق. يوفّر التطبيق هذه العدادات عبر Prometheus. يمكنك جمعها واستخدام <a href=\"https://grafana.com/grafana/dashboards/24776-notifiarr-client/\" target=\"_blank\">لوحة Grafana لعميل Notifiarr</a> لعرضها.",
+    "ApplicationUptime": "مدة تشغيل التطبيق: &nbsp;<b>{timeDuration}</b>",
+    "logFiles": {
+      "title": "ملفات السجل",
+      "description": "عدادات ملفات السجل.",
+      "empty": "لم يُعثر على ملفات سجل."
+    },
+    "apiHits": {
+      "title": "طلبات API",
+      "description": "عدادات طلبات API الواردة.",
+      "empty": "لا توجد طلبات API بعد."
+    },
+    "httpRequests": {
+      "title": "طلبات HTTP",
+      "description": "إحصاءات طلبات HTTP الواردة. يشمل ذلك طلبات نفق websocket.",
+      "empty": "لا توجد طلبات HTTP بعد."
+    },
+    "website": {
+      "title": "طلبات الموقع",
+      "description": "الطلبات إلى Notifiarr.com.",
+      "empty": "لا توجد طلبات إلى الموقع بعد."
+    },
+    "fileWatcher": {
+      "title": "مراقب الملفات",
+      "description": "إحصاءات مراقب الملفات.",
+      "empty": "لم تُضبط أي مراقبات ملفات."
+    },
+    "apps": {
+      "title": "طلبات التطبيقات",
+      "description": "إحصاءات طلبات التطبيقات. لا تشمل هذه العدادات فحوصات الحالة.",
+      "empty": "لا توجد طلبات تطبيقات بعد."
+    },
+    "timerEvents": {
+      "title": "الإجراءات المُشغَّلة",
+      "description": "المشغّلات والمؤقتات والجداول التي نُفّذت.",
+      "empty": "لا توجد إجراءات مُشغَّلة بعد."
+    }
+  },
+  "monitoring": {
+    "ConfigureServices": "تُفعَّل فحوصات الحالة للتكاملات المضبوطة بتحديد فترة فحص لها في صفحات إعداداتها. بعض هذه الفحوصات من صفحة <go-to page=\"starrapps\">تطبيقات Starr</go-to>، أو صفحة <go-to page=\"downloaders\">تطبيقات التنزيل</go-to>، أو صفحة <go-to page=\"mediaapps\">تطبيقات الوسائط</go-to>. وباقي فحوصات الحالة المعروضة تجدها في <go-to page=\"services\">صفحة الخدمات</go-to>.",
+    "ChecksDisabled": "فحوصات الحالة: معطّلة",
+    "ChecksStopped": "فحوصات الحالة: موقوفة مؤقتًا",
+    "EnableOnConfig": "فعّل فحوصات الحالة في صفحة <go-to page=\"services\">الخدمات</go-to>.",
+    "StartChecks": "استئناف فحوصات الحالة",
+    "StopChecks": "إيقاف فحوصات الحالة مؤقتًا",
+    "stopFailed": "تعذّر إيقاف فحوصات الحالة مؤقتًا.",
+    "startFailed": "تعذّر استئناف فحوصات الحالة.",
+    "recheckFailed": "تعذّرت إعادة فحص الحالة.",
+    "checkInitiated": "بدأ فحص الحالة.",
+    "nextRefresh": "التحديث التالي بعد {timeDuration}.",
+    "refreshInterval": "فترة التحديث",
+    "cardsView": "عرض البطاقات",
+    "classicView": "العرض الكلاسيكي",
+    "hideAllOutputs": "إخفاء كل المخرجات",
+    "showAllOutputs": "إظهار كل المخرجات",
+    "check": {
+      "name": "اسم الخدمة",
+      "state": {
+        "short": "الحالة",
+        "title": "عدادات فحص الخدمة"
+      },
+      "typeExpect": "النوع/المتوقع",
+      "last": {
+        "short": "آخر فحص",
+        "title": "آخر فحص: منذ {timeDuration}",
+        "tooltip": "كم مضى على آخر فحص لهذه الخدمة.",
+        "description": "آخر فحص للخدمة في"
+      },
+      "since": {
+        "short": "منذ",
+        "title": "المدة في هذه الحالة: {timeDuration}",
+        "tooltip": "المدة التي بقيت فيها الخدمة في هذه الحالة.",
+        "description": "الخدمة في هذه الحالة منذ"
+      },
+      "interval": {
+        "short": "الفترة",
+        "title": "فترة الفحص",
+        "tooltip": "عدد مرات فحص هذه الخدمة."
+      },
+      "output": "مخرجات آخر فحص"
+    }
+  },
+  "ServiceChecks": {
+    "title": "فحوصات الحالة",
+    "DeleteCheck": "حذف فحص الحالة",
+    "addInstance": "إنشاء فحص حالة",
+    "description": "استخدم هذا النموذج لضبط فحوصات الحالة. لا تضف هنا تطبيقات starr أو الوسائط أو اللقطات أو التنزيل، بل حدّد لها فترة فحص في صفحات إعداداتها. اعرض <go-to page=\"ProcessList\">قائمة العمليات الجارية من هنا</go-to>، واستعن بها عند إنشاء فحوصات العمليات.",
+    "processListLink": "اعرض قائمة العمليات الجارية من هنا.",
+    "timeout": {
+      "label": "مهلة الفحص",
+      "description": "مدة انتظار اكتمال فحص الخدمة."
+    },
+    "interval": {
+      "label": "فترة الفحص",
+      "description": "عدد مرات فحص الخدمة."
+    },
+    "name": {
+      "label": "اسم الفحص",
+      "description": "اسم فريد للخدمة المراقَبة.",
+      "placeholder": "اسم مخصص للإشعارات",
+      "tooltip": "اسم الخدمة المراقَبة. يُستخدم لتمييز الخدمة في الإشعارات. يجب أن يكون لكل خدمة اسم فريد."
+    },
+    "type": {
+      "label": "نوع الفحص",
+      "description": "نوع الفحص المراد تنفيذه.",
+      "tooltip": "يتيح لك نوع فحص العملية مراقبة أن عملية ما قيد التشغيل. ويتيح فحص رابط HTTP مراقبة إمكانية الوصول إلى رابط. ويتيح فحص منفذ TCP مراقبة الاتصال بمنفذ TCP. ويتيح نوعا فحص Ping مراقبة إمكانية الوصول إلى عنوان IP أو مضيف.",
+      "options": {
+        "process": "فحص العملية",
+        "http": "فحص رابط HTTP",
+        "tcp": "إمكانية الوصول إلى منفذ TCP",
+        "ping": "فحص Ping عبر UDP",
+        "icmp": "فحص Ping عبر ICMP"
+      }
+    },
+    "url": {
+      "label": "الرابط",
+      "description": "رابط الخدمة المراقَبة.",
+      "placeholder": "https://my.site"
+    },
+    "http": {
+      "headers": {
+        "label": "ترويسات HTTP",
+        "description": "ترويسات طلب HTTP، واحدة في كل سطر.",
+        "placeholder": "Content-Type: application/json"
+      },
+      "codes": {
+        "label": "رموز الاستجابة المقبولة",
+        "description": "أي رمز هنا يُعدّ مقبولًا. إذا ردّت الخدمة برمز آخر يُنشأ إشعار.",
+        "required": "يلزم رمز استجابة متوقع واحد على الأقل."
+      }
+    },
+    "tcp": {
+      "value": {
+        "label": "المضيف والمنفذ",
+        "description": "أدخل host:port أو host:ip للتحقق من الاتصال.",
+        "placeholder": "127.0.0.1:22",
+        "tooltip": "يُنصح عمومًا بعنوان IP. إذا أردت اختبار DNS أيضًا فاستخدم اسم مضيف. التنسيق هو <code>host:port</code>. يجب ألا توجد مسافات أو أحرف إضافية.",
+        "required": "يلزم مضيف ومنفذ بينهما نقطتان."
+      }
+    },
+    "ping": {
+      "value": {
+        "label": "المضيف أو IP",
+        "description": "أدخل المضيف أو عنوان IP للتحقق من إمكانية الوصول.",
+        "placeholder": "127.0.0.1",
+        "tooltip": "يُنصح عمومًا بعنوان IP. إذا أردت اختبار DNS أيضًا فاستخدم اسم مضيف. التنسيق هو <code>host</code> أو <code>10.11.12.13</code>. يجب ألا توجد مسافات أو أحرف إضافية. لتعمل فحوصات UDP على Linux، يجب تفعيلها بهذا الأمر: <code>sudo sysctl -w net.ipv4.ping_group_range=\"0 2147483647\"</code>. وللسماح بفحوصات ICMP على Linux، يجب منح الملف التنفيذي notifiarr صلاحيات بهذا الأمر: <code>sudo setcap cap_net_raw=+ep /usr/bin/notifiarr</code>. أسهل طريقة لتشغيل النوعين في Docker هي تفعيل الوضع المميز، ويمكنك أيضًا ضبط الصلاحيات.",
+        "required": "يلزم مضيف أو عنوان IP."
+      },
+      "count": {
+        "label": "العدد",
+        "description": "عدد الحزم المراد إرسالها.",
+        "placeholder": "10",
+        "required": "يلزم عدد حزم أكبر من صفر."
+      },
+      "minimum": {
+        "label": "الحد الأدنى",
+        "description": "أقل عدد من الحزم يجب استلامه.",
+        "placeholder": "10",
+        "required": "يلزم حد أدنى من الحزم أكبر من صفر."
+      },
+      "interval": {
+        "label": "الفترة",
+        "description": "الفاصل بالملي ثانية بين الحزم.",
+        "placeholder": "100"
+      }
+    },
+    "process": {
+      "value": {
+        "label": "مطابقة العملية",
+        "description": "اسم العملية المراد فحصها.",
+        "placeholder": "notifiarr",
+        "tooltip": "اسم العملية المراد فحصها، كما يظهر في قائمة العمليات. تُستخدم مطابقة نصية بحرف بدل على طرفي القيمة المُدخلة، لذا كلما كانت معاملاتك أدق كانت المطابقة أفضل.",
+        "required": "اسم العملية مطلوب."
+      },
+      "running": {
+        "label": "قيد التشغيل",
+        "description": "إرسال تنبيه إذا كانت العملية قيد التشغيل.",
+        "tooltip": "اختيار هذا يُطلق تنبيه خلل إذا وُجدت العملية قيد التشغيل. اختر هذا الخيار إذا أردت إشعارًا عند بدء العملية."
+      },
+      "restarts": {
+        "label": "إعادات التشغيل",
+        "description": "إرسال تنبيه إذا أُعيد تشغيل العملية.",
+        "tooltip": "اختيار هذا يُطلق تنبيه خلل إذا تبيّن أن العملية أُعيد تشغيلها. اختر هذا الخيار إذا أردت إشعارًا عند تغيّر PID."
+      },
+      "minimum": {
+        "label": "الحد الأدنى",
+        "description": "أقل عدد من العمليات الجارية التي يجب أن تطابق القيمة.",
+        "required": "يلزم حد أدنى من العمليات أكبر من صفر.",
+        "tooltip": "إذا أدخلت 2 فستصلك إشعارات عندما يكون عدد العمليات الجارية أقل من 2. استخدم هذا لتنبيهك عند قلة العمليات الجارية."
+      },
+      "maximum": {
+        "label": "الحد الأقصى",
+        "description": "أكبر عدد من العمليات الجارية التي يمكن أن تطابق القيمة.",
+        "tooltip": "إذا أدخلت 2 فستصلك إشعارات عندما يكون عدد العمليات الجارية أكثر من 2. استخدم هذا لتنبيهك عند كثرة العمليات الجارية."
+      }
+    }
+  },
+  "Actions": {
+    "titles": {
+      "Triggers": "المشغّلات",
+      "Timers": "المؤقتات",
+      "Schedules": "الجداول",
+      "Trigger": "المشغّل",
+      "Timer": "المؤقت",
+      "SiteCrons": "مؤقتات الموقع",
+      "Counter": "العدّاد",
+      "Interval": "الفترة",
+      "Schedule": "الجدول",
+      "Type": "النوع",
+      "When": "الموعد",
+      "Action": "الإجراء",
+      "Never": "أبدًا",
+      "Filter": "التصفية"
+    },
+    "descriptions": {
+      "Triggers": "هذه الإجراءات ليس لها مؤقت ولا جدول.",
+      "Timers": "هذه الإجراءات لها مؤقت.",
+      "Schedules": "هذه الإجراءات لها جدول.",
+      "SiteCrons": "ينشئ الموقع هذه الإجراءات ليخفف عن نفسه تتبع المؤقتات."
+    },
+    "triggers": {
+      "TrigPlexEmptyTrash": {
+        "label": "إفراغ سلة محذوفات Plex"
+      },
+      "TrigUploadFile": {
+        "label": "رفع ملف السجل إلى الموقع",
+        "button": "رفع السجل الآن",
+        "success": "تم رفع ملف السجل إلى الموقع.",
+        "options": {
+          "choose": "اختر ملفًا لرفعه.",
+          "app": "ملف سجل التطبيق.",
+          "debug": "ملف سجل التصحيح.",
+          "http": "ملف سجل HTTP."
+        }
+      },
+      "TrigPlexSessions": {
+        "label": "جمع جلسات Plex",
+        "button": "جمع الجلسات الآن",
+        "success": "تم جمع جلسات Plex."
+      },
+      "TrigPlexSessionsCheck": {
+        "label": "التحقق من جلسات Plex المنتهية"
+      },
+      "TrigDashboard": {
+        "label": "تحديث لوحة المعلومات",
+        "button": "تحديث لوحة المعلومات",
+        "success": "بدأ تحديث لوحة المعلومات."
+      },
+      "TrigMDBListSync": {
+        "label": "مزامنة قائمة MDB",
+        "button": "مزامنة قائمة MDB",
+        "success": "بدأت مزامنة قائمة MDB."
+      },
+      "TrigCollectionGaps": {
+        "label": "النواقص في المجموعات",
+        "button": "فحص النواقص في المجموعات",
+        "success": "بدأ فحص النواقص في المجموعات."
+      },
+      "TrigCFSyncLidarr": {
+        "label": "مزامنة ملفات التعريف والتنسيقات في Lidarr",
+        "button": "مزامنة كل نسخ Lidarr",
+        "success": "بدأت مزامنة ملفات التعريف والتنسيقات في Lidarr."
+      },
+      "TrigCFSyncRadarr": {
+        "label": "مزامنة ملفات التعريف والتنسيقات في Radarr",
+        "button": "مزامنة كل نسخ Radarr",
+        "success": "بدأت مزامنة ملفات التعريف والتنسيقات في Radarr."
+      },
+      "TrigCFSyncSonarr": {
+        "label": "مزامنة ملفات التعريف والتنسيقات في Sonarr",
+        "button": "مزامنة كل نسخ Sonarr",
+        "success": "بدأت مزامنة ملفات التعريف والتنسيقات في Sonarr."
+      },
+      "TrigStop": {
+        "label": "إعادات تحميل العميل",
+        "button": "إعادة تحميل العميل"
+      },
+      "TrigSnapshot": {
+        "label": "جمع اللقطات",
+        "button": "تحديث اللقطة",
+        "success": "بدأ جمع اللقطات."
+      },
+      "TrigProwlarrCorrupt": {
+        "label": "تلف قاعدة بيانات Prowlarr",
+        "button": "فحص Prowlarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Prowlarr."
+      },
+      "TrigLidarrCorrupt": {
+        "label": "تلف قاعدة بيانات Lidarr",
+        "button": "فحص Lidarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Lidarr."
+      },
+      "TrigRadarrCorrupt": {
+        "label": "تلف قاعدة بيانات Radarr",
+        "button": "فحص Radarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Radarr."
+      },
+      "TrigReadarrCorrupt": {
+        "label": "تلف قاعدة بيانات Readarr",
+        "button": "فحص Readarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Readarr."
+      },
+      "TrigSonarrCorrupt": {
+        "label": "تلف قاعدة بيانات Sonarr",
+        "button": "فحص Sonarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Sonarr."
+      },
+      "TrigProwlarrBackup": {
+        "label": "نسخ قاعدة بيانات Prowlarr الاحتياطية",
+        "button": "فحص Prowlarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Prowlarr الاحتياطية."
+      },
+      "TrigLidarrBackup": {
+        "label": "نسخ قاعدة بيانات Lidarr الاحتياطية",
+        "button": "فحص Lidarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Lidarr الاحتياطية."
+      },
+      "TrigRadarrBackup": {
+        "label": "نسخ قاعدة بيانات Radarr الاحتياطية",
+        "button": "فحص Radarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Radarr الاحتياطية."
+      },
+      "TrigReadarrBackup": {
+        "label": "نسخ قاعدة بيانات Readarr الاحتياطية",
+        "button": "فحص Readarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Readarr الاحتياطية."
+      },
+      "TrigSonarrBackup": {
+        "label": "نسخ قاعدة بيانات Sonarr الاحتياطية",
+        "button": "فحص Sonarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Sonarr الاحتياطية."
+      },
+      "TrigUpCheck": {
+        "label": "فحص اتصال العميل بالموقع"
+      },
+      "TrigEndpointURL": {
+        "label": "رابط نقطة النهاية المُرحَّل إلى الموقع: {name}",
+        "button": "تشغيل نقطة النهاية",
+        "success": "بدأ ترحيل رابط نقطة النهاية."
+      },
+      "TrigCustomCommand": {
+        "label": "أمر مخصص: {name}",
+        "button": "تشغيل الأمر",
+        "success": "بدأ الأمر المخصص."
+      },
+      "TrigAutoUpdate": {
+        "label": "التحقق من التحديث التلقائي"
+      },
+      "TrigCFSyncLidarrInt": {
+        "label": "مزامنة التنسيقات المخصصة في Lidarr لكل نسخة"
+      },
+      "TrigCFSyncRadarrInt": {
+        "label": "مزامنة التنسيقات المخصصة في Radarr لكل نسخة"
+      },
+      "TrigCFSyncSonarrInt": {
+        "label": "مزامنة التنسيقات المخصصة في Sonarr لكل نسخة"
+      },
+      "TrigCustomCronTimer": {
+        "label": "مؤقت الموقع: {name}",
+        "button": "تشغيل المؤقت الآن",
+        "success": "بدأ مؤقت الموقع."
+      },
+      "TrigDownloadingItems": {
+        "label": "العناصر قيد التنزيل / المكتملة"
+      },
+      "TrigLidarrQueue": {
+        "label": "تخزين قائمة انتظار Lidarr مؤقتًا"
+      },
+      "TrigRadarrQueue": {
+        "label": "تخزين قائمة انتظار Radarr مؤقتًا"
+      },
+      "TrigReadarrQueue": {
+        "label": "تخزين قائمة انتظار Readarr مؤقتًا"
+      },
+      "TrigSonarrQueue": {
+        "label": "تخزين قائمة انتظار Sonarr مؤقتًا"
+      },
+      "TrigStuckItems": {
+        "label": "فحص العناصر العالقة",
+        "button": "البحث عن العناصر العالقة",
+        "success": "بدأ فحص العناصر العالقة."
+      },
+      "TrigPollSite": {
+        "label": "الاستطلاع الدوري للموقع"
+      }
+    }
+  },
+  "LogFiles": {
+    "titles": {
+      "Name": "اسم الملف",
+      "Age": "العمر",
+      "Bytes": "البايتات",
+      "InUse": "قيد الاستخدام",
+      "Mode": "الأذونات",
+      "Owner": "المالك",
+      "Path": "المسار",
+      "Date": "التاريخ",
+      "FileList": "قائمة الملفات",
+      "Details": "التفاصيل",
+      "FileContent": "محتوى الملف",
+      "FollowingFile": "الملف المتابَع",
+      "LineCount": "عدد الأسطر",
+      "OpenFile": "فتح الملف {fileName}",
+      "TailFile": "متابعة الملف {fileName}",
+      "Tailing": "قيد المتابعة"
+    },
+    "button": {
+      "download": "تنزيل",
+      "upload": "رفع",
+      "delete": "حذف",
+      "add": "إضافة",
+      "reload": "إعادة تحميل",
+      "tooltip": "زر <b>تنزيل</b> ينزّل الملف إلى حاسوبك. زر <b>رفع</b> يرفع الملف إلى خادم Notifiarr.com، ولا يرى الملفات المرفوعة إلا المسؤولون. زر <b>حذف</b> يحذف الملف من قرصك. لا يمكن حذف الملفات قيد الاستخدام، أي التي يكتب فيها هذا التطبيق سجلاته حاليًا."
+    },
+    "Error": "خطأ في تحميل ملف السجل: {error}",
+    "DeleteFile": "حذف {filePath}",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء.",
+    "deleteError": "خطأ في حذف ملف السجل: {error}",
+    "deleteSuccess": "تم حذف ملف السجل: {file}",
+    "uploadError": "خطأ في رفع ملف السجل: {error}",
+    "uploadSuccess": "جارٍ رفع ملف السجل: {file}",
+    "NoFileSelected": "لم يُحدَّد ملف.",
+    "SelectFile": "اختر ملفًا لترى محتواه!",
+    "FilesInDirs": "{fileCount} ملفات في {dirCount} مجلدات",
+    "ToggleLinesOrder": "عكس ترتيب الأسطر",
+    "ToggleColors": "تبديل الألوان الافتراضية",
+    "AddMoreLines": "إضافة مزيد من الأسطر",
+    "Reload": "إعادة تحميل ملف السجل",
+    "Highlight": "تمييز",
+    "ToggleLineWrap": "تبديل التفاف الأسطر",
+    "FollowTooltip": "تتابع الأزرار في هذا العمود الملف أثناء الكتابة فيه.",
+    "Tooltip": "<ol><li>الزر البرتقالي الأول على اليسار يعكس ترتيب أسطر الملف. افتراضيًا تُرتَّب تنازليًا حسب ترتيب كتابتها. النقر على الزر يعكس الملف فيصبح من الأقدم إلى الأحدث. هذا مفيد عند متابعة ملف تجري الكتابة فيه.</li><li>الزر البنفسجي الثاني يبدّل ألوان تمييز الأسطر المدمجة. كما أنه يدور عند حدوث شيء.</li><li>حقل الرقم يحدد عدد الأسطر المراد تحميلها أو إضافتها. عند متابعة ملف، يحدد الرقم عدد الأسطر المعروضة.</li><li>النقر على زر الإضافة يضيف ذلك العدد من الأسطر إلى أعلى الملف مستخدمًا عدد الأسطر الحالي إزاحةً. زر الإضافة معطّل في الملفات قيد الاستخدام لأنه لا يمكن معرفة عدد الأسطر المكتوبة منذ آخر تحديث. عند متابعة الملفات قيد الاستخدام، يُستبدل زر الإضافة بمؤشر.</li><li>النقر على زر إعادة التحميل يعيد تحميل ذلك العدد من الأسطر من نهاية الملف.</li><li>استخدم حقل التمييز لإبراز نص معيّن.</li><li>الزر الأخير يبدّل التفاف الأسطر.</li></ol>"
+  },
+  "Nodal": {
+    "button": {
+      "refresh": "تحديث بيانات الصفحة",
+      "fullscreen": "تبديل ملء الشاشة",
+      "raw": "تبديل البيانات الخام"
+    },
+    "noResponse": "لا توجد بيانات استجابة."
+  },
+  "ProcessList": {
+    "title": "قائمة العمليات الجارية",
+    "error": "خطأ في تحميل قائمة العمليات: {error}",
+    "noData": "لم تُرجَع قائمة عمليات.",
+    "footer": "عُثر على {count} عملية.",
+    "button": {
+      "wrapOn": "تفعيل التفاف الأسطر",
+      "wrapOff": "إيقاف التفاف الأسطر"
+    }
+  },
+  "ClientInfo": {
+    "title": "بيانات بدء التشغيل",
+    "error": "خطأ في تحميل بيانات بدء التشغيل: {error}",
+    "noData": "لم تُرجَع بيانات بدء التشغيل.",
+    "description": "هذه هي البيانات التي أرسلها Notifiarr.com إلى العميل عند بدء تشغيله. تحتوي على إعدادات العميل ومعلومات أخرى."
+  },
+  "Integrations": {
+    "titles": {
+      "Size": "الحجم",
+      "DashboardAge": "عمر لوحة المعلومات",
+      "CacheAge": "عمر الذاكرة المؤقتة",
+      "StatusAge": "عمر الحالة",
+      "Version": "الإصدار",
+      "Branch": "الفرع",
+      "BuildTime": "وقت البناء"
+    },
+    "DriveData": {
+      "title": "بيانات الأقراص",
+      "driveInformation": {
+        "title": "معلومات الأقراص"
+      },
+      "mdStatRaid": {
+        "title": "مصفوفة RAID في MDStat"
+      },
+      "titles": {
+        "Drive": "القرص",
+        "Temp": "الحرارة",
+        "Health": "السلامة",
+        "Age": "العمر",
+        "Setting": "الإعداد",
+        "Value": "القيمة"
+      }
+    },
+    "Snapshot": {
+      "title": "بيانات اللقطة الخام",
+      "Age": "عمر اللقطة",
+      "Data": "بيانات اللقطة",
+      "Latest": "أحدث لقطة",
+      "System": "لقطة النظام",
+      "titles": {
+        "CPUPercent": "نسبة المعالج",
+        "MemoryFree": "الذاكرة المتاحة",
+        "MemoryUsed": "الذاكرة المستخدمة",
+        "MemoryTotal": "إجمالي الذاكرة",
+        "UserCPUTime": "وقت المعالج للمستخدم",
+        "SystemCPUTime": "وقت المعالج للنظام",
+        "IdleCPUTime": "وقت خمول المعالج",
+        "NvidiaGPUs": "بطاقات Nvidia الرسومية",
+        "MySQLServers": "خوادم MySQL",
+        "IPMISensors": "مستشعرات IPMI",
+        "Synology": "Synology",
+        "RaidConfigs": "إعدادات RAID",
+        "ZFSPools": "مجمّعات ZFS",
+        "Processes": "العمليات",
+        "DriveTemps": "حرارة الأقراص",
+        "DriveHealth": "سلامة الأقراص",
+        "DiskUsage": "استخدام الأقراص",
+        "DiskQuotas": "حصص الأقراص",
+        "IOTop": "IO Top",
+        "IOStat": "IO Stat",
+        "IOStat2": "IO Stat 2"
+      }
+    },
+    "starrTitles": {
+      "QueueAge": "عمر قائمة الانتظار",
+      "QueueSize": "حجم قائمة الانتظار",
+      "Elapsed": "المنقضي",
+      "Shows": "المسلسلات",
+      "Episodes": "الحلقات",
+      "Movies": "الأفلام",
+      "Books": "الكتب",
+      "Editions": "الإصدارات",
+      "Tracks": "المقاطع",
+      "Artists": "الفنانون",
+      "OnDisk": "على القرص",
+      "Missing": "المفقود"
+    },
+    "downloadTitles": {
+      "Downloads": "التنزيلات",
+      "Incomplete": "غير مكتمل",
+      "Downloading": "قيد التنزيل",
+      "Paused": "موقوف مؤقتًا",
+      "TotalSize": "الحجم الإجمالي",
+      "Errors": "الأخطاء",
+      "Downloaded": "المُنزَّل",
+      "Uploading": "قيد الرفع",
+      "Uploaded": "المرفوع",
+      "Seeding": "قيد المشاركة",
+      "Month": "الشهر",
+      "Week": "الأسبوع",
+      "Day": "اليوم"
+    },
+    "lidarrDashboard": {
+      "title": "لوحة Lidarr الخام"
+    },
+    "radarrDashboard": {
+      "title": "لوحة Radarr الخام"
+    },
+    "readarrDashboard": {
+      "title": "لوحة Readarr الخام"
+    },
+    "sonarrDashboard": {
+      "title": "لوحة Sonarr الخام"
+    },
+    "delugeDashboard": {
+      "title": "لوحة Deluge الخام"
+    },
+    "nzbgetDashboard": {
+      "title": "لوحة NZBGet الخام"
+    },
+    "qbitDashboard": {
+      "title": "لوحة QBit الخام"
+    },
+    "rtorrentDashboard": {
+      "title": "لوحة rTorrent الخام"
+    },
+    "transmissionDashboard": {
+      "title": "لوحة Transmission الخام"
+    },
+    "sabnzbdDashboard": {
+      "title": "لوحة SabNZBD الخام"
+    },
+    "sonarrQueue": {
+      "title": "قائمة انتظار Sonarr الخام"
+    },
+    "radarrQueue": {
+      "title": "قائمة انتظار Radarr الخام"
+    },
+    "readarrQueue": {
+      "title": "قائمة انتظار Readarr الخام"
+    },
+    "lidarrQueue": {
+      "title": "قائمة انتظار Lidarr الخام"
+    },
+    "prowlarrStatus": {
+      "title": "معلومات Prowlarr الخام"
+    },
+    "radarrStatus": {
+      "title": "معلومات Radarr الخام"
+    },
+    "readarrStatus": {
+      "title": "معلومات Readarr الخام"
+    },
+    "sonarrStatus": {
+      "title": "معلومات Sonarr الخام"
+    },
+    "lidarrStatus": {
+      "title": "معلومات Lidarr الخام"
+    },
+    "tautulliStatus": {
+      "title": "معلومات Tautulli الخام"
+    },
+    "tautulliUsers": {
+      "title": "مستخدمو Tautulli"
+    },
+    "tautulliUsersJson": {
+      "title": "مستخدمو Tautulli الخام"
+    },
+    "plexStatus": {
+      "title": "معلومات خادم Plex Media Server"
+    },
+    "plexSessions": {
+      "title": "الجلسات الحالية على Plex Media Server",
+      "footer": "تُعرض جلسات Plex الحالية، لا البيانات المخزنة مؤقتًا. اطّلع على نافذة JSON الخام لرؤية البيانات المخزنة."
+    },
+    "plexSessionsJson": {
+      "title": "جلسات Plex Media Server الخام"
+    },
+    "mediaTitles": {
+      "Country": "الدولة",
+      "PushNotifications": "الإشعارات الفورية",
+      "PlexPass": "Plex Pass",
+      "ServerOwner": "مالك الخادم",
+      "Sessions": "الجلسات",
+      "SessionsAge": "عمر الجلسات",
+      "Users": "المستخدمون",
+      "User": "المستخدم",
+      "PlexUsername": "اسم مستخدم Plex",
+      "CustomName": "الاسم المخصص",
+      "Email": "البريد الإلكتروني",
+      "Session": "الجلسة",
+      "Complete": "اكتمل",
+      "Encoding": "الترميز",
+      "Title": "العنوان"
+    },
+    "phrases": {
+      "NoCachedSessions": "لا توجد جلسات مخزنة مؤقتًا.",
+      "NoPlexData": "لا توجد بيانات لتكامل Plex.",
+      "StateForTime": "{state} منذ {timeDuration}"
+    }
+  },
+  "Languages": {
+    "menuTitle": "مساعدة اللغات",
+    "title": "دعم الترجمة",
+    "body": "هذا التطبيق متاح بعدة لغات. يمكنك تغيير اللغة بالنقر على أداة اختيار اللغة في قائمة الملف الشخصي. بعض اللغات ليس لها مترجمون نشطون، لذا قد تكون بعض الترجمات ناقصة. إذا كنت مهتمًا بالمساعدة في ترجمة التطبيق، <a href=\"https://notifiarr.com/discord\" target=\"_blank\">زرنا على Discord</a>. ادخل قناة <code>#role-request</code> واكتب <code>!roleTranslate</code>. سيمنحك ذلك الوصول إلى قناة <code>#translate</code>. انضم إليها وأبدِ اهتمامك."
+  },
+  "ApiDocs": {
+    "Choose": "اختر واجهة API لعرضها",
+    "Contrast": "يُرجى الإبلاغ عن أي مشكلات في تباين الألوان في هذه الصفحة.",
+    "BasePath": "<b>المسار الأساسي</b>: <code>{basePath}</code>",
+    "api": {
+      "title": "واجهة API الخاصة ({basePath})",
+      "body": "هذه مواصفات API لموقع Notifiarr.com. يستخدم الموقع هذه الواجهة للتفاعل مع العميل."
+    },
+    "ui": {
+      "title": "واجهة الويب ({basePath})",
+      "body": "هذه المواصفات للطرق التي تستخدمها الواجهة الأمامية لعميل Notifiarr للتفاعل مع الخادم الخلفي. أنت تستخدم الواجهة الأمامية الآن."
+    }
+  },
+  "TestAllInstances": {
+    "title": "اختبار كل النسخ",
+    "Instance": "النسخة",
+    "Message": "الرسالة",
+    "Status": "الحالة",
+    "Updated": "<b>آخر تحديث للاختبار</b>: <code>{timeDuration}</code>",
+    "TestElapsed": "<b>مدة الاختبار</b>: <code>{timeDuration}</code>",
+    "Concurrency": "<b>التزامن</b>: <code>{workerCount}</code>",
+    "Tested": "<b>النسخ المختبرة</b>: <code>{testCount}</code>",
+    "clickRefresh": "انقر زر التحديث أعلى اليمين لإعادة الاختبار.",
+    "footer": "استخدم أداة استكشاف الأخطاء هذه للتحقق من أن كل نسخك يمكن الوصول إليها ومضبوطة بشكل صحيح. المهلة ثابتة على 15 ثانية، وهي قريبة من المدة التي ينتظرها الموقع للرد."
+  },
+  "FileBrowser": {
+    "tooltip": {
+      "Go": "<code>cd {path}</code><br />الانتقال إلى المسار المُدخل.",
+      "SelectPath": "اختيار المسار: <code>{path}</code>",
+      "Up": "<code>cd ..</code><br />الانتقال إلى المجلد الأب."
+    },
+    "FilterFiles": "تصفية الملفات",
+    "CreateFileIn": "سيُنشأ الملف في المسار: <code>{path}</code>",
+    "CreateFolderIn": "سيُنشأ المجلد في المسار: <code>{path}</code>",
+    "Files": "الملفات: {count}",
+    "Folders": "المجلدات: {count}",
+    "FilesFiltered": "الملفات: {count}، بعد التصفية: {filtered}",
+    "FoldersFiltered": "المجلدات: {count}، بعد التصفية: {filtered}",
+    "Selected": "المحدد: <code>{path}</code>",
+    "Created": "تم الإنشاء: {path}",
+    "Creating": "جارٍ الإنشاء...",
+    "InvalidPath": "المسار المُدخل غير صالح. لا تضع شرطات مائلة (<code>/</code> أو <code>\\</code>).",
+    "FilterFilesDesc": "استخدم مصفاة الملفات للبحث السريع في قائمة الملفات المعروضة، وهي مفيدة في المجلدات التي تحوي ملفات كثيرة. استخدم زر <code>Menu</code> لإنشاء مجلد أو ملف جديد. لاختيار ملف غير موجود، اكتبه في شريط <code>Path</code> وانقر زر علامة الصح الخضراء. أو استخدم عنصر القائمة <code>Create File</code> لإنشائه."
+  },
+  "Plex": {
+    "URLNotConfigured": "رابط Plex غير مضبوط. <go-to page=\"mediaApps\" subPage=\"plex\">اضبطه من هنا</go-to>.",
+    "TokenNotConfigured": "رمز Plex غير مضبوط. <go-to page=\"mediaApps\" subPage=\"plex\">اضبطه من هنا</go-to>.",
+    "Disabled": "Plex معطّل إداريًا. <go-to page=\"mediaApps\" subPage=\"plex\">فعّله من هنا</go-to>.",
+    "WaitingForWebhooks": "بانتظار خطافات Plex...",
+    "WebhooksReceived": "الخطافات المستلمة: <code>{count}</code>",
+    "NoStatus": "لا توجد معلومات مخزنة عن Plex Media Server. قد يعني هذا أن رابط Plex أو رمزه غير صالح، أو أن المهلة قصيرة جدًا. راجع <go-to page=\"logFiles\">سجلات التطبيق</go-to> لمزيد من المعلومات.",
+    "WebhookNote": "<p>هل <a href=\"https://notifiarr.wiki/pages/client/afterInstall/#plex-webhook\" target=\"_blank\">ضبطت خطاف Plex</a> من قبل؟</p><p>إذا لم يزدد عدّاد الخطافات عند إيقاف عرض مسلسل وتشغيله، فجرّب إعادة تشغيل Plex Media Server. إذا لم ينجح ذلك، فراجع <go-to page=\"logFiles\">سجلات http</go-to> بحثًا عن طلبات غير صالحة. إذا لم تجد أيًا منها، فقد يعني ذلك أن رابط الخطاف المضبوط في Plex خاطئ. يجب أن يبدو هكذا: <spoiler-toggle><code>{webhookUrl}</code></spoiler-toggle> لكن هذا قد لا يكون دقيقًا ويعتمد على إعدادات خادمك.</p> بعض مزودي الويب يحجبون الوصول إلى المسار <code>{urlbase}plex</code>، لذا يقبل هذا التطبيق خطاف Plex أيضًا على المسار <code>{urlbase}</code> وعلى <code>{urlbase}api/plex/post</code>. نوفّر هذه المرونة لضمان استقرار الإشعارات.",
+    "WebsiteSettings": "إعدادات الموقع",
+    "AccountMap": "ربط الحسابات",
+    "ActivityDelay": "تأخير النشاط",
+    "WebhookCoolDown": "فترة تهدئة الخطاف",
+    "SessionsInterval": "فترة الجلسات",
+    "MoviesFinished": "اكتمال الأفلام",
+    "SeriesFinished": "اكتمال المسلسلات",
+    "NoActivity": "لا يوجد نشاط"
+  }
+}
