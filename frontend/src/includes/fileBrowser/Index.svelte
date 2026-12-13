@@ -88,9 +88,11 @@
         {#if fb.input !== fb.wd.path}
           <!-- Go button. -->
           <Button id="goBut" type="submit" color="primary" outline>
-            <T id="buttons.Go" /></Button>
+            <T id="buttons.Go" />
+          </Button>
           <Tooltip target="goBut">
-            <T id="FileBrowser.tooltip.Go" path={fb.input} /></Tooltip>
+            <T id="FileBrowser.tooltip.Go" path={fb.input} />
+          </Tooltip>
         {/if}
 
         {#if !file || fb.input !== fb.wd.path}
@@ -104,7 +106,8 @@
             <Fa i={Check} c1="limegreen" d1="green" btn />
           </Button>
           <Tooltip target="fBut">
-            <T id="FileBrowser.tooltip.SelectPath" path={fb.input} /></Tooltip>
+            <T id="FileBrowser.tooltip.SelectPath" path={fb.input} />
+          </Tooltip>
         {/if}
       </InputGroup>
     </form>

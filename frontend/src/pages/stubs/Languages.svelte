@@ -12,4 +12,5 @@
 </script>
 
 <Nodal bind:isOpen title={page.id} size="lg" esc>
-  <T id="{page.id}.body" /></Nodal>
+  <T id="{page.id}.body" />
+</Nodal>

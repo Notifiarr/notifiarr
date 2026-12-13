@@ -29,8 +29,10 @@
   {/if}
   {#snippet footer()}
     <Button color="danger" {onclick} disabled={shutdown}>
-      {$_('buttons.Confirm')}</Button>
+      {$_('buttons.Confirm')}
+    </Button>
     <Button color="secondary" onclick={() => (isOpen = false)} disabled={shutdown}>
-      {$_('buttons.Cancel')}</Button>
+      {$_('buttons.Cancel')}
+    </Button>
   {/snippet}
 </Nodal>

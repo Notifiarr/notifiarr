@@ -52,18 +52,21 @@
           <td class="text-nowrap"><T id="MediaApps.Plex.url.label" /></td>
           <td class="text-break">
             <a href={$profile.config.plex.url} target="_blank">
-              {$profile.config.plex.url}</a>
+              {$profile.config.plex.url}
+            </a>
           </td>
         </tr>
         {#if status}
           <tr>
             <td class="text-nowrap">
               <a href="#PlexStatus" onclick={statusModal?.toggle}>
-                <T id="Integrations.titles.StatusAge" /></a>
+                <T id="Integrations.titles.StatusAge" />
+              </a>
               <Modal pageId="plexStatus" data={status} bind:this={statusModal} />
             </td>
             <td class="text-break">
-              {age(profile.now - new Date(plexAge ?? 0).getTime())}</td>
+              {age(profile.now - new Date(plexAge ?? 0).getTime())}
+            </td>
           </tr>
           <tr>
             <td class="text-nowrap"><T id="Integrations.titles.Version" /></td>
@@ -75,7 +78,8 @@
           </tr>
           <tr>
             <td class="text-nowrap">
-              <T id="Integrations.mediaTitles.PushNotifications" /></td>
+              <T id="Integrations.mediaTitles.PushNotifications" />
+            </td>
             <td class="text-break">{status.pushNotifications}</td>
           </tr>
           {#if showOwner}
@@ -103,13 +107,15 @@
               <Modal pageId="plexSessionsJson" data={sessions} bind:this={sessionsJson} />
             </td>
             <td class="text-break">
-              {age(profile.now - new Date(sessionsAge ?? 0).getTime())}</td>
+              {age(profile.now - new Date(sessionsAge ?? 0).getTime())}
+            </td>
           </tr>
           <tr>
             <td class="text-nowrap"><T id="Integrations.mediaTitles.Sessions" /></td>
             <td class="text-break">
               <a href="#PlexSessions" onclick={sessionsModal?.open}>
-                {sessions.sessions.length}</a>
+                {sessions.sessions.length}
+              </a>
             </td>
           </tr>
         {:else if showSessions}
@@ -159,7 +165,8 @@
                 alt={session.User.title} />
             </td>
             <td title="uid: {session.User.id}" style="border-left: none;">
-              <h5>{session.User.title}</h5></td>
+              <h5>{session.User.title}</h5>
+            </td>
             <td>
               {session.type}
               <i class="text-{session.Player.state == 'paused' ? 'danger' : 'success'}">

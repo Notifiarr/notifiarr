@@ -33,10 +33,12 @@
           <td class="text-break">
             <Modal pageId="Snapshot" data={snapshot} bind:this={snapshotModal} />
             <a href="#snapshot" onclick={snapshotModal?.toggle}>
-              <T id="Integrations.Snapshot.Age" /></a>
+              <T id="Integrations.Snapshot.Age" />
+            </a>
           </td>
           <td class="text-break" style="min-width: 30px;">
-            {age(profile.now - new Date(snapshotAge).getTime())}</td>
+            {age(profile.now - new Date(snapshotAge).getTime())}
+          </td>
         </tr>
         {#if snapshot.nvidia?.length}
           <tr>
@@ -46,15 +48,17 @@
         {/if}
         {#if snapshot.mysql?.length}
           <tr>
-            <td class="text-break"
-              ><T id="Integrations.Snapshot.titles.MySQLServers" /></td>
+            <td class="text-break">
+              <T id="Integrations.Snapshot.titles.MySQLServers" />
+            </td>
             <td class="text-break">{Object.keys(snapshot.mysql ?? {}).length ?? 0}</td>
           </tr>
         {/if}
         {#if snapshot.ipmiSensors?.length}
           <tr>
             <td class="text-break">
-              <T id="Integrations.Snapshot.titles.IPMISensors" /></td>
+              <T id="Integrations.Snapshot.titles.IPMISensors" />
+            </td>
             <td class="text-break">{snapshot.ipmiSensors?.length ?? 0}</td>
           </tr>
         {/if}
@@ -67,16 +71,19 @@
         <tr>
           <td class="text-break">
             <a href="#driveData" onclick={driveModal?.open}>
-              <T id="Integrations.Snapshot.titles.RaidConfigs" /></a>
+              <T id="Integrations.Snapshot.titles.RaidConfigs" />
+            </a>
           </td>
           <td class="text-break">
-            {snapshot.raid?.megacli?.length ?? 0 + (snapshot.raid?.mdstat ? 1 : 0)}</td>
+            {snapshot.raid?.megacli?.length ?? 0 + (snapshot.raid?.mdstat ? 1 : 0)}
+          </td>
         </tr>
         {#if Object.keys(snapshot.zfsPools ?? {}).length}
           <tr>
             <td class="text-break">
               <a href="#driveData" onclick={driveModal?.open}>
-                <T id="Integrations.Snapshot.titles.ZFSPools" /></a>
+                <T id="Integrations.Snapshot.titles.ZFSPools" />
+              </a>
             </td>
             <td class="text-break">{Object.keys(snapshot.zfsPools ?? {}).length ?? 0}</td>
           </tr>
@@ -84,30 +91,36 @@
         <tr>
           <td class="text-break">
             <go-to page="ProcessList">
-              <T id="Integrations.Snapshot.titles.Processes" /></go-to>
+              <T id="Integrations.Snapshot.titles.Processes" />
+            </go-to>
           </td>
           <td class="text-break">{snapshot.processes?.length ?? 0}</td>
         </tr>
         <tr>
           <td class="text-break">
             <a href="#driveData" onclick={driveModal?.open}>
-              <T id="Integrations.Snapshot.titles.DriveTemps" /></a>
+              <T id="Integrations.Snapshot.titles.DriveTemps" />
+            </a>
           </td>
           <td class="text-break">
-            {Object.keys(snapshot.driveTemps ?? {}).length ?? 0}</td>
+            {Object.keys(snapshot.driveTemps ?? {}).length ?? 0}
+          </td>
         </tr>
         <tr>
           <td class="text-break">
             <a href="#driveData" onclick={driveModal?.open}>
-              <T id="Integrations.Snapshot.titles.DriveHealth" /></a>
+              <T id="Integrations.Snapshot.titles.DriveHealth" />
+            </a>
           </td>
           <td class="text-break">
-            {Object.keys(snapshot.driveHealth ?? {}).length ?? 0}</td>
+            {Object.keys(snapshot.driveHealth ?? {}).length ?? 0}
+          </td>
         </tr>
         <tr>
           <td class="text-break">
             <a href="#driveData" onclick={driveModal?.open}>
-              <T id="Integrations.Snapshot.titles.DiskUsage" /></a>
+              <T id="Integrations.Snapshot.titles.DiskUsage" />
+            </a>
           </td>
           <td class="text-break">{Object.keys(snapshot.diskUsage ?? {}).length ?? 0}</td>
         </tr>

@@ -156,7 +156,8 @@
         color="warning"
         onclick={cancel}
         tabindex={form.args + 3}>
-        <T id="buttons.Cancel" /></Button>
+        <T id="buttons.Cancel" />
+      </Button>
       <Button
         type="submit"
         color="notifiarr"
@@ -167,7 +168,8 @@
           formResolve?.()
           formResolve = null
         }}>
-        <T id="buttons.Execute" /></Button>
+        <T id="buttons.Execute" />
+      </Button>
     {/snippet}
   </Nodal>
 {/if}
