@@ -25,22 +25,25 @@ func TestAppStatsForVersionInstanceMissingOrDisabled(t *testing.T) {
 		Prowlarr: []apps.Prowlarr{},
 	}}
 
+	disabled := mnd.ErrDisabledInstance.Error()
+	missing := errInstanceNotConfigured.Error()
 	tests := []struct {
 		app      string
 		instance int
 		name     string
+		err      string
 	}{
-		{app: "lidarr", instance: 1, name: "Tunes"},
-		{app: "lidarr", instance: 0},
-		{app: "lidarr", instance: 2},
-		{app: "radarr", instance: 1, name: "Films"},
-		{app: "radarr", instance: 3},
-		{app: "readarr", instance: 1, name: "Books"},
-		{app: "readarr", instance: 2},
-		{app: "sonarr", instance: 2, name: "Anime"},
-		{app: "sonarr", instance: 0},
-		{app: "sonarr", instance: 3},
-		{app: "prowlarr", instance: 1},
+		{app: "lidarr", instance: 1, name: "Tunes", err: disabled},
+		{app: "lidarr", instance: 0, err: missing},
+		{app: "lidarr", instance: 2, err: missing},
+		{app: "radarr", instance: 1, name: "Films", err: disabled},
+		{app: "radarr", instance: 3, err: missing},
+		{app: "readarr", instance: 1, name: "Books", err: disabled},
+		{app: "readarr", instance: 2, err: missing},
+		{app: "sonarr", instance: 2, name: "Anime", err: disabled},
+		{app: "sonarr", instance: 0, err: missing},
+		{app: "sonarr", instance: 3, err: missing},
+		{app: "prowlarr", instance: 1, err: missing},
 	}
 
 	for _, test := range tests {
@@ -51,7 +54,7 @@ func TestAppStatsForVersionInstanceMissingOrDisabled(t *testing.T) {
 			require.Equal(t, test.instance, got.Instance)
 			require.Equal(t, test.name, got.Name)
 			require.False(t, got.Up)
-			require.Equal(t, mnd.ErrDisabledInstance.Error(), got.Error)
+			require.Equal(t, test.err, got.Error)
 		})
 	}
 }
@@ -100,7 +103,7 @@ func TestAppStatsForVersionInstanceEnabledSonarr(t *testing.T) {
 	require.Equal(t, 2, missing.Instance)
 	require.Empty(t, missing.Name)
 	require.False(t, missing.Up)
-	require.Equal(t, mnd.ErrDisabledInstance.Error(), missing.Error)
+	require.Equal(t, errInstanceNotConfigured.Error(), missing.Error)
 }
 
 func versionConTest(t *testing.T, got *AppStatuses, app string) conTest {

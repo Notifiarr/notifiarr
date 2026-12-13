@@ -3,6 +3,7 @@ package clientinfo
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"strconv"
 	"sync"
@@ -211,12 +212,11 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 			return &AppStatuses{Lidarr: []*LidarrConTest{{c.getConTest(reqID, app, c.Lidarr[idx].Name, instance, err), stat}}}
 		}
 
-		name := ""
-		if configured {
-			name = c.Lidarr[idx].Name
+		if !configured {
+			return &AppStatuses{Lidarr: []*LidarrConTest{{conTest: missingInstance(instance)}}}
 		}
 
-		return &AppStatuses{Lidarr: []*LidarrConTest{{conTest: disabledInstance(instance, name)}}}
+		return &AppStatuses{Lidarr: []*LidarrConTest{{conTest: disabledInstance(instance, c.Lidarr[idx].Name)}}}
 	case "radarr":
 		idx, configured := instanceIndex(instance, len(c.Radarr))
 		if configured && c.Radarr[idx].Enabled() {
@@ -226,12 +226,11 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 			return &AppStatuses{Radarr: []*RadarrConTest{{c.getConTest(reqID, app, c.Radarr[idx].Name, instance, err), stat}}}
 		}
 
-		name := ""
-		if configured {
-			name = c.Radarr[idx].Name
+		if !configured {
+			return &AppStatuses{Radarr: []*RadarrConTest{{conTest: missingInstance(instance)}}}
 		}
 
-		return &AppStatuses{Radarr: []*RadarrConTest{{conTest: disabledInstance(instance, name)}}}
+		return &AppStatuses{Radarr: []*RadarrConTest{{conTest: disabledInstance(instance, c.Radarr[idx].Name)}}}
 	case "readarr":
 		idx, configured := instanceIndex(instance, len(c.Readarr))
 		if configured && c.Readarr[idx].Enabled() {
@@ -241,12 +240,11 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 			return &AppStatuses{Readarr: []*ReadarrConTest{{c.getConTest(reqID, app, c.Readarr[idx].Name, instance, err), stat}}}
 		}
 
-		name := ""
-		if configured {
-			name = c.Readarr[idx].Name
+		if !configured {
+			return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: missingInstance(instance)}}}
 		}
 
-		return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: disabledInstance(instance, name)}}}
+		return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: disabledInstance(instance, c.Readarr[idx].Name)}}}
 	case "sonarr":
 		idx, configured := instanceIndex(instance, len(c.Sonarr))
 		if configured && c.Sonarr[idx].Enabled() {
@@ -256,12 +254,11 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 			return &AppStatuses{Sonarr: []*SonarrConTest{{c.getConTest(reqID, app, c.Sonarr[idx].Name, instance, err), stat}}}
 		}
 
-		name := ""
-		if configured {
-			name = c.Sonarr[idx].Name
+		if !configured {
+			return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: missingInstance(instance)}}}
 		}
 
-		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, name)}}}
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, c.Sonarr[idx].Name)}}}
 	case "prowlarr":
 		idx, configured := instanceIndex(instance, len(c.Prowlarr))
 		if configured && c.Prowlarr[idx].Enabled() {
@@ -271,12 +268,11 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 			return &AppStatuses{Prowlarr: []*ProwlarrConTest{{c.getConTest(reqID, app, c.Prowlarr[idx].Name, instance, err), stat}}}
 		}
 
-		name := ""
-		if configured {
-			name = c.Prowlarr[idx].Name
+		if !configured {
+			return &AppStatuses{Prowlarr: []*ProwlarrConTest{{conTest: missingInstance(instance)}}}
 		}
 
-		return &AppStatuses{Prowlarr: []*ProwlarrConTest{{conTest: disabledInstance(instance, name)}}}
+		return &AppStatuses{Prowlarr: []*ProwlarrConTest{{conTest: disabledInstance(instance, c.Prowlarr[idx].Name)}}}
 	case "plex":
 		stat := &AppStatuses{Plex: c.plexVersionReply(ctx)}
 		stat.Plex[0].Name = c.Plex.Name()
@@ -315,6 +311,17 @@ func disabledInstance(instance int, name string) conTest {
 		Up:       false,
 		Name:     name,
 		Error:    mnd.ErrDisabledInstance.Error(),
+	}
+}
+
+// errInstanceNotConfigured is for a 1-based instance that is not in the configured list.
+// That is a different state from ErrDisabledInstance, which still has a name.
+var errInstanceNotConfigured = errors.New("instance is not configured")
+
+func missingInstance(instance int) conTest {
+	return conTest{
+		Instance: instance,
+		Error:    errInstanceNotConfigured.Error(),
 	}
 }
 
