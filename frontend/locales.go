@@ -16,6 +16,7 @@ var langs = []string{
 	"pl",
 	"pt",
 	"sv",
+	"tr",
 	"zh-Hans",
 	"zh-Hant",
 }

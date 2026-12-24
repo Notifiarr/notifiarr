@@ -64,3 +64,15 @@ describe('Arabic locale', () => {
     )
   })
 })
+
+describe('Turkish locale', () => {
+  it('collapses a regional tr tag to tr', async () => {
+    await locale.set('tr-TR')
+
+    expect(locale.current).toBe('tr')
+    expect(get(svelteLocale)).toBe('tr')
+    expect(get(_)('ProcessList.footer', { values: { count: 42 } })).toBe(
+      '42 süreç bulundu.',
+    )
+  })
+})
