@@ -62,11 +62,13 @@ func TestGetUnstableDecodesJSON(t *testing.T) {
 
 		writer.Header().Set("Content-Type", "text/plain")
 		writer.Header().Set("Last-Modified", "Mon, 07 Sep 2026 00:24:33 GMT")
-		_ = json.NewEncoder(writer).Encode(map[string]any{
+		if err := json.NewEncoder(writer).Encode(map[string]any{
 			"version":  "0.9.8",
 			"revision": 3416,
 			"size":     14075099,
-		})
+		}); err != nil {
+			t.Errorf("encoding unstable version: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 
@@ -156,11 +158,13 @@ func TestGetUnstableRetriesCloudflare521(t *testing.T) {
 
 		writer.Header().Set("Content-Type", "text/plain")
 		writer.Header().Set("Last-Modified", "Mon, 07 Sep 2026 00:24:33 GMT")
-		_ = json.NewEncoder(writer).Encode(map[string]any{
+		if err := json.NewEncoder(writer).Encode(map[string]any{
 			"version":  "0.9.8",
 			"revision": 3416,
 			"size":     14075099,
-		})
+		}); err != nil {
+			t.Errorf("encoding unstable version: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 
