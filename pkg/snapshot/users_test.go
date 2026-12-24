@@ -22,16 +22,16 @@ func TestUsersCountUnavailable(t *testing.T) {
 	assert.False(t, usersCountUnavailable(nil))
 }
 
-func TestSnapshotOmitsUnknownUsers(t *testing.T) {
+func TestSnapshotUnknownUsers(t *testing.T) {
 	t.Parallel()
 
 	snap := &Snapshot{}
+	snap.System.Users = unknownUserCount
 	encoded, err := json.Marshal(snap)
 	require.NoError(t, err)
-	assert.NotContains(t, string(encoded), `"users"`)
+	assert.Contains(t, string(encoded), `"users":-1`)
 
-	count := 0
-	snap.System.Users = &count
+	snap.System.Users = 0
 	encoded, err = json.Marshal(snap)
 	require.NoError(t, err)
 	assert.Contains(t, string(encoded), `"users":0`)

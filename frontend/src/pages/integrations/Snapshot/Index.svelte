@@ -82,7 +82,7 @@
             ({((snapshot.system.cpuTime.idle / totalCPUTime) * 100).toFixed(1)}%)
           </td>
         </tr>
-        {#if snapshot.system.users != null}
+        {#if snapshot.system.users >= 0}
           <tr>
             <td class="text-break"><T id="Integrations.mediaTitles.Users" /></td>
             <td class="text-break">{snapshot.system.users}</td>

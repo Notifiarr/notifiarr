@@ -75,6 +75,7 @@ func (s *Snapshot) GetLocalData(ctx context.Context) []error {
 
 	var errs []error
 
+	s.System.Users = unknownUserCount
 	if err := s.GetUsers(ctx); err != nil && !usersCountUnavailable(err) {
 		errs = append(errs, err)
 	}
@@ -86,10 +87,14 @@ func (s *Snapshot) GetLocalData(ctx context.Context) []error {
 	return errs
 }
 
+// unknownUserCount is sent when the logged-in user count cannot be collected.
+// The website hides the Users field unless the value is >= 0.
+const unknownUserCount = -1
+
 // usersCountUnavailable reports errors that mean the logged-in user count
 // cannot be collected. Missing utmp, permission failures, and a directory
 // where utmp should be (Docker creates one when the host file is absent)
-// leave Users unset so snapshots omit the field.
+// leave Users at unknownUserCount.
 func usersCountUnavailable(err error) bool {
 	return errors.Is(err, os.ErrNotExist) ||
 		errors.Is(err, os.ErrPermission) ||
