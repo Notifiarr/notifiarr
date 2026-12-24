@@ -18,7 +18,7 @@ require (
 	github.com/hako/durafmt v0.0.0-20210608085754-5c1018a4e16b
 	github.com/hekmon/transmissionrpc/v3 v3.1.0
 	github.com/hugelgupf/go-shlex v0.0.0-20200702092117-c80c9d0918fa
-	github.com/jackpal/gateway v1.2.2
+	github.com/jackpal/gateway v1.2.5
 	github.com/jaypipes/ghw v0.27.0
 	github.com/jxeng/shortcut v1.0.2
 	github.com/klauspost/compress v1.21.0
