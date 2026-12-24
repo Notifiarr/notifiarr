@@ -135,8 +135,10 @@ func (c *Config) InfoHandler(r *http.Request) (int, any) {
 //	@Router			/version [get]
 //	@Security		ApiKeyAuth
 func (c *Config) VersionHandler(r *http.Request) (int, any) {
+	// Poll first so a Sonarr version learned here is already cached when Info copies config.apps.
+	status := c.appStatsForVersion(r.Context())
 	output := c.Info(r.Context(), false)
-	output.AppsStatus = c.appStatsForVersion(r.Context())
+	output.AppsStatus = status
 
 	return http.StatusOK, output
 }
@@ -155,9 +157,10 @@ func (c *Config) VersionHandler(r *http.Request) (int, any) {
 //	@Router			/version/{app}/{instance} [get]
 //	@Security		ApiKeyAuth
 func (c *Config) VersionHandlerInstance(r *http.Request) (int, any) {
-	output := c.Info(r.Context(), false)
 	instance, _ := strconv.Atoi(mux.Vars(r)["instance"])
-	output.AppsStatus = c.appStatsForVersionInstance(r.Context(), mux.Vars(r)["app"], instance)
+	status := c.appStatsForVersionInstance(r.Context(), mux.Vars(r)["app"], instance)
+	output := c.Info(r.Context(), false)
+	output.AppsStatus = status
 
 	return http.StatusOK, output
 }
@@ -256,19 +259,7 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 
 		return &AppStatuses{Readarr: []*ReadarrConTest{{conTest: disabledInstance(instance, c.Readarr[idx].Name)}}}
 	case "sonarr":
-		idx, configured := instanceIndex(instance, len(c.Sonarr))
-		if configured && c.Sonarr[idx].Enabled() {
-			stat, err := c.Sonarr[idx].GetSystemStatusContext(ctx)
-			data.SaveWithID(app+mnd.Status, idx, stat)
-
-			return &AppStatuses{Sonarr: []*SonarrConTest{{c.getConTest(reqID, app, c.Sonarr[idx].Name, instance, err), stat}}}
-		}
-
-		if !configured {
-			return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: missingInstance(instance)}}}
-		}
-
-		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, c.Sonarr[idx].Name)}}}
+		return c.sonarrVersionInstance(ctx, reqID, instance)
 	case "sportarr":
 		idx, configured := instanceIndex(instance, len(c.Sportarr))
 		if configured && c.Sportarr[idx].Enabled() {
@@ -316,6 +307,29 @@ func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, ins
 	}
 
 	return nil
+}
+
+// sonarrVersionInstance polls one Sonarr and caches its version for the API switch.
+func (c *Config) sonarrVersionInstance(ctx context.Context, reqID string, instance int) *AppStatuses {
+	idx, configured := instanceIndex(instance, len(c.Sonarr))
+	if !configured {
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: missingInstance(instance)}}}
+	}
+
+	if !c.Sonarr[idx].Enabled() {
+		return &AppStatuses{Sonarr: []*SonarrConTest{{conTest: disabledInstance(instance, c.Sonarr[idx].Name)}}}
+	}
+
+	stat, err := c.Sonarr[idx].GetSystemStatusContext(ctx)
+	data.SaveWithID("sonarr"+mnd.Status, idx, stat)
+
+	if err == nil && stat != nil {
+		c.Sonarr[idx].SetVersion(stat.Version)
+	}
+
+	return &AppStatuses{Sonarr: []*SonarrConTest{{
+		c.getConTest(reqID, "sonarr", c.Sonarr[idx].Name, instance, err), stat,
+	}}}
 }
 
 // instanceIndex converts a 1-based instance number into a slice index.
@@ -448,6 +462,10 @@ func (c *Config) getSonarrVersion(ctx context.Context, wait *sync.WaitGroup, son
 
 			stat, err := app.GetSystemStatusContext(ctx)
 			data.SaveWithID("sonarrStatus", idx, stat)
+
+			if err == nil && stat != nil {
+				c.Sonarr[idx].SetVersion(stat.Version)
+			}
 
 			son[idx] = &SonarrConTest{conTest: c.getConTest(reqID, "Sonarr", app.Name, idx+1, err), Status: stat}
 		})
