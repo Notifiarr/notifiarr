@@ -111,7 +111,12 @@ func (a *Apps) handleAPI(app starr.App, api APIHandler) http.HandlerFunc { //nol
 
 		wrote := a.Respond(mnd.GetID(r.Context()), resp, code, msg)
 
-		if str, _ := json.MarshalIndent(msg, "", " "); len(post) > 0 {
+		str, err := json.MarshalIndent(msg, "", " ")
+		if err != nil {
+			mnd.Log.Errorf(reqID, "Marshalling API debug response: %v", err)
+		}
+
+		if len(post) > 0 {
 			mnd.Log.Debugf(mnd.GetID(r.Context()), "Incoming API: %s %s (%s): %s\nStatus: %d, Reply (%s): %s",
 				r.Method, r.URL, mnd.FormatBytes(len(post)), string(post), code, mnd.FormatBytes(wrote), str)
 		} else {
