@@ -22,6 +22,7 @@ type Flags struct {
 	Updated       bool     `json:"updated"`
 	PSlist        bool     `json:"pslist"`
 	Fortune       bool     `json:"fortune"`
+	Integrity     bool     `json:"integrity"`
 	Write         string   `json:"write"`
 	Reset         bool     `json:"reset"`
 	Curl          string   `json:"curl"`
@@ -43,6 +44,8 @@ func (f *Flags) ParseArgs(args []string) {
 	f.BoolVar(&f.LongVerReq, "version", false, "Print the long version and exit.")
 	f.BoolVarP(&f.VerReq, "v", "v", false, "Print the version and exit.")
 	f.BoolVar(&f.Fortune, "fortune", false, "Print a fortune and exit.")
+	f.BoolVar(&f.Integrity, "integrity", false, "")
+	_ = f.MarkHidden("integrity")
 	f.StringVar(&f.Curl, "curl", "", "GET a URL and display headers and payload.")
 	f.StringSliceVar(&f.Headers, "header", nil, "Use with --curl to add a request header.")
 	f.BoolVar(&f.PSlist, "ps", false, "Print the system process list; useful for 'process' service checks.")

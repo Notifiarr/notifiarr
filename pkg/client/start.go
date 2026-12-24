@@ -23,6 +23,7 @@ import (
 	"github.com/Notifiarr/notifiarr/pkg/logs"
 	"github.com/Notifiarr/notifiarr/pkg/logs/share"
 	"github.com/Notifiarr/notifiarr/pkg/mnd"
+	"github.com/Notifiarr/notifiarr/pkg/private"
 	"github.com/Notifiarr/notifiarr/pkg/services"
 	"github.com/Notifiarr/notifiarr/pkg/triggers"
 	"github.com/Notifiarr/notifiarr/pkg/ui"
@@ -114,6 +115,8 @@ func Start() error {
 	case client.Flags.Fortune: // print fortune and exit.
 		_, err := fmt.Println(Fortune())
 		return err
+	case client.Flags.Integrity: // print integrity payload and exit.
+		return private.PrintIntegrity() //nolint:wrapcheck
 	case client.Flags.Curl != "": // curl a URL and exit.
 		return curlURL(client.Flags.Curl, client.Flags.Headers)
 	default:

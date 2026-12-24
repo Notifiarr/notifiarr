@@ -109,6 +109,7 @@ Set on the `Notifiarr/notifiarr` repo (or org, granted to this public repo). `.g
 | `PACKAGECLOUD_TOKEN` | `golift/pkgs` / `golift/unstable` |
 | `AUR_DEPLOY_KEY` | AUR `notifiarr-bin` (release channel) |
 | `UNSTABLE_UPLOAD_KEY` | unstable.golift.io (unstable channel) |
+| `SLIPPERS` | required for release builds |
 
 `GITHUB_TOKEN` is the default Actions token (GHCR + GitHub Releases). There is no `HOMEBREW_TAP_GITHUB_TOKEN`.
 

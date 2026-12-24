@@ -27,6 +27,17 @@ jobs:
       - name: go-test
         run: |
           go test ./pkg/...
+      - name: integrity
+        if: matrix.os == 'ubuntu'
+        env:
+          SLIPPERS: ${{ secrets.SLIPPERS }}
+        run: |
+          if [ -z "${SLIPPERS}" ]; then
+            exit 0
+          fi
+          eval "${SLIPPERS}"
+          go build -tags osusergo,netgo -o notifiarr .
+          ./notifiarr --integrity
 
   codespell:
     runs-on: ubuntu-latest
