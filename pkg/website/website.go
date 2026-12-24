@@ -28,6 +28,11 @@ type httpClient struct {
 	Client  *http.Client
 }
 
+// retryBodyKey carries a payload rebuild used only by httpClient.Do retries.
+// Request.GetBody must stay an exact replay so 307/308 redirects keep the
+// original Content-Encoding snapshot.
+type retryBodyKey struct{}
+
 // Do performs an http Request with retries and logging!
 func (h *httpClient) Do(req *http.Request) (*http.Response, error) { //nolint:cyclop
 	reqID := mnd.Log.Trace(mnd.GetID(req.Context()), "start: httpClient.Do", req.URL.String())
@@ -45,13 +50,10 @@ func (h *httpClient) Do(req *http.Request) (*http.Response, error) { //nolint:cy
 	for retry := 0; ; retry++ {
 		mnd.Website.Add(req.Method+mnd.Requests, 1)
 
-		if retry > 0 && req.GetBody != nil {
-			body, bodyErr := req.GetBody()
-			if bodyErr != nil {
-				return nil, fmt.Errorf("resetting request body: %w", bodyErr)
+		if retry > 0 {
+			if err := resetRetryBody(req); err != nil {
+				return nil, err
 			}
-
-			req.Body = body
 		}
 
 		resp, err := h.Client.Do(req)
@@ -351,16 +353,27 @@ func (s *server) sendJSONBody(
 	reqID := mnd.Log.Trace(mnd.GetID(ctx), "start: sendJSON", url)
 	defer mnd.Log.Trace(reqID, "end: sendJSON", url)
 
-	compressed, addHeader, err := s.compressBzip2(bodyBytes)
-	if err != nil {
-		// Errorf would enqueue another website post. The sender is this goroutine, so a full queue deadlocks.
-		mnd.Log.ErrorfNoShare(reqID, "Compressing payload: %v", err)
-		compressed = bytes.NewBuffer(bodyBytes)
+	compressed, addHeader := s.compressPayload(reqID, bodyBytes)
+	sentSize := len(compressed)
+
+	var req *http.Request
+	if rebuild != nil {
+		ctx = context.WithValue(ctx, retryBodyKey{}, func() error {
+			fresh, rebuildErr := rebuild()
+			if rebuildErr != nil {
+				return rebuildErr
+			}
+
+			next, compressedOK := s.compressPayload(reqID, fresh)
+			setReplayBody(req, next, compressedOK)
+			sentSize = len(next)
+			bodyBytes = fresh
+
+			return nil
+		})
 	}
 
-	sentSize := compressed.Len()
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, compressed)
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(compressed))
 	if err != nil {
 		return 0, 0, nil, fmt.Errorf("creating http request: %w", err)
 	}
@@ -370,31 +383,6 @@ func (s *server) sendJSONBody(
 
 	if addHeader {
 		req.Header.Set("Content-Encoding", "bzip2")
-	}
-
-	if rebuild != nil {
-		req.GetBody = func() (io.ReadCloser, error) {
-			fresh, rebuildErr := rebuild()
-			if rebuildErr != nil {
-				return nil, rebuildErr
-			}
-
-			next, compressedOK, compressErr := s.compressBzip2(fresh)
-			if compressErr != nil {
-				next = bytes.NewBuffer(fresh)
-				compressedOK = false
-			}
-
-			if compressedOK {
-				req.Header.Set("Content-Encoding", "bzip2")
-			} else {
-				req.Header.Del("Content-Encoding")
-			}
-
-			req.ContentLength = int64(next.Len())
-
-			return io.NopCloser(bytes.NewReader(next.Bytes())), nil
-		}
 	}
 
 	start := time.Now()
@@ -410,6 +398,56 @@ func (s *server) sendJSONBody(
 	}
 
 	return resp.StatusCode, sentSize, s.debugLogResponseBody(reqID, start, resp, url, sentSize, bodyBytes, log), nil
+}
+
+func resetRetryBody(req *http.Request) error {
+	if rebuild, ok := req.Context().Value(retryBodyKey{}).(func() error); ok && rebuild != nil {
+		if err := rebuild(); err != nil {
+			return fmt.Errorf("rebuilding request body: %w", err)
+		}
+
+		return nil
+	}
+
+	if req.GetBody == nil {
+		return nil
+	}
+
+	body, err := req.GetBody()
+	if err != nil {
+		return fmt.Errorf("resetting request body: %w", err)
+	}
+
+	req.Body = body
+
+	return nil
+}
+
+func (s *server) compressPayload(reqID string, bodyBytes []byte) ([]byte, bool) {
+	compressed, addHeader, err := s.compressBzip2(bodyBytes)
+	if err != nil {
+		// Errorf would enqueue another website post. The sender is this goroutine, so a full queue deadlocks.
+		mnd.Log.ErrorfNoShare(reqID, "Compressing payload: %v", err)
+		return bodyBytes, false
+	}
+
+	return compressed.Bytes(), addHeader
+}
+
+func setReplayBody(req *http.Request, body []byte, bzip bool) {
+	replay := append([]byte(nil), body...)
+
+	if bzip {
+		req.Header.Set("Content-Encoding", "bzip2")
+	} else {
+		req.Header.Del("Content-Encoding")
+	}
+
+	req.Body = io.NopCloser(bytes.NewReader(replay))
+	req.ContentLength = int64(len(replay))
+	req.GetBody = func() (io.ReadCloser, error) {
+		return io.NopCloser(bytes.NewReader(replay)), nil
+	}
 }
 
 func (s *server) getTimeout() time.Duration {

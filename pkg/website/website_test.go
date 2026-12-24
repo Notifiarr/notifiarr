@@ -142,6 +142,109 @@ func TestCompressBzip2PanicSavesPayloadAndPostsRaw(t *testing.T) {
 	require.Equal(t, []string{savedPath}, matches)
 }
 
+func TestSendJSONBodyRedirectReplaysOriginalBody(t *testing.T) { //nolint:paralleltest // mutates mnd.Log
+	origLog := mnd.Log
+	mnd.Log = pathLog{}
+	t.Cleanup(func() { mnd.Log = origLog })
+
+	first := []byte(`{"kind":"first"}`)
+	rebuilt := bytes.Repeat([]byte("rebuilt-payload-"), 80)
+
+	var (
+		bodies    [][]byte
+		encodings []string
+		baseURL   string
+	)
+
+	httpSrv := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, req *http.Request) {
+		body, _ := io.ReadAll(req.Body)
+
+		bodies = append(bodies, body)
+		encodings = append(encodings, req.Header.Get("Content-Encoding"))
+
+		if req.URL.Path == "/start" {
+			http.Redirect(writer, req, baseURL+"/next", http.StatusTemporaryRedirect)
+			return
+		}
+
+		writer.Header().Set("Content-Type", "application/json")
+		writer.WriteHeader(http.StatusOK)
+		_, _ = io.WriteString(writer, `{"result":"success"}`)
+	}))
+	t.Cleanup(httpSrv.Close)
+	baseURL = httpSrv.URL
+
+	srv := testJSONServer(httpSrv)
+	code, size, body, err := srv.sendJSONBody(context.Background(), httpSrv.URL+"/start", first, false,
+		func() ([]byte, error) { return rebuilt, nil })
+	require.NoError(t, err)
+	t.Cleanup(func() { body.Close() })
+
+	require.Equal(t, http.StatusOK, code)
+	require.Equal(t, [][]byte{first, first}, bodies)
+	require.Equal(t, []string{"", ""}, encodings)
+	require.Equal(t, len(first), size)
+}
+
+func TestSendJSONBodyRetryRebuildsBodyAndSentSize(t *testing.T) { //nolint:paralleltest // mutates mnd.Log
+	origLog := mnd.Log
+	mnd.Log = pathLog{}
+	t.Cleanup(func() { mnd.Log = origLog })
+
+	first := []byte(`{"kind":"first"}`)
+	rebuilt := bytes.Repeat([]byte("rebuilt-payload-"), 80)
+
+	var (
+		bodies    [][]byte
+		encodings []string
+		attempt   int
+	)
+
+	httpSrv := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, req *http.Request) {
+		body, _ := io.ReadAll(req.Body)
+
+		bodies = append(bodies, body)
+		encodings = append(encodings, req.Header.Get("Content-Encoding"))
+		attempt++
+
+		if attempt == 1 {
+			writer.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+
+		writer.Header().Set("Content-Type", "application/json")
+		writer.WriteHeader(http.StatusOK)
+		_, _ = io.WriteString(writer, `{"result":"success"}`)
+	}))
+	t.Cleanup(httpSrv.Close)
+
+	srv := testJSONServer(httpSrv)
+	srv.client.Retries = 1
+
+	code, size, body, err := srv.sendJSONBody(context.Background(), httpSrv.URL, first, false,
+		func() ([]byte, error) { return rebuilt, nil })
+	require.NoError(t, err)
+	t.Cleanup(func() { body.Close() })
+
+	require.Equal(t, http.StatusOK, code)
+	require.Equal(t, first, bodies[0])
+	require.Empty(t, encodings[0])
+	require.True(t, bytes.HasPrefix(bodies[1], []byte("BZh")))
+	require.Equal(t, "bzip2", encodings[1])
+	require.Equal(t, len(bodies[1]), size)
+}
+
+func testJSONServer(httpSrv *httptest.Server) *server {
+	return &server{
+		config: &Config{
+			Apps:    &apps.Apps{APIKey: "test-key"},
+			Timeout: cnfg.Duration{Duration: time.Minute},
+		},
+		client:   &httpClient{Client: httpSrv.Client()},
+		sendData: make(chan *Request, 1),
+	}
+}
+
 // pathLog is a website-test logger that points crash dumps at a directory.
 type pathLog struct {
 	path string
