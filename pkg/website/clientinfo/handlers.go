@@ -211,7 +211,7 @@ func (c *Config) getConTest(reqID, app string, name string, instance int, err er
 }
 
 // appStatsForVersionInstance handles a single-app version request.
-func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, instance int) *AppStatuses { //nolint:cyclop,gocognit,funlen
+func (c *Config) appStatsForVersionInstance(ctx context.Context, app string, instance int) *AppStatuses { //nolint:cyclop,funlen
 	reqID := mnd.Log.Trace(mnd.GetID(ctx), "start: Config.appStatsForVersionInstance", app, instance)
 	defer mnd.Log.Trace(reqID, "end: Config.appStatsForVersionInstance", app, instance)
 
