@@ -122,6 +122,8 @@ github.com/icza/mighty v0.0.0-20180919140131-cfd07d671de6 h1:8UsGZ2rr2ksmEru6lTo
 github.com/icza/mighty v0.0.0-20180919140131-cfd07d671de6/go.mod h1:xQig96I1VNBDIWGCdTt54nHt6EeI639SmHycLYL7FkA=
 github.com/jackpal/gateway v1.2.2 h1:TnC2yj+E+ymIVLG213IBKlWnT2tGIKhOEbEOfS9Wge0=
 github.com/jackpal/gateway v1.2.2/go.mod h1:P6IjaOZwqy4Z9OnG1hfuKCOFElIVY9DCh+0OuHaxIo0=
+github.com/jackpal/gateway v1.2.5 h1:sEWjRn2Z6RrVf4bKw6hfJKL9cu0r6tE2p78Pm5TBNTA=
+github.com/jackpal/gateway v1.2.5/go.mod h1:A0Mx2U+xetQX4nCKostTZfZ9+MlfOQhNEOxFce8GVdY=
 github.com/jaypipes/ghw v0.27.0 h1:Dc4jm3TwQGCW1VXkKmthTxNU0vIeoJ/UUsdRugKjRSc=
 github.com/jaypipes/ghw v0.27.0/go.mod h1:Qk3UjdH8Xu/OiVyb/eDJqnDsUc+awHU75y23ErZU33s=
 github.com/jaypipes/pcidb v1.1.1 h1:QmPhpsbmmnCwZmHeYAATxEaoRuiMAJusKYkUncMC0ro=
