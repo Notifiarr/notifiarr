@@ -30,7 +30,7 @@ func (s *Snapshot) GetUsers(ctx context.Context) error {
 		return nil
 	}
 
-	count, err := countLogindUserSessions(logindSessionsDir)
+	count, err := countLogindUserSessions(ctx, logindSessionsDir)
 	if err != nil {
 		return fmt.Errorf("getting userlist: %w", err)
 	}

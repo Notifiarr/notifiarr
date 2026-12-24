@@ -4,38 +4,71 @@ package snapshot
 
 import (
 	"bufio"
+	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/Notifiarr/notifiarr/pkg/mnd"
 )
 
 const logindUserClassPref = "user"
 
 // countLogindUserSessions counts CLASS=user* sessions from logind state files.
 // Session files are named by id. Files with a suffix, such as "*.ref", are skipped.
-func countLogindUserSessions(dir string) (int, error) {
+// A session that disappears between directory listing and open is ignored.
+// Other read errors are logged. If every session file fails to read, the last
+// error is returned so the snapshot can keep the unknown user count.
+func countLogindUserSessions(ctx context.Context, dir string) (int, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return 0, fmt.Errorf("reading logind sessions: %w", err)
 	}
 
-	count := 0
+	var (
+		count   int
+		readOK  int
+		lastErr error
+	)
 
 	for _, entry := range entries {
-		if entry.IsDir() || strings.Contains(entry.Name(), ".") {
+		if skipLogindSessionEntry(entry) {
 			continue
 		}
 
-		ok, err := logindSessionIsUser(filepath.Join(dir, entry.Name()))
-		if err != nil || !ok {
+		userSession, err := logindSessionIsUser(filepath.Join(dir, entry.Name()))
+		if err != nil {
+			if errors.Is(err, os.ErrNotExist) {
+				continue
+			}
+
+			lastErr = err
+			logLogindSessionError(ctx, entry.Name(), err)
+
 			continue
 		}
 
-		count++
+		readOK++
+		if userSession {
+			count++
+		}
+	}
+
+	if readOK == 0 && lastErr != nil {
+		if mnd.Log != nil {
+			mnd.Log.Errorf(mnd.GetID(ctx), "Snapshot: reading logind sessions: %v", lastErr)
+		}
+
+		return 0, fmt.Errorf("reading logind sessions: %w", lastErr)
 	}
 
 	return count, nil
+}
+
+func skipLogindSessionEntry(entry os.DirEntry) bool {
+	return entry.IsDir() || strings.Contains(entry.Name(), ".")
 }
 
 func logindSessionIsUser(path string) (bool, error) {
@@ -65,4 +98,12 @@ func logindSessionIsUser(path string) (bool, error) {
 	}
 
 	return false, nil
+}
+
+func logLogindSessionError(ctx context.Context, name string, err error) {
+	if mnd.Log == nil {
+		return
+	}
+
+	mnd.Log.Debugf(mnd.GetID(ctx), "Snapshot: reading logind session %s: %v", name, err)
 }

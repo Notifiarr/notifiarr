@@ -22,7 +22,7 @@ func TestCountLogindUserSessions(t *testing.T) {
 	writeSession(t, dir, "1.ref", "CLASS=user\n")
 	require.NoError(t, os.Mkdir(filepath.Join(dir, "nested"), 0o755))
 
-	count, err := countLogindUserSessions(dir)
+	count, err := countLogindUserSessions(t.Context(), dir)
 	require.NoError(t, err)
 	assert.Equal(t, 2, count)
 }
@@ -30,9 +30,32 @@ func TestCountLogindUserSessions(t *testing.T) {
 func TestCountLogindUserSessionsMissingDir(t *testing.T) {
 	t.Parallel()
 
-	_, err := countLogindUserSessions(filepath.Join(t.TempDir(), "missing"))
+	_, err := countLogindUserSessions(t.Context(), filepath.Join(t.TempDir(), "missing"))
 	require.Error(t, err)
 	assert.ErrorIs(t, err, os.ErrNotExist)
+}
+
+func TestCountLogindUserSessionsIgnoresPartialReadErrors(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	writeSession(t, dir, "1", "CLASS=user\nUSER=alice\n")
+	writeUnreadableSession(t, dir, "2")
+
+	count, err := countLogindUserSessions(t.Context(), dir)
+	require.NoError(t, err)
+	assert.Equal(t, 1, count)
+}
+
+func TestCountLogindUserSessionsAllReadErrors(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	writeUnreadableSession(t, dir, "1")
+	writeUnreadableSession(t, dir, "2")
+
+	_, err := countLogindUserSessions(t.Context(), dir)
+	require.Error(t, err)
 }
 
 func TestLogindSessionIsUser(t *testing.T) {
@@ -51,4 +74,19 @@ func writeSession(t *testing.T, dir, name, body string) {
 	t.Helper()
 	content := []byte("# This is private data. Do not parse.\n" + body)
 	require.NoError(t, os.WriteFile(filepath.Join(dir, name), content, 0o644))
+}
+
+func writeUnreadableSession(t *testing.T, dir, name string) {
+	t.Helper()
+
+	path := filepath.Join(dir, name)
+	require.NoError(t, os.WriteFile(path, []byte("CLASS=user\n"), 0o644))
+	require.NoError(t, os.Chmod(path, 0o000))
+	t.Cleanup(func() { _ = os.Chmod(path, 0o644) })
+
+	file, err := os.Open(path)
+	if err == nil {
+		_ = file.Close()
+		t.Skip("unreadable session files are still readable in this environment")
+	}
 }
