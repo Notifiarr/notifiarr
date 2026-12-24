@@ -1,0 +1,1935 @@
+{
+  "words": {
+    "select-option": {
+      "Off": "Kapalı",
+      "Enabled": "Etkin",
+      "Disabled": "Devre Dışı",
+      "minute": "dakika",
+      "minutes": "dakika",
+      "hour": "saat",
+      "hours": "saat",
+      "second": "saniye",
+      "seconds": "saniye",
+      "megabytes": "megabayt",
+      "bytes": "bayt",
+      "Daily": "Günlük",
+      "custom": "özel",
+      "Information": "Bilgi",
+      "InstanceDisabled": "Örnek Devre Dışı",
+      "NoTimeout": "Zaman Aşımı Yok",
+      "ChecksDisabled": "Denetimler Devre Dışı"
+    },
+    "instance-options": {
+      "interval": {
+        "label": "Sağlık Denetimi Aralığı",
+        "description": "Örneğin erişilebilirliğinin ne sıklıkla denetleneceği."
+      },
+      "timeout": {
+        "label": "İstek Zaman Aşımı",
+        "description": "Örnekten yanıt gelmesi için ne kadar bekleneceği."
+      },
+      "validSsl": {
+        "label": "SSL Sertifikasını Doğrula",
+        "description": "Bu kutu işaretlendiğinde örneğin geçerli bir SSL sertifikası kullandığı doğrulanır."
+      },
+      "deletes": {
+        "label": "İçerik Silme",
+        "description": "Bir saat içinde bu örneğe gönderilebilecek silme isteği sayısını sınırlar.",
+        "tooltip": "Saatte kaç silme isteğine izin verileceğini belirler. 0 değeri, silme isteği gönderimini tamamen kapatır. Burada kastedilen medya silme işlemleridir, ancak başka işlemler de dahil olabilir. Bu sınır, saldırganların içeriğinizi yok etmesini önlemek içindir.",
+        "countPerHour": "saatte {count}"
+      }
+    },
+    "clock": {
+      "days": {
+        "Sunday": "Pazar",
+        "Monday": "Pazartesi",
+        "Tuesday": "Salı",
+        "Wednesday": "Çarşamba",
+        "Thursday": "Perşembe",
+        "Friday": "Cuma",
+        "Saturday": "Cumartesi"
+      },
+      "short": {
+        "ms": "{milliseconds}ms",
+        "s": "{seconds}sn",
+        "m": "{minutes}dk",
+        "h": "{hours}sa",
+        "d": "{days}g",
+        "w": "{weeks}hf"
+      },
+      "format": "{weeks}{days}{hours}{minutes}{seconds}{milliseconds}",
+      "ago": "{timeDuration} önce"
+    },
+    "bytes": {
+      "short": {
+        "B": "{bytes} B",
+        "KB": "{bytes} KB",
+        "MB": "{bytes} MB",
+        "GB": "{bytes} GB",
+        "TB": "{bytes} TB"
+      }
+    }
+  },
+  "buttons": {
+    "Login": "Giriş Yap",
+    "LoginTitle": "Giriş Yap",
+    "Confirm": "Onayla",
+    "Cancel": "İptal",
+    "Create": "Oluştur",
+    "Save": "Kaydet",
+    "Close": "Kapat",
+    "SaveChanges": "Değişiklikleri Kaydet",
+    "SaveConfiguration": "Yapılandırmayı Kaydet",
+    "ResetForm": "Formu Sıfırla",
+    "NoStayHere": "Hayır! Burada kal",
+    "YesDeleteMyChanges": "Evet! Değişikliklerimi sil",
+    "Execute": "Çalıştır",
+    "HideMenu": "Menüyü Gizle",
+    "ShowMenu": "Menüyü Göster",
+    "ShowOutput": "Çıktıyı Göster",
+    "HideOutput": "Çıktıyı Gizle",
+    "RefreshOutput": "Çıktıyı Yenile",
+    "Go": "Git",
+    "Menu": "Menü",
+    "CreateFolder": "Klasör Oluştur",
+    "CreateFile": "Dosya Oluştur"
+  },
+  "RegexTester": {
+    "RegularExpressionTester": "Düzenli İfade Test Aracı",
+    "testPattern": {
+      "label": "Test Metni",
+      "description": "Düzenli ifadenin deneneceği örnek metin veya günlük satırı.",
+      "placeholder": "[INFO] 2025-05-25 16:20:01 - Bu bir test günlük satırıdır."
+    },
+    "testRegex": {
+      "label": "Test İfadesi",
+      "description": "Test metniyle eşleştirilecek ifade.",
+      "placeholder": "GET .*some/path"
+    },
+    "TestResult": "Test Sonucu",
+    "Test": "Test Et",
+    "Expression": "İfade",
+    "Result": "Sonuç",
+    "NoMatch": "Eşleşme Yok"
+  },
+  "phrases": {
+    "ToggleSpoilerVisibility": "Gizli metni göstermek veya gizlemek için tıklayın.",
+    "EnvironmentVariable": "Ortam Değişkeni Adı: <code>{variableName}</code>",
+    "VariableDescription": "<span class=\"text-warning\">Dikkat:</span> Bu yapılandırma değeri bir ortam değişkeninden alınıyor. Değeri burada değiştirirseniz yeni değer yapılandırma dosyasına yazılır ama geçerli olmaz ve bir sonraki kaydedişinizde yeniden ezilir. Değeri değiştirmek için ortam değişkeninin değerini değiştirin veya değişkeni ortamdan kaldırın.",
+    "ERROR": "HATA",
+    "LoggingIn": "Giriş yapılıyor...",
+    "LoggedIn": "Giriş yapıldı!",
+    "Loading": "Yükleniyor...",
+    "UpdateBackend": "Arka Ucu Güncelle",
+    "BackEndUpdated": "Arka uç {timeDuration} önce güncellendi.",
+    "UpdatingBackEnd": "Arka uç güncelleniyor...",
+    "FailedToUpdateBackEnd": "Arka uç güncellenemedi: {error}",
+    "TryRefreshingThePage": "Sayfayı yenilemeyi deneyin.",
+    "ConfigurationSavedReloading": "Yapılandırma kaydedildi! İstemci yeniden yükleniyor...",
+    "ConfigurationSaved": "Yapılandırma {timeDuration} önce kaydedildi!",
+    "SavingConfiguration": "Yapılandırma kaydediliyor...",
+    "Version": "Sürüm {version}",
+    "Every12Hours": "Her 12 saatte bir",
+    "Every6Hours": "Her 6 saatte bir",
+    "Every3Hours": "Her 3 saatte bir",
+    "EveryDuration": "{timeDuration} aralıklarla",
+    "Reloading": "Yeniden yükleniyor...",
+    "FailedToReload": "Yeniden yüklenemedi: {error}",
+    "ConfirmReload": "Yeniden Yüklemeyi Onayla",
+    "ConfirmReloadBody": "İstemciyi yeniden yüklemek istediğinizden emin misiniz?",
+    "ReloadSuccess": "Yeniden yükleme başarılı! İstemci yeniden yüklendi.",
+    "ReloadCheckTimedOut": "Sunucunun yeniden yüklenmesi 20 denemeden sonra doğrulanamadı",
+    "ConfirmShutdown": "Kapatmayı Onayla",
+    "ConfirmShutdownBody": "İstemciyi kapatmak istediğinizden emin misiniz? Yeniden başlatmak için çalıştığı makineye erişmeniz gerekir.",
+    "ShutdownSuccess": "Kapatma başarılı! İstemci durduruldu.",
+    "FailedToShutdown": "Kapatılamadı: {error} - Sayfayı yeniden yüklemeyi deneyin.",
+    "LoginHelp": "Giriş Yardımı",
+    "LoginHelpBody": "İlk kez giriş yapıyorsanız notifiarr.com e-posta adresinizi ve parolanızı kullanın. Giriş yaptıktan sonra yerel bir parola belirleyebilirsiniz. Yerel parolanızı unuttuysanız <a href=\"https://notifiarr.wiki/pages/client/troubleshooting/#forgotten-passwords\" target=\"_blank\">unutulan parolalar</a> wiki sayfasına bakın.",
+    "Changed": "Değişti",
+    "New": "Yeni",
+    "Invalid": "Geçersiz",
+    "DeleteInstance": "Örneği Sil",
+    "DeletedNumber": "{number} silindi",
+    "ItsGone": "Silindi! Kaydetmeyi unutmayın.",
+    "URLMustBeginWithHttp": "URL, http:// veya https:// ile başlamalıdır",
+    "NameMustNotBeEmpty": "Ad boş olamaz.",
+    "HostMustNotBeEmpty": "Sunucu adresi boş olamaz.",
+    "UsernameMustNotBeEmpty": "Kullanıcı adı boş olamaz.",
+    "NameInUseByInstance": "Bu ad {number} numaralı örnek tarafından kullanılıyor.",
+    "APIKeyMustBeCountCharacters": "API anahtarı {count} karakter olmalıdır.",
+    "APIKeyMustBeCountCharactersOrLonger": "API anahtarı en az {count} karakter olmalıdır.",
+    "InvalidAPIKey": "Geçersiz Notifiarr API anahtarı — Yapılandırma sayfasından güncelleyin.",
+    "TokenMustBeCountCharacters": "Token en az {count} karakter olmalıdır.",
+    "LeavePage": "Bu sayfadan gerçekten ayrılmak istiyor musunuz?",
+    "Landing": {
+      "SelectASection": "Başlamak için gezinme menüsünden bir bölüm seçin.",
+      "Welcome": "Hoş geldiniz, {username}!"
+    },
+    "ShowMore": "Daha fazla bilgi göster",
+    "ShowPassword": "Parolayı göster",
+    "HidePassword": "Parolayı gizle",
+    "CheckInstance": "Örneği denetle",
+    "ValidateSSL": "SSL sertifikasını doğrula",
+    "RunAsShell": "Kabuk komutu olarak çalıştır",
+    "FollowRedirects": "Yönlendirmeleri izle",
+    "BrowseFiles": "Dosyalara göz at",
+    "APIKey": {
+      "title": "API Anahtarını Girin",
+      "placeholder": "notifiarr.com genel API anahtarı",
+      "setMsg": "API anahtarı başarıyla ayarlandı!",
+      "Setting": "API anahtarı ayarlanıyor...",
+      "description": "Notifiarr istemcisinin çalışması için geçerli bir API anahtarı gerekir. Bu anahtar, güncellemeleri almak ve bildirim göndermek üzere Notifiarr web sitesinde kimlik doğrulamak için kullanılır. İstemci anahtar olmadan çalışmaz; lütfen API anahtarınızı aşağıya girin."
+    }
+  },
+  "navigation": {
+    "titles": {
+      "Plex": "Plex Webhook'ları",
+      "Settings": "Ayarlar",
+      "Insights": "İçgörüler",
+      "Configuration": "Yapılandırma",
+      "SiteTunnel": "Site Tüneli",
+      "StarrApps": "Starr Uygulamaları",
+      "Downloaders": "İndirme Uygulamaları",
+      "MediaApps": "Medya Uygulamaları",
+      "SnapshotApps": "Anlık Görüntü Uygulamaları",
+      "FileWatcher": "Dosya İzleyici",
+      "Endpoints": "Uç Noktalar",
+      "Commands": "Komutlar",
+      "Services": "Hizmetler",
+      "Actions": "Eylemler",
+      "Integrations": "Entegrasyonlar",
+      "Monitoring": "İzleme",
+      "Metrics": "Metrikler",
+      "LogFiles": "Günlük Dosyaları",
+      "System": "Sistem",
+      "TrustProfile": "Güven Profili",
+      "Landing": "Notifiarr Ana Sayfa",
+      "UnsavedChanges": "Kaydedilmemiş Değişiklikler",
+      "ApiDocs": "İstemci API Belgeleri"
+    },
+    "pageDescription": {
+      "Plex": "Plex webhook sorunlarını gidermeye yönelik bilgiler.",
+      "Configuration": "Notifiarr istemci ayarlarınızı burada yapılandırın.",
+      "SiteTunnel": "Bu istemci, <a href=\"https://github.com/golift/mulery\" target=\"_blank\">Mulery tüneli</a> kullanarak notifiarr.com ile kalıcı bir websocket bağlantısı kurar. Bu tünel sayesinde web sitesi, port açmanıza veya statik IP kullanmanıza gerek kalmadan istemcinize istek gönderebilir. Bu sayfada birincil tünelinizi ve birincil tünele erişilemediğinde yedek olarak kullanılacak tüneli seçebilirsiniz.",
+      "StarrApps": "Starr entegrasyonlarını ayarlayın.",
+      "Downloaders": "İndirme istemcilerini yönetin.",
+      "MediaApps": "Medya oynatıcıları ve ilgili hizmetleri yönetin.",
+      "SnapshotApps": "Anlık görüntü yapılandırmalarının çoğu Notifiarr.com web sitesindedir. Aşağıda anlık görüntü özelliğinin uygulama 'eklentisi' ayarlarını bulabilirsiniz.",
+      "FileWatcher": "Dosya değişikliklerini izleyin ve eylemleri tetikleyin! Notifiarr istemcisi, (günlük) dosyalarını izleyerek düzenli ifadeyle eşleşen satırları bulabilir. Bu, <code>tail -f file | grep string</code> komutuna benzer; örneğin bir günlük dosyasına düzenli ifadeyle eşleşen yeni bir satır yazıldığında bildirim gönderebilirsiniz.",
+      "Endpoints": "Aktarılacak uç nokta URL'lerini ve zamanlamalarını yapılandırın.",
+      "Commands": "Özel komutları ve betikleri ayarlayıp çalıştırın.",
+      "Services": "Notifiarr istemcisi; HTTP denetimleri, TCP port denetimleri ve süreçlerin çalışıp çalışmadığına yönelik denetimlerle hizmetleri izleyebilir. <b>İstemcinin sağlık denetimleri, Notifiarr.com Network entegrasyonuyla birlikte çalışır.</b>",
+      "Actions": "Notifiarr istemcisinin dahili eylemleri burada yer alır. Bu eylemler zamanlayıcılar, zamanlamalar ve web sitesinden veya sohbet sunucusundan gelen olaylarla çalıştırılır. Genellikle sorun giderme amaçlı olsalar da bu arayüzden elle de tetikleyebilirsiniz.",
+      "Integrations": "Bu sayfa, yapılandırılmış entegrasyonlar için istemcinin bellekte önbelleğe aldığı verileri gösterir.",
+      "Monitoring": "Hizmet ve ağ sağlık denetimi sonuçlarını görüntüleyin.",
+      "Metrics": "İstemci yapılandırmalarının metrik toplamlarını görüntüleyin.",
+      "LogFiles": "İstemci günlük dosyalarını görüntüleyin, takip edin, indirin ve yükleyin.",
+      "System": "Sistem ve istemci bilgilerini görüntüleyin.",
+      "TrustProfile": "Bu Notifiarr istemcisine nasıl giriş yapacağınızı yapılandırın.",
+      "Landing": "Burası dünyanın en güzel yeri!"
+    }
+  },
+  "config": {
+    "errors": {
+      "SetAPIKeyFailed": "API anahtarı ayarlanamadı: {error}",
+      "InvalidCreds": "Kullanıcı adı veya parola geçersiz.",
+      "LoginRequestTimedOut": "Giriş isteği zaman aşımına uğradı",
+      "LoginFailed": "Giriş yapılamadı: {error}",
+      "ProfileReqTimedOut": "Profil isteği zaman aşımına uğradı",
+      "AnUnknownErrorOccurred": "Bilinmeyen bir hata oluştu",
+      "ConfigUpdateFailed": "Yapılandırma güncellenemedi: {error}",
+      "PleaseEnterBothUsernameAndPassword": "Lütfen hem kullanıcı adını hem de parolayı girin."
+    },
+    "titles": {
+      "Configuration": "Yapılandırma",
+      "General": "Genel",
+      "Network": "Ağ",
+      "System": "Sistem",
+      "WatchFile": "İzlenen Dosya",
+      "Endpoint": "Uç Nokta",
+      "Command": "Komut",
+      "SSLConfiguration": "SSL Yapılandırması",
+      "Services": "Hizmetler",
+      "Logging": "Günlük Kaydı",
+      "Dark": "Koyu",
+      "Light": "Açık"
+    },
+    "apiKey": {
+      "label": "API Anahtarı",
+      "description": "Notifiarr.com hesabınızdaki API anahtarı.",
+      "tooltip": "Anahtarı bulmak için Notifiarr.com'a giriş yapın, ardından Profile ve API Keys bölümüne gidin.",
+      "placeholder": "API anahtarınızı buraya girin"
+    },
+    "extraKeys": {
+      "label": "Ek Anahtarlar",
+      "description": "Üçüncü taraf entegrasyonlar için ek API anahtarları. Her satıra bir anahtar yazın.",
+      "placeholder": "Her satıra bir tane..."
+    },
+    "bindAddr": {
+      "label": "Dinleme Adresi",
+      "description": "Uygulamanın dinleyeceği IP ve port. Tüm arayüzleri dinlemek için 0.0.0.0 kullanın.",
+      "placeholder": "0.0.0.0:5454"
+    },
+    "sslKeyFile": {
+      "label": "SSL Anahtar Dosyası",
+      "description": "SSL anahtar dosyasının yolu.",
+      "placeholder": "/path/to/ssl-key.pem",
+      "tooltip": "Bu uygulama HTTPS üzerinden hizmet verebilir. Etkinleştirmek için bir sertifika dosyası yolu ve bir anahtar dosyası yolu belirtin."
+    },
+    "sslCertFile": {
+      "label": "SSL Sertifika Dosyası",
+      "description": "SSL sertifika dosyasının yolu.",
+      "placeholder": "/path/to/ssl-cert.pem",
+      "tooltip": "Bu uygulama HTTPS üzerinden hizmet verebilir. Etkinleştirmek için bir sertifika dosyası yolu ve bir anahtar dosyası yolu belirtin."
+    },
+    "debug": {
+      "label": "Hata Ayıklama Günlüğü",
+      "description": "Hata ayıklama günlüğünü etkinleştirin veya devre dışı bırakın.",
+      "tooltip": "Hata ayıklama etkinleştirildiğinde günlüğe çok daha fazla veri yazılır. Yazılan içeriğin boyutunu Azami Gövde Boyutu ayarıyla sınırlayabilirsiniz."
+    },
+    "quiet": {
+      "label": "Sessiz Günlük",
+      "description": "Sessiz günlük kaydını etkinleştirin veya devre dışı bırakın.",
+      "tooltip": "Sessiz mod etkinleştirildiğinde uygulama stdout'a hiçbir şey yazmaz. Günlük dosyası kullanıyorsanız ve kayıtların ayrıca başlatma hizmetine de dökülmesini istemiyorsanız kullanışlıdır."
+    },
+    "trace": {
+      "label": "İzleme (Trace) Günlüğü",
+      "description": "İzleme günlüğünü etkinleştirin veya devre dışı bırakın.",
+      "tooltip": "İzleme etkinleştirildiğinde yürütme akışı günlüğe çok ayrıntılı olarak yazılır. Derinlemesine hata ayıklama için kullanın."
+    },
+    "logFile": {
+      "label": "Uygulama Günlük Dosyası",
+      "description": "Uygulama günlük dosyasının veya klasörünün yolu.",
+      "placeholder": "/path/to/notifiarr.log",
+      "tooltip": "Dosya adı olmadan yalnızca klasör belirtirseniz uygulama bu klasörde Notifiarr.log adlı bir dosya oluşturur."
+    },
+    "httpLog": {
+      "label": "HTTP Günlük Dosyası",
+      "description": "HTTP günlük dosyasının veya klasörünün yolu.",
+      "placeholder": "/path/to/http-notifiarr.log",
+      "tooltip": "Burada bir günlük dosyası yolu belirtirseniz uygulama HTTP günlüklerini ayrı bir dosyaya yazar. Dosya, Apache günlük biçimindedir. Kesinlikle önerilir. Dosya adı olmadan yalnızca klasör belirtirseniz uygulama bu klasörde Notifiarr.http.log adlı bir dosya oluşturur."
+    },
+    "debugLog": {
+      "label": "Hata Ayıklama Günlük Dosyası",
+      "description": "Hata ayıklama günlük dosyasının veya klasörünün yolu.",
+      "placeholder": "/path/to/debug-notifiarr.log",
+      "tooltip": "Burada bir günlük dosyası yolu belirtirseniz uygulama hata ayıklama günlüklerini ayrı bir dosyaya yazar. Belirtilmezse hata ayıklama günlükleri uygulama günlük dosyasına yazılır. Dosya adı olmadan yalnızca klasör belirtirseniz uygulama bu klasörde Notifiarr.debug.log adlı bir dosya oluşturur."
+    },
+    "maxBody": {
+      "label": "Azami Gövde Boyutu",
+      "description": "HTTP istekleri için azami gövde boyutu.",
+      "tooltip": "Hata ayıklama etkinken bu ayar, Notifiarr.com ile alınıp verilen içeriğin günlüğe yazılacak miktarını sınırlar."
+    },
+    "logFileMb": {
+      "label": "Günlük Dosyası Boyutu",
+      "description": "Döndürme öncesinde günlük dosyasının ulaşabileceği azami boyut.",
+      "tooltip": "Döndürme etkinken (Günlük Dosyası Sayısı 1'den büyükken) bu ayar, döndürmenin başlaması için dosyanın ne kadar büyük olması gerektiğini belirler."
+    },
+    "logFiles": {
+      "label": "Günlük Dosyası Sayısı",
+      "description": "Saklanacak günlük dosyası sayısı.",
+      "tooltip": "Bu ayar 0 veya 1 olduğunda günlük dosyası döndürme devre dışı kalır. Ayar tüm günlük dosyalarına uygulanır ve her birinden diskte bu kadar saklanır."
+    },
+    "noUploads": {
+      "label": "Yüklemeleri Reddet",
+      "description": "<b>Devre Dışı</b>, Notifiarr.com yöneticilerinin bu istemciye günlük dosyalarını web sitesine yükletmesine izin verir. <b>Etkin</b>, günlük dosyası yüklemelerini engeller.",
+      "tooltip": "Bu ayar, Notifiarr.com web sitesinin ve Notifiarr yöneticilerinin bu istemciden günlük dosyalarını web sitesine yüklemesini isteyip isteyemeyeceğini belirler. Sorunları teşhis ederken bazen günlük kayıtlarını görmemiz gerekir; bu tetikleyici, istemcinin uygulama ve hata ayıklama günlük dosyalarını yüklemesini sağlar."
+    },
+    "snapshot": {
+      "timeout": {
+        "label": "Zaman Aşımı",
+        "description": "Anlık görüntü işlemleri için zaman aşımı."
+      }
+    },
+    "services": {
+      "disabled": {
+        "label": "Sağlık Denetimleri",
+        "description": "Sağlık denetimlerini etkinleştirin veya devre dışı bırakın.",
+        "tooltip": "Tüm sağlık denetimlerinin izlenmesini buradan etkinleştirebilir veya devre dışı bırakabilirsiniz."
+      },
+      "interval": {
+        "label": "Güncelleme Aralığı",
+        "description": "Sağlık denetimlerinin güncelleme aralığı.",
+        "tooltip": "Toplu sağlık denetimi sonuçlarının Notifiarr.com'a ne sıklıkla gönderileceğini belirler. Bir sağlık denetiminin durumu değişirse sonuç her zaman hemen gönderilir."
+      },
+      "logFile": {
+        "label": "Hizmet Günlük Dosyası",
+        "description": "Hizmet günlük dosyasının veya klasörünün yolu.",
+        "tooltip": "Bu günlük dosyası, sağlık denetimi sonuçlarını saklamak için kullanılır. Belirtilmezse sağlık denetimi çıktısı uygulama günlük dosyasına yazılır. Dosya adı olmadan yalnızca klasör belirtirseniz uygulama bu klasörde Notifiarr.services.log adlı bir dosya oluşturur.",
+        "placeholder": "/path/to/services-notifiarr.log"
+      }
+    },
+    "ui": {
+      "darkMode": {
+        "label": "Koyu Mod",
+        "description": "Koyu modu etkinleştirin veya devre dışı bırakın."
+      },
+      "language": {
+        "label": "Dil",
+        "description": "Uygulama arayüzünün dili."
+      }
+    },
+    "watchFile": {
+      "path": {
+        "label": "Dosya Yolu",
+        "description": "İzlenecek dosyanın yolu."
+      }
+    },
+    "endpoint": {
+      "name": {
+        "label": "Ad",
+        "description": "Uç noktanın adı."
+      }
+    },
+    "command": {
+      "name": {
+        "label": "Ad",
+        "description": "Komutun adı.",
+        "required": "Bir komut gereklidir."
+      }
+    },
+    "service": {
+      "name": {
+        "label": "Ad",
+        "description": "Hizmetin adı."
+      }
+    },
+    "urlbase": {
+      "label": "URL Tabanı",
+      "description": "Bu uygulama varsayılan olarak HTTP'yi / üzerinden sunar. Buraya başka bir değer yazarak bunu değiştirebilirsiniz.",
+      "placeholder": "/notifiarr/",
+      "tooltip": "Örnek: /notifiarr/"
+    },
+    "hostId": {
+      "label": "Ana Makine Kimliği",
+      "description": "Ana makine kimliği, bu istemci kurulumunu benzersiz şekilde tanımlamak için kullanılır.",
+      "tooltip": "Bu değerin değiştirilmesi önerilmez; otomatik olarak bulunması gerekir. Bu değeri başka bir Notifiarr istemci kurulumuna kopyalamayın."
+    },
+    "clientName": {
+      "label": "İstemci Adı",
+      "description": "Notifiarr.com'a sistem ana makine adı yerine gönderilen ad. Bu değeri değiştirdiğinizde istemcinin web sitesindeki adı da değişir.",
+      "tooltip": "Bir istemci adı kaydederseniz sistem ana makine adı değişse bile (örneğin bir Docker konteyneri yeniden oluşturulduğunda) aynı ad korunur."
+    },
+    "serial": {
+      "label": "Paralel İş Parçacıkları",
+      "description": "Bu ayar devre dışı bırakıldığında uygulama, yapılandırılmış uygulamalardan veri toplarken daha az go routine (iş parçacığı) kullanır.",
+      "tooltip": "CPU kullanımını zamana yayar ve bellek tüketimini azaltır."
+    },
+    "retries": {
+      "label": "Yeniden Deneme Sayısı",
+      "description": "Notifiarr.com bağlantıları bazen başarısız olabilir. Bu ayar, hata durumunda her isteğin kaç kez deneneceğini belirler.",
+      "tooltip": "Varsayılan: 4 (0 girilirse varsayılan değer olan 4 kullanılır)"
+    },
+    "apt": {
+      "label": "APT Kancası",
+      "description": "Notifiarr Debian (ve Ubuntu) paketleri bir APT entegrasyonu içerir.",
+      "tooltip": "Notifiarr Debian (ve Ubuntu) paketleri bir APT entegrasyonu içerir. Bu entegrasyon, her <b class=\"text-warning\">apt</b> komutu çalıştırıldığında devreye girer. Etkinleştirmek için bu alanı Etkin olarak ayarlayın, ardından <b>Notifiarr.com'da Package Manager entegrasyonunu etkinleştirin.</b> Bu özellik için istemcinin çalışıyor olması gerekmez; istemcinin deb paketinin kurulu olması yeterlidir. RHEL'de veya Debian tabanlı olmayan Linux dağıtımlarında çalışmaz."
+    },
+    "timeout": {
+      "label": "Zaman Aşımı",
+      "description": "Notifiarr.com'a yapılan API istekleri için zaman aşımı."
+    },
+    "fileMode": {
+      "label": "Günlük Dosyası Unix İzinleri",
+      "description": "Yeni günlük dosyaları yazılırken kullanılacak Unix dosya izni.",
+      "tooltip": "En kısıtlıdan en açığa doğru önerilen değerler: 0600, 0640, 0644"
+    },
+    "autoUpdate": {
+      "label": "Otomatik Güncelleme",
+      "description": "Uygulamanın güncellemeleri ne sıklıkla denetleyeceği. Güncelleme bulunduğunda otomatik olarak kurulur.",
+      "tooltip": "Yalnızca Windows'ta çalışır."
+    },
+    "unstableCh": {
+      "label": "Kararsız Kanal",
+      "description": "Kararsız güncelleme kanalı etkinleştirildiğinde uygulama, otomatik güncellemeleri GitHub yerine kararsız sürüm sitesinden denetler.",
+      "tooltip": "Yalnızca geliştirici erişimi olan kullanıcılar kullanabilir."
+    }
+  },
+  "profile": {
+    "title": {
+      "Authentication": "Kimlik Doğrulama",
+      "Authorization": "Yetkilendirme"
+    },
+    "phrase": {
+      "ShowMoreDesc": "Şu anda üç kimlik doğrulama türü desteklenmektedir. Kimlik Doğrulama Proxy'si ve Parolasız seçenekleri yalnızca mevcut istek, yapılandırılmış geçerli bir üst sunucu IP adresinden geliyorsa kullanılabilir.",
+      "PasswordOnlyUsed": "Kullanıcı adı ve parola yalnızca Kimlik Doğrulama Türü Parola olarak ayarlandığında kullanılır.",
+      "HeaderOnlyUsed": "Kimlik doğrulama başlığı yalnızca Kimlik Doğrulama Türü Başlık veya Parolasız olarak ayarlandığında kullanılır.",
+      "AuthTypeChange": "Kimlik Doğrulama Türü değişirse işlemi tamamlamak için çıkış yapın.",
+      "ProfileUpdated": "Profil {timeDuration} önce başarıyla güncellendi!",
+      "EnterCurrentPassword": "Değişiklik yapmak için mevcut parolanızı girin.",
+      "ProxyAuthDisabled": "Üst sunucunuz ({upstreamIp}) izin verilen üst sunucular listesinde olmadığı için proxy ile kimlik doğrulama devre dışı.",
+      "Addit": "Ekle.",
+      "SeeWikiForAuthProxyHelp": "Kimlik doğrulama proxy'si kurma yönergeleri için <a href=\"https://notifiarr.wiki/pages/client/reverseProxy/\" target=\"_blank\">wiki sayfasına</a> bakın.",
+      "ShowMeMore": "Daha fazla göster.",
+      "ShowMeLess": "Daha az göster."
+    },
+    "authType": {
+      "label": "Kimlik Doğrulama Türü",
+      "description": "İstemcide nasıl kimlik doğrulanacağını seçin",
+      "options": {
+        "password": "Parola: Yerel Kullanıcı Adı",
+        "header": "Kimlik Doğrulama Proxy'si: Başlık",
+        "website": "Web Sitesi Giriş Bilgileri",
+        "noauth": "Parolasız (tehlikeli)"
+      },
+      "option_desc": {
+        "password": "Varsayılan kimlik doğrulama türüdür. Bu uygulamaya yapılandırılmış bir kullanıcı adı ve parolayla giriş yapmak için Parola seçeneğini belirleyin. Yalnızca 1 kullanıcı adı ve parola desteklenir. Bu seçeneği belirlediğinizde kullanıcı adı ve yeni parola alanlarını doldurmanız gerekir. Mevcut kimlik doğrulama türü zaten buysa değişiklik yapmak için mevcut parola alanını da doldurmalısınız.",
+        "header": "Bu uygulamaya, kullanıcı adı içeren bir HTTP başlığıyla giriş yapmak için bu seçeneği belirleyin. Bu yöntem genellikle proxy ile kimlik doğrulama olarak bilinir. Nginx'i bu özellik için yapılandırma yönergelerini içeren <a href=\"https://notifiarr.wiki/pages/client/reverseProxy/\" target=\"_blank\">bir wiki sayfamız</a> var. Bu seçeneği belirlediğinizde kimlik doğrulama proxy'si için bir başlık da seçmelisiniz. Hiç başlık görünmüyorsa üst proxy geçerli bir başlık sağlamamıştır.",
+        "website": "Bu uygulamaya web sitesi giriş bilgileriyle giriş yapmak için bu seçeneği belirleyin. Böylece istemciye Notifiarr.com e-posta adresiniz veya kullanıcı adınız ve parolanızla giriş yapabilirsiniz. Parolanız her zaman güvendedir ve istemciye iletilmeden önce şifrelenir.",
+        "noauth": "Bu yapılandırma önerilmez. Parolasız kimlik doğrulama türü, yapılandırılmış herhangi bir <code>üst sunucu IP adresinden</code> gelen her isteğe izin verir. Kullanıcı adını belirlemek için bir kimlik doğrulama proxy'siyle de çalışır. Sağlanan başlıkta kullanıcı adı yoksa varsayılan olarak admin kullanılır."
+      }
+    },
+    "upstreams": {
+      "label": "Üst Sunucular",
+      "description": "Güvenilen proxy IP'leri veya CIDR ağları. Ağları boşlukla ayırın.",
+      "placeholder": "127.0.0.1 ::1",
+      "tooltip": "Notifiarr istemcisi bir ters proxy (swag, nginx vb.) arkasındaysa o proxy'nin IP adresini buraya ekleyin. Ağların tamamını da belirtebilirsiniz. Bu ayar, web sunucusu günlük dosyasına hangi IP'nin yazılacağını belirler: istekte bulunanın IP'si veya <span class=\"text-warning\">X-Forwarded-For</span> başlığı. Kimlik doğrulama için istek başlığı kullanılırken veya kimlik doğrulama devre dışıyken gereklidir."
+    },
+    "header": {
+      "label": "Kimlik Doğrulama Başlığı",
+      "description": "Kullanıcı adınızı içeren başlığı seçin",
+      "tooltip": "İstemci veya üst sunucu tarafından sağlanan ve proxy ile kimlik doğrulamada kullanılabilecek başlıkları gösterir. Bu seçim, Kimlik Doğrulama Türü Başlık veya Parolasız olarak ayarlandığında kullanılır. Doğru kullanıcı adınızı gösteren başlığı seçin. Parolasız seçeneğinde başlık, kullanıcı adını belirlemek için kullanılır ancak zorunlu değildir."
+    },
+    "username": {
+      "label": "Kullanıcı Adı",
+      "description": "Giriş kullanıcı adınız",
+      "placeholder": "Varsayılan: admin"
+    },
+    "password": {
+      "label": "Mevcut Parola",
+      "description": "Değişiklik yapmak için mevcut parolanızı girin",
+      "placeholder": "Mevcut parolayı girin"
+    },
+    "newPass": {
+      "label": "Yeni Parola",
+      "description": "Yeni giriş parolanız",
+      "placeholder": "En az 9 karakter"
+    }
+  },
+  "system": {
+    "BuildInformation": {
+      "title": "Derleme Bilgileri",
+      "Branch": "Dal",
+      "BuildUser": "Derleyen Kullanıcı",
+      "BuildDate": "Derleme Tarihi",
+      "GoVersion": "Go Sürümü",
+      "Integrity": "Bütünlük"
+    },
+    "OperatingSystem": {
+      "title": "İşletim Sistemi",
+      "Hostname": "Ana Makine Adı",
+      "UniqueID": "Benzersiz Kimlik",
+      "Platform": "Platform",
+      "KernelVersion": "Çekirdek Sürümü",
+      "VirtualizationSystem": "Sanallaştırma Sistemi"
+    },
+    "ClientInformation": {
+      "title": "İstemci Bilgileri",
+      "Application": "Uygulama",
+      "Version": "Sürüm",
+      "Started": "Başlatılma",
+      "Uptime": "Çalışma Süresi"
+    },
+    "StorageData": {
+      "title": "Depolama Verileri",
+      "Device": "Aygıt",
+      "Mount": "Bağlama Noktası",
+      "Total": "Toplam",
+      "Used": "Kullanılan",
+      "Free": "Boş",
+      "FS": "DS",
+      "ro": "so"
+    },
+    "NetworkInformation": {
+      "title": "Ağ Bilgileri",
+      "IPAddress": "IP Adresi",
+      "Gateway": "Ağ Geçidi",
+      "Netmask": "Ağ Maskesi",
+      "Interface": "Arayüz"
+    },
+    "StartupParams": {
+      "title": "Başlatma Parametreleri",
+      "BinaryPath": "Program Dosyası Yolu",
+      "ConfigFile": "Yapılandırma Dosyası",
+      "EnvironmentPrefix": "Ortam Değişkeni Ön Eki",
+      "ExtraConfigFiles": "Ek Yapılandırma Dosyaları",
+      "CustomAssets": "Özel Arayüz Dosyaları",
+      "UserID": "Kullanıcı Kimliği",
+      "GroupID": "Grup Kimliği",
+      "IPAddress": "IP Adresi"
+    },
+    "UserInformation": {
+      "title": "Kullanıcı Bilgileri",
+      "Patron": "Destekçi (Patron)",
+      "Subscriber": "Abone",
+      "AbsoluteBadAss": "Tam Bir Efsane",
+      "YesYesYouAre": "Evet, evet öylesiniz! 💚",
+      "HellaAwesome": "Acayip Harika",
+      "YoureSoGifted": "Çok yeteneklisiniz ve sizi seviyoruz! 💜",
+      "DateFormat": "Tarih Biçimi",
+      "InvalidAPIKey": "Notifiarr'da oturum açılmadı; API anahtarı reddedildi."
+    },
+    "EnvironmentVariables": {
+      "title": "Ortam Değişkenleri"
+    }
+  },
+  "MediaApps": {
+    "Plex": {
+      "title": "Plex",
+      "description": "Plex entegrasyonu kapsamlıdır ve ayarların çoğu <a href=\"https://notifiarr.com/\" target=\"_blank\">Notifiarr.com web sitesinde</a> yapılandırılır.",
+      "name": {
+        "label": "Sunucu Adı",
+        "description": "Plex sunucusunun adı.",
+        "placeholder": "Sunucu tarafından otomatik ayarlanır",
+        "tooltip": "Plex Media Server adı bildirimlerde, günlüklerde ve sağlık denetimlerinde kullanılır. Plex sunucusu tarafından otomatik olarak ayarlanır."
+      },
+      "url": {
+        "label": "URL",
+        "description": "Plex sunucusunun URL'si.",
+        "placeholder": "http://plex.server.tv:32400"
+      },
+      "token": {
+        "label": "Token",
+        "description": "Plex sunucusunun token'ı.",
+        "placeholder": "pl3x-to_Ken",
+        "tooltip": "Plex token'ınızı nasıl bulacağınızı <a href=\"https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/\" target=\"_blank\">bu Plex makalesinde</a> öğrenebilirsiniz."
+      }
+    },
+    "Tautulli": {
+      "title": "Tautulli",
+      "description": "Tautulli, Plex kullanıcılarınıza özel kullanıcı adları vermenizi sağlar. Notifiarr istemcisini Tautulli ile entegre ettiğinizde sohbet sunucusu bildirimlerinizde bu özel adlar gösterilir. Etkin değilse bunun yerine Plex kullanıcı adları veya e-posta adresleri kullanılır. Bu tamamen isteğe bağlıdır. Notifiarr web sitesi de aynı özelliği sunar ve Plex kullanıcılarını özel adlarla eşleştirmenize olanak tanır. Yalnızca sağlık denetimleriyle izlemek için de buraya bir Tautulli örneği ekleyebilirsiniz.",
+      "name": {
+        "label": "Tautulli Adı",
+        "description": "Tautulli hizmetinin adı."
+      },
+      "url": {
+        "label": "URL",
+        "description": "Tautulli hizmetinin URL'si.",
+        "placeholder": "http://tautulli.server.tv:8181"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Tautulli hizmetinin API anahtarı.",
+        "placeholder": "tautulli-api-anahtarı"
+      }
+    }
+  },
+  "SnapshotApps": {
+    "MySQL": {
+      "title": "MySQL",
+      "description": "MySQL hizmet durumunun anlık görüntüsünü almak için Notifiarr istemci yapılandırmanıza MySQL giriş bilgilerini ekleyebilirsiniz. Bu özellik <code>SHOW PROCESSLIST</code> ve <code>SHOW STATUS</code> verilerinin anlık görüntüsünü alır. Bir veritabanına erişim gerekmez. Örnek yetki: <code>GRANT PROCESS ON *.* to 'notifiarr'@'localhost'</code>",
+      "addInstance": "MySQL Sunucusu Ekle",
+      "name": {
+        "label": "Sunucu Adı",
+        "description": "MySQL sunucusunun adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "host": {
+        "label": "Sunucu Adresi",
+        "description": "MySQL sunucusunun ana makine adı veya IP adresi.",
+        "placeholder": "127.0.0.1"
+      },
+      "port": {
+        "label": "Port",
+        "description": "MySQL sunucusunun portu.",
+        "placeholder": "3306"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "MySQL sunucusunun kullanıcı adı.",
+        "placeholder": "root"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "MySQL sunucusunun parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Nvidia": {
+      "title": "Nvidia",
+      "description": "Bu entegrasyon, anlık görüntü bildirimlerinde Nvidia GPU bilgilerini gösterir. Docker'da CUDA imajını (<code>ghcr.io/notifiarr/notifiarr:cuda</code> veya <code>golift/notifiarr:cuda</code>) kullanın, ana makineye <a href=\"https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html\" target=\"_blank\" rel=\"noopener\">NVIDIA Container Toolkit</a> kurun ve GPU'yu <code>--gpus all</code> veya Compose için <code>gpus: all</code> ile konteynere aktarın. Ana makinede belirli bir CUDA toolkit sürümü gerekmez.",
+      "disabled": {
+        "label": "GPU Anlık Görüntüleri",
+        "description": "GPU anlık görüntülerini etkinleştirin veya devre dışı bırakın."
+      },
+      "busIds": {
+        "label": "Veri Yolu Kimlikleri",
+        "description": "Anlık görüntüsü alınacak veri yolu kimliklerinin virgülle ayrılmış listesi.",
+        "placeholder": "0000:00:00.0,0000:00:00.1",
+        "tooltip": "GPU'nun veri yolu kimliğidir. <code>nvidia-smi</code> komutunu çalıştırıp <code>Bus Id</code> sütununa bakarak bulabilirsiniz. Diğer veri yolu kimliklerine sahip kartlar anlık görüntüde yok sayılır. Genellikle boş bırakmanız yeterlidir. Birden fazla kimliği ayrı satırlara yazın."
+      },
+      "smiPath": {
+        "label": "nvidia-smi Yolu",
+        "description": "nvidia-smi komutunun yolu.",
+        "placeholder": "/usr/bin/nvidia-smi",
+        "tooltip": "nvidia-smi (Windows'ta nvidia-smi.exe) PATH ortam değişkeninde değilse programın tam yolunu buraya girebilirsiniz."
+      }
+    }
+  },
+  "StarrApps": {
+    "Radarr": {
+      "title": "Radarr",
+      "addInstance": "Radarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Radarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Radarr örneğinin URL'si.",
+        "placeholder": "http://radarr.server.tv:7878"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Radarr örneğinin API anahtarı.",
+        "placeholder": "radarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Radarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Radarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Sonarr": {
+      "title": "Sonarr",
+      "addInstance": "Sonarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Sonarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Sonarr örneğinin URL'si.",
+        "placeholder": "http://sonarr.server.tv:8989"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Sonarr örneğinin API anahtarı.",
+        "placeholder": "sonarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Sonarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Sonarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Sportarr": {
+      "title": "Sportarr",
+      "addInstance": "Sportarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Sportarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Sportarr örneğinin URL'si.",
+        "placeholder": "http://sportarr.server.tv:1867"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Sportarr örneğinin API anahtarı.",
+        "placeholder": "sportarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Sportarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Sportarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Readarr": {
+      "title": "Readarr",
+      "addInstance": "Readarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Readarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Readarr örneğinin URL'si.",
+        "placeholder": "http://readarr.server.tv:8787"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Readarr örneğinin API anahtarı.",
+        "placeholder": "readarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Readarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Readarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Lidarr": {
+      "title": "Lidarr",
+      "addInstance": "Lidarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Lidarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Lidarr örneğinin URL'si.",
+        "placeholder": "http://lidarr.server.tv:8686"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Lidarr örneğinin API anahtarı.",
+        "placeholder": "lidarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Lidarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Lidarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Prowlarr": {
+      "title": "Prowlarr",
+      "addInstance": "Prowlarr Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Prowlarr örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Prowlarr örneğinin URL'si.",
+        "placeholder": "http://prowlarr.server.tv:9696"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "Prowlarr örneğinin API anahtarı.",
+        "placeholder": "prowlarr-api-anahtarı"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Prowlarr örneğinin kullanıcı adı.",
+        "placeholder": "admin",
+        "tooltip": "Kullanıcı adı ve parola yalnızca veritabanı yedeklerini denetlemek istiyorsanız gereklidir; çünkü yedekler API üzerinden indirilemez."
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Prowlarr örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    }
+  },
+  "Downloaders": {
+    "Qbittorrent": {
+      "title": "Qbittorrent",
+      "addInstance": "Qbittorrent Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Qbittorrent örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Qbittorrent örneğinin URL'si.",
+        "placeholder": "http://qbittorrent.server.tv:8080"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Qbittorrent örneğinin kullanıcı adı.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Qbittorrent örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Rtorrent": {
+      "title": "Rtorrent",
+      "addInstance": "Rtorrent Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Rtorrent örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Rtorrent örneğinin URL'si.",
+        "placeholder": "http://rtorrent.server.tv:8080"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Rtorrent örneğinin kullanıcı adı.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Rtorrent örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Transmission": {
+      "title": "Transmission",
+      "addInstance": "Transmission Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Transmission örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Transmission örneğinin URL'si. <code>/transmission/rpc</code> son ekini <b>mutlaka</b> içermelidir.",
+        "placeholder": "http://transmission.server.tv:9091"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "Transmission örneğinin kullanıcı adı.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Transmission örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "Deluge": {
+      "title": "Deluge",
+      "addInstance": "Deluge Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "Deluge örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Deluge örneğinin URL'si.",
+        "placeholder": "http://deluge.server.tv:8112"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "Deluge örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    },
+    "SabNZB": {
+      "title": "SabNZB",
+      "addInstance": "SabNZB Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "SabNZB örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "SabNZB örneğinin URL'si.",
+        "placeholder": "http://sabnzb.server.tv:8080"
+      },
+      "apiKey": {
+        "label": "API Anahtarı",
+        "description": "SabNZB örneğinin API anahtarı.",
+        "placeholder": "sabnzb-api-anahtarı"
+      }
+    },
+    "NZBGet": {
+      "title": "NZBGet",
+      "addInstance": "NZBGet Örneği Ekle",
+      "name": {
+        "label": "Örnek Adı",
+        "description": "NZBGet örneğinin adı.",
+        "placeholder": "bildirimler için özel ad"
+      },
+      "url": {
+        "label": "URL",
+        "description": "NZBGet örneğinin URL'si.",
+        "placeholder": "http://nzbget.server.tv:6789"
+      },
+      "username": {
+        "label": "Kullanıcı Adı",
+        "description": "NZBGet örneğinin kullanıcı adı.",
+        "placeholder": "admin"
+      },
+      "password": {
+        "label": "Parola",
+        "description": "NZBGet örneğinin parolası.",
+        "placeholder": "parola"
+      }
+    }
+  },
+  "SiteTunnel": {
+    "subText": "<span class=\"text-success\">Tünellere Ping At</span> düğmesine tıklayın ve yanıt süresi en kısa olan tüneli birincil olarak seçin. Yedek olarak da hızlı olan başka bir tüneli seçin.",
+    "phrases": {
+      "PrimaryTunnel": "Birincil Tünel",
+      "BackupTunnel": "Yedek Tünel",
+      "Ping": "Tünellere Ping At",
+      "Pinging": "Ping atılıyor ...",
+      "ActiveTunnel": "Etkin Tünel: {tunnel}",
+      "TunnelStats": "Tünel İstatistikleri",
+      "Disconnects": "Bağlantı Kopmaları",
+      "ConnectionPoolSize": "Bağlantı Havuzu Boyutu",
+      "Connecting": "Bağlanıyor",
+      "Idle": "Boşta",
+      "Running": "Çalışıyor",
+      "LastConnection": "Son Bağlantı",
+      "LastActiveCheck": "Son Etkinlik Denetimi",
+      "SocketURLActive": "Soket URL'si (etkin)",
+      "SocketURLInactive": "Soket URL'si (etkin değil)",
+      "SelectTunnel": "Bir tünel seçin",
+      "TunnelsSaved": "Tüneller {timeDuration} önce kaydedildi!",
+      "TunnelStatsStale": "Yukarıdaki veriler anlık olarak güncellenmez. Güncellemek için sayfa başlığındaki arka ucu güncelle bağlantısına tıklayın."
+    }
+  },
+  "FileWatcher": {
+    "title": "İzlenen Dosyalar",
+    "description": "Bunun çalışması için Notifiarr web sitesinde Log Watcher özelliğini etkinleştirmeniz ve bir kanal seçmeniz gerekir!",
+    "addInstance": "Başka Bir Dosya İzle",
+    "DeleteWatcher": "İzleyiciyi Sil",
+    "badges": {
+      "CurrentlyWatching": "Şu Anda İzleniyor",
+      "WatcherStopped": "İzleyici Durduruldu"
+    },
+    "buttons": {
+      "StopWatcher": "İzleyiciyi Durdur",
+      "StartWatcher": "İzleyiciyi Başlat"
+    },
+    "titles": {
+      "RegularExpressionTester": "Düzenli İfade Test Aracı",
+      "Expression": "İfade",
+      "TestString": "Test Metni"
+    },
+    "path": {
+      "label": "Dosya Yolu",
+      "description": "İzlenecek dosyanın yolu. Mutlak yol kullanılması önerilir.",
+      "placeholder": "/var/log/nginx/access.log",
+      "required": "Yol gereklidir",
+      "clientLog": "İstemcinin kendi günlük dosyası izlenemez; bu, sonsuz döngüye yol açar. İstemci hataları zaten client_error_log olarak gönderiliyor."
+    },
+    "disabled": {
+      "label": "Etkin",
+      "description": "Bu izleyiciyi devre dışı bırakın."
+    },
+    "regex": {
+      "label": "Düzenli İfade",
+      "description": "Dosyada aranacak düzenli ifade.",
+      "tooltip": "İfadeler otomatik olarak joker eşleştiriciyle (<code>.*</code>) sarılır; bu nedenle ifadenizde <code>^</code> veya <code>$</code> kullanmayın. Büyük/küçük harf ayrımını kaldırmak için ifadenin başına <code>(?i)</code> ekleyin.",
+      "placeholder": "GET.*some/path",
+      "required": "Düzenli ifade gereklidir"
+    },
+    "skip": {
+      "label": "Atlanacak İfadeler",
+      "description": "Bu ifadeyle eşleşen her şey yok sayılır.",
+      "placeholder": "GET.*some/path"
+    },
+    "poll": {
+      "label": "Dosya Yoklama",
+      "description": "Değişiklikler için dosyayı düzenli aralıklarla yoklayın.",
+      "tooltip": "Dosya sistemi olayları bazı sistemlerde çalışmaz. Hiçbir eşleşme olmuyorsa belirli aralıklarla dosya yoklamayı etkinleştirmek için bunu açın."
+    },
+    "pipe": {
+      "label": "FIFO Kanalı",
+      "description": "Yol, adlandırılmış bir FIFO kanalıdır.",
+      "tooltip": "İzlediğiniz dosya adlandırılmış bir FIFO kanalıysa bunu etkinleştirin. Büyük olasılıkla buna ihtiyacınız yoktur."
+    },
+    "mustExist": {
+      "label": "Dosya Mevcut Olmalı",
+      "description": "Dosya yoksa izlemeyi atlayın.",
+      "tooltip": "Etkinleştirildiğinde, uygulama başlarken mevcut olmayan dosya izlenmez. Mevcut olmayan dosyaları izleme özelliği hâlâ hatalıdır ve hiç çalışmayabilir."
+    },
+    "logMatch": {
+      "label": "Eşleşmeleri Günlüğe Yaz",
+      "description": "Eşleşen satırları Notifiarr günlüğüne yazın.",
+      "tooltip": "Etkinleştirildiğinde eşleşen satır Notifiarr günlüğüne yazılır. Hata ayıklama için yararlıdır ancak günlüğü kalabalıklaştırabilir."
+    }
+  },
+  "Commands": {
+    "title": "Komut Listesi",
+    "addInstance": "Komut Oluştur",
+    "DeleteCommand": "Komutu Sil",
+    "description": "Komutlar istemci (arka uç) tarafından çalıştırılır. Bu arayüzden veya bir sohbet sunucusundan tetiklenebilirler. Bir komutu değiştirirseniz web arayüzünden çalıştırabilmek için önce yapılandırmayı kaydetmelisiniz.",
+    "Executions": "Çalıştırma: {count}",
+    "Failures": "Başarısız: {count}",
+    "LastExecution": "Son Çalıştırma",
+    "neverExecuted": "hiç çalıştırılmadı",
+    "enterCommandArguments": "Komut Argümanlarını Girin",
+    "commandRequiresArguments": "Bu komut {count, plural, =1 {bir argüman gerektiriyor. Aşağıya girin.} other {# argüman gerektiriyor. Aşağıya girin.}}",
+    "noOutput": "Henüz çıktı yok. Komutu çalıştırıp yenile düğmesine tıklayın.",
+    "refreshed": "{timeDuration} önce yenilendi",
+    "regexMismatch": "Argüman, düzenli ifadeyle eşleşmiyor.",
+    "name": {
+      "label": "Ad",
+      "description": "Komutun adı. Günlükte ve bildirimlerde görünür.",
+      "placeholder": "bildirimler için özel ad"
+    },
+    "command": {
+      "label": "Komut",
+      "description": "Çalıştırılacak komut.",
+      "required": "Komut gereklidir",
+      "placeholder": "echo 'Merhaba, dünya!'",
+      "tooltip": "Tetiklendiğinde çalıştırılacak komuttur.<br />Komutu hemen çalıştırmak için çift onay simgesine tıklayın. Tamamlandığında sonuçları görmek için önce yenile, sonra çıktıyı göster düğmesine tıklayın.<br /><br />Komutu bir kabuk içinde çalıştırmak için kutuyu işaretleyin. Komut Windows'ta <code>cmd.exe</code>, diğer işletim sistemlerinde <code>/bin/bash</code> ile çalıştırılır. Bu, kanal (pipe) ve yönlendirme gibi kabuk özellikleri gerektiren komutlar için kullanışlıdır. Özel konumsal argümanlar şu biçimde tanımlanabilir: <code>({regex})</code> - yani süslü ayraç ve parantez içine alınmış bir düzenli ifade, örneğin <code>({[a-z]})</code>. Bu argümanları komutu çalıştıran kişi, bu web arayüzünde veya sohbet sunucunuzda doldurabilir. Bir komutun argümanı varsa zorunludur; birden fazla argümanı varsa hepsi zorunludur.<br /><br /> <h5>Örnekler</h5>İki argüman kullanan komut: <code>/bin/ls ({-la|-l|-a|-al}) ({/tmp|/|/home|/lib})</code><br />Yukarıdaki komut, kullanıcının <code>ls -la</code> seçeneklerinin herhangi bir birleşimini <code>/tmp</code>, <code>/</code>, <code>/home</code> veya <code>/lib</code> üzerinde çalıştırmasına izin verir."
+    },
+    "notify": {
+      "label": "Bildir",
+      "description": "Komut çalıştırıldıktan sonra bildirim gönderin.",
+      "tooltip": "Komut çıktısını içeren bir bildirim alın."
+    },
+    "log": {
+      "label": "Çıktıyı Günlüğe Yaz",
+      "description": "Komut çıktısını günlüğe yazın.",
+      "tooltip": "Komut çıktısını bu istemcinin uygulama günlüğüne yazın."
+    },
+    "timeout": {
+      "label": "Azami Çalışma Süresi",
+      "description": "Komutun sonlandırılmadan önce ne kadar çalışabileceği."
+    }
+  },
+  "scheduler": {
+    "title": "Zamanlama",
+    "daysOfWeek": "Haftanın günleri",
+    "daysOfMonth": "Ayın günleri",
+    "frequency": "Sıklık",
+    "selectAFrequency": "Zamanlama oluşturmak için bir sıklık seçin.",
+    "AddATime": "Saat ekle",
+    "empty": "Her gün çalıştırmak istiyorsanız Günlük sıklığını seçin.",
+    "required": {
+      "daysOfWeek": "Haftanın en az bir gününü seçmelisiniz.",
+      "daysOfMonth": "Ayın en az bir gününü seçmelisiniz.",
+      "atTimes": "Zamanlamanın çalışacağı en az bir saat seçmelisiniz."
+    },
+    "ops": {
+      "noSchedule": "Zamanlama Yok",
+      "minutely": "Dakikalık",
+      "hourly": "Saatlik",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık"
+    },
+    "times": {
+      "noneSelected": "(hiçbiri seçilmedi)",
+      "noDaysSelected": "(gün seçilmedi)",
+      "everyMinute": "Her dakika {count, plural, =1 {bir kez} other {# kez}}, şu saniyelerde: {times}",
+      "everyHour": "Her saat {count, plural, =1 {bir kez} other {# kez}}, şu dakika:saniyelerde: {times}",
+      "everyDay": "Her gün {count, plural, =1 {bir kez} other {# kez}}, şu saatlerde: {times}",
+      "everyWeek": "Her hafta {count, plural, =1 {bir kez} other {# kez}}, günler: {daysOfWeek}, saatler: {times}",
+      "everyMonth": "Her ay {count, plural, =1 {bir kez} other {# kez}}, ayın günleri: {daysOfMonth}, saatler: {times}"
+    }
+  },
+  "Endpoints": {
+    "title": "Aktarma URL'leri",
+    "addInstance": "Aktarma URL'si Ekle",
+    "DeleteEndpoint": "URL'yi Sil",
+    "badge": {
+      "header": "{count, plural, =1 {1 başlık} other {# başlık}}",
+      "query": "{count, plural, =1 {1 sorgu} other {# sorgu}}",
+      "body": "{count, plural, =1 {1 karakter} other {# karakter}}"
+    },
+    "name": {
+      "label": "Ad",
+      "description": "Aktarma URL'sinin adı.",
+      "placeholder": "bildirimler için özel ad"
+    },
+    "template": {
+      "label": "İçerik Şablonu",
+      "description": "Gelen içeriği bu şablona göre ayrıştırın.",
+      "placeholder": "pihole",
+      "tooltip": "Şablon, web sitesi tarafından içeriğin sohbet bildirimine nasıl dönüştürüleceğini belirlemek için kullanılır. Kullanılabilir şablonların listesini <a href=\"https://notifiarr.com/\" target=\"_blank\">web sitesinde</a> <code>Integrations: Endpoints</code> bölümünde bulabilir veya kendi şablonunuzu oluşturabilirsiniz.",
+      "required": "Bir şablon gereklidir. Ne gireceğinizden emin değilseniz 'test' yazın."
+    },
+    "timeout": {
+      "label": "İstek Zaman Aşımı",
+      "description": "HTTP isteğinin tamamlanması için ne kadar bekleneceği."
+    },
+    "method": {
+      "label": "Yöntem",
+      "description": "HTTP İsteği"
+    },
+    "url": {
+      "label": "Aktarma URL'si",
+      "description": "Web sitesine aktarılacak uzak hizmetin URL'si.",
+      "placeholder": "https://pihole.myhome.lan/api/stats"
+    },
+    "header": {
+      "label": "HTTP Başlıkları",
+      "description": "HTTP istek başlıkları, her satıra 1 tane.",
+      "placeholder": "Content-Type: application/json",
+      "tooltip": "HTTP istek başlıkları URL'ye olduğu gibi gönderilir. Her satır <code>key: value</code> biçiminde olmalıdır. Boşluk ve iki nokta zorunludur. Geçersiz değerler yok sayılır ve fazla boşluklar kırpılır."
+    },
+    "query": {
+      "label": "Sorgu Parametreleri",
+      "description": "URL'ye eklenecek sorgu parametreleri, her satıra 1 tane.",
+      "placeholder": "apiKey=1234567890",
+      "tooltip": "Sorgu parametreleri URL'nin sonuna eklenir. Her satır <code>key=value</code> biçiminde olmalıdır. Geçersiz değerler yok sayılır ve fazla boşluklar kırpılır. Satır başına <code>?</code> karakterini veya ve işaretini (<code>&</code>) eklemeyin. Anahtarlar ve değerler otomatik olarak URL biçiminde kodlanır."
+    },
+    "body": {
+      "label": "İstek Gövdesi",
+      "description": "POST, PUT ve PATCH isteklerinde URL'ye gönderilen gövde.",
+      "placeholder": "{\"message\": \"Merhaba, dünya!\"}"
+    }
+  },
+  "metrics": {
+    "CountersReset": "Bu sayfadaki sayaçlar uygulama kapandığında sıfırlanır. Uygulama bu sayaçları Prometheus üzerinden sunar. Sayaçları toplayıp <a href=\"https://grafana.com/grafana/dashboards/24776-notifiarr-client/\" target=\"_blank\">Notifiarr Client Grafana panosuyla</a> görselleştirebilirsiniz.",
+    "ApplicationUptime": "Uygulama Çalışma Süresi: &nbsp;<b>{timeDuration}</b>",
+    "logFiles": {
+      "title": "Günlük Dosyaları",
+      "description": "Günlük dosyası sayaçları.",
+      "empty": "Günlük dosyası bulunamadı."
+    },
+    "apiHits": {
+      "title": "API İstekleri",
+      "description": "Gelen API isteği sayaçları.",
+      "empty": "Henüz API isteği yok."
+    },
+    "httpRequests": {
+      "title": "HTTP İstekleri",
+      "description": "Gelen HTTP isteği istatistikleri. Websocket tüneli istekleri de dahildir.",
+      "empty": "Henüz HTTP isteği yok."
+    },
+    "website": {
+      "title": "Web Sitesi İstekleri",
+      "description": "Notifiarr.com'a yapılan istekler.",
+      "empty": "Henüz web sitesi isteği yok."
+    },
+    "fileWatcher": {
+      "title": "Dosya İzleyici",
+      "description": "Dosya izleyici istatistikleri.",
+      "empty": "Yapılandırılmış dosya izleyici yok."
+    },
+    "apps": {
+      "title": "Uygulama İstekleri",
+      "description": "Uygulama isteği istatistikleri. Bu sayaçlara sağlık denetimleri dahil değildir.",
+      "empty": "Henüz uygulama isteği yok."
+    },
+    "timerEvents": {
+      "title": "Tetiklenen Eylemler",
+      "description": "Çalıştırılan tetikleyiciler, zamanlayıcılar ve zamanlamalar.",
+      "empty": "Henüz tetiklenen eylem yok."
+    }
+  },
+  "monitoring": {
+    "ConfigureServices": "Yapılandırılmış entegrasyonların sağlık denetimleri, ilgili yapılandırma sayfalarında bir denetim aralığı belirlenerek etkinleştirilir. Bu denetimlerin bazıları <go-to page=\"starrapps\">Starr Uygulamaları</go-to>, <go-to page=\"downloaders\">İndirme Uygulamaları</go-to> veya <go-to page=\"mediaapps\">Medya Uygulamaları</go-to> sayfasından gelir. Gösterilen diğer sağlık denetimlerini <go-to page=\"services\">Hizmetler sayfasında</go-to> bulabilirsiniz.",
+    "ChecksDisabled": "Sağlık Denetimleri: Devre Dışı",
+    "ChecksStopped": "Sağlık Denetimleri: Duraklatıldı",
+    "EnableOnConfig": "Sağlık denetimlerini <go-to page=\"services\">Hizmetler</go-to> sayfasından etkinleştirin.",
+    "StartChecks": "Sağlık Denetimlerini Sürdür",
+    "StopChecks": "Sağlık Denetimlerini Duraklat",
+    "stopFailed": "Sağlık denetimleri duraklatılamadı.",
+    "startFailed": "Sağlık denetimleri sürdürülemedi.",
+    "recheckFailed": "Sağlık denetimi yeniden yapılamadı.",
+    "checkInitiated": "Sağlık denetimi başlatıldı.",
+    "nextRefresh": "Sonraki yenileme: {timeDuration} sonra.",
+    "refreshInterval": "Yenileme Aralığı",
+    "cardsView": "Kart Görünümü",
+    "classicView": "Klasik Görünüm",
+    "hideAllOutputs": "Tüm Çıktıları Gizle",
+    "showAllOutputs": "Tüm Çıktıları Göster",
+    "check": {
+      "name": "Hizmet Adı",
+      "state": {
+        "short": "Durum",
+        "title": "Hizmet Denetimi Sayaçları"
+      },
+      "typeExpect": "Tür/Beklenen",
+      "last": {
+        "short": "Son",
+        "title": "Son Denetim: {timeDuration} önce",
+        "tooltip": "Bu hizmetin ne kadar süre önce denetlendiği.",
+        "description": "Hizmetin son denetlenme zamanı"
+      },
+      "since": {
+        "short": "Süre",
+        "title": "Bu durumda geçen süre: {timeDuration}",
+        "tooltip": "Hizmetin ne kadar süredir bu durumda olduğu.",
+        "description": "Hizmetin bu duruma geçtiği zaman"
+      },
+      "interval": {
+        "short": "Aralık",
+        "title": "Denetim Aralığı",
+        "tooltip": "Bu hizmetin ne sıklıkla denetlendiği."
+      },
+      "output": "Son Denetim Çıktısı"
+    }
+  },
+  "ServiceChecks": {
+    "title": "Sağlık Denetimleri",
+    "DeleteCheck": "Sağlık Denetimini Sil",
+    "addInstance": "Sağlık Denetimi Oluştur",
+    "description": "Sağlık denetimlerini yapılandırmak için bu formu kullanın. Buraya starr, medya, anlık görüntü veya indirme uygulamalarını eklemeyin; onlar için ilgili yapılandırma sayfalarında bir denetim aralığı belirleyin. <go-to page=\"ProcessList\">Çalışan süreçlerin listesini burada</go-to> görebilir ve süreç denetimi oluştururken bu listeden yararlanabilirsiniz.",
+    "processListLink": "Çalışan süreçlerin listesini burada görüntüleyin.",
+    "timeout": {
+      "label": "Denetim Zaman Aşımı",
+      "description": "Hizmet denetiminin tamamlanması için ne kadar bekleneceği."
+    },
+    "interval": {
+      "label": "Denetim Aralığı",
+      "description": "Hizmetin ne sıklıkla denetleneceği."
+    },
+    "name": {
+      "label": "Denetim Adı",
+      "description": "İzlenen hizmet için benzersiz ad.",
+      "placeholder": "bildirimler için özel ad",
+      "tooltip": "İzlenen hizmetin adı. Bildirimlerde hizmeti tanımlamak için kullanılır. Her hizmetin adı benzersiz olmalıdır."
+    },
+    "type": {
+      "label": "Denetim Türü",
+      "description": "Yapılacak denetimin türü.",
+      "tooltip": "Süreç denetimi, bir sürecin çalıştığını izlemenizi sağlar. HTTP URL denetimi, bir URL'nin erişilebilirliğini izlemenizi sağlar. TCP Port denetimi, bir TCP portuna bağlanılabildiğini izlemenizi sağlar. Her iki Ping denetimi de bir IP'nin veya ana makinenin erişilebilirliğini izlemenizi sağlar.",
+      "options": {
+        "process": "Süreç Denetimi",
+        "http": "HTTP URL Denetimi",
+        "tcp": "TCP Port Erişilebilirliği",
+        "ping": "UDP Ping Denetimi",
+        "icmp": "ICMP Ping Denetimi"
+      }
+    },
+    "url": {
+      "label": "URL",
+      "description": "İzlenen hizmetin URL'si.",
+      "placeholder": "https://my.site"
+    },
+    "http": {
+      "headers": {
+        "label": "HTTP Başlıkları",
+        "description": "HTTP istek başlıkları, her satıra 1 tane.",
+        "placeholder": "Content-Type: application/json"
+      },
+      "codes": {
+        "label": "Kabul Edilen Yanıt Kodları",
+        "description": "Buradaki tüm kodlar kabul edilir. Hizmet başka bir kodla yanıt verirse bildirim oluşturulur.",
+        "required": "En az bir beklenen yanıt kodu gereklidir."
+      }
+    },
+    "tcp": {
+      "value": {
+        "label": "Ana Makine ve Port",
+        "description": "Bağlantıyı denetlemek için ana makine:port veya IP:port girin.",
+        "placeholder": "127.0.0.1:22",
+        "tooltip": "Genellikle IP adresi kullanılması önerilir. DNS'i de test etmek istiyorsanız ana makine adı kullanın. Biçim <code>host:port</code> şeklindedir. Boşluk veya fazladan karakter olmamalıdır.",
+        "required": "İki nokta ile ayrılmış bir ana makine ve port gereklidir."
+      }
+    },
+    "ping": {
+      "value": {
+        "label": "Ana Makine veya IP",
+        "description": "Erişilebilirliği denetlemek için ana makine adı veya IP girin.",
+        "placeholder": "127.0.0.1",
+        "tooltip": "Genellikle IP adresi kullanılması önerilir. DNS'i de test etmek istiyorsanız ana makine adı kullanın. Biçim <code>host</code> veya <code>10.11.12.13</code> şeklindedir. Boşluk veya fazladan karakter olmamalıdır. UDP denetimlerinin Linux'ta çalışması için şu komutla etkinleştirmeniz gerekir: <code>sudo sysctl -w net.ipv4.ping_group_range=\"0 2147483647\"</code>. Linux'ta ICMP denetimlerine izin vermek için notifiarr programına şu komutla yetki vermeniz gerekir: <code>sudo setcap cap_net_raw=+ep /usr/bin/notifiarr</code>. Docker'da ikisini de çalıştırmanın en kolay yolu ayrıcalıklı modu etkinleştirmektir, ancak yetkileri tek tek de verebilirsiniz.",
+        "required": "Bir ana makine adı veya IP adresi gereklidir."
+      },
+      "count": {
+        "label": "Sayı",
+        "description": "Gönderilecek paket sayısı.",
+        "placeholder": "10",
+        "required": "Sıfırdan büyük bir paket sayısı gereklidir."
+      },
+      "minimum": {
+        "label": "En Az",
+        "description": "Alınması gereken en az paket sayısı.",
+        "placeholder": "10",
+        "required": "Sıfırdan büyük bir en az paket sayısı gereklidir."
+      },
+      "interval": {
+        "label": "Aralık",
+        "description": "Paketler arasındaki milisaniye cinsinden süre.",
+        "placeholder": "100"
+      }
+    },
+    "process": {
+      "value": {
+        "label": "Süreç Eşleşmesi",
+        "description": "Denetlenecek sürecin adı.",
+        "placeholder": "notifiarr",
+        "tooltip": "Denetlenecek sürecin adı. Süreç listesinde göründüğü şekildeki addır. Girilen değerin her iki ucunda joker eşleşme kullanılır; bu nedenle ne kadar ayrıntılı yazarsanız eşleşme o kadar isabetli olur.",
+        "required": "Bir süreç adı gereklidir."
+      },
+      "running": {
+        "label": "Çalışıyor",
+        "description": "Süreç çalışıyorsa uyarı gönderin.",
+        "tooltip": "Seçildiğinde, sürecin çalıştığı görülürse sağlıksız uyarısı tetiklenir. Süreç başladığında bildirim almak istiyorsanız bu seçeneği kullanın."
+      },
+      "restarts": {
+        "label": "Yeniden Başlatma",
+        "description": "Süreç yeniden başlatıldıysa uyarı gönderin.",
+        "tooltip": "Seçildiğinde, sürecin yeniden başlatıldığı görülürse sağlıksız uyarısı tetiklenir. PID değiştiğinde bildirim almak istiyorsanız bu seçeneği kullanın."
+      },
+      "minimum": {
+        "label": "En Az",
+        "description": "Değerle eşleşmesi gereken en az çalışan süreç sayısı.",
+        "required": "Sıfırdan büyük bir en az süreç sayısı gereklidir.",
+        "tooltip": "2 girerseniz çalışan süreç sayısı 2'den az olduğunda bildirim alırsınız. Çok az süreç çalıştığında uyarılmak için bunu kullanın."
+      },
+      "maximum": {
+        "label": "En Fazla",
+        "description": "Değerle eşleşebilecek en fazla çalışan süreç sayısı.",
+        "tooltip": "2 girerseniz çalışan süreç sayısı 2'den fazla olduğunda bildirim alırsınız. Çok fazla süreç çalıştığında uyarılmak için bunu kullanın."
+      }
+    }
+  },
+  "Actions": {
+    "titles": {
+      "Triggers": "Tetikleyiciler",
+      "Timers": "Zamanlayıcılar",
+      "Schedules": "Zamanlamalar",
+      "Trigger": "Tetikleyici",
+      "Timer": "Zamanlayıcı",
+      "SiteCrons": "Web Sitesi Zamanlayıcıları",
+      "Counter": "Sayaç",
+      "Interval": "Aralık",
+      "Schedule": "Zamanlama",
+      "Type": "Tür",
+      "When": "Ne Zaman",
+      "Action": "Eylem",
+      "Never": "Hiçbir Zaman",
+      "Filter": "Filtre"
+    },
+    "descriptions": {
+      "Triggers": "Bu eylemlerin zamanlayıcısı ve zamanlaması yoktur.",
+      "Timers": "Bu eylemlerin zamanlayıcısı vardır.",
+      "Schedules": "Bu eylemlerin zamanlaması vardır.",
+      "SiteCrons": "Bu eylemler, zamanlayıcı takibini istemciye devretmek için web sitesi tarafından oluşturulur."
+    },
+    "triggers": {
+      "TrigPlexEmptyTrash": {
+        "label": "Plex çöp kutusunu boşalt"
+      },
+      "TrigUploadFile": {
+        "label": "Günlük dosyasını web sitesine yükleme",
+        "button": "Günlüğü Şimdi Yükle",
+        "success": "Günlük dosyası web sitesine yüklendi.",
+        "options": {
+          "choose": "Yüklenecek dosyayı seçin.",
+          "app": "Uygulama günlük dosyası.",
+          "debug": "Hata ayıklama günlük dosyası.",
+          "http": "HTTP günlük dosyası."
+        }
+      },
+      "TrigPlexSessions": {
+        "label": "Plex oturumlarını topla",
+        "button": "Oturumları şimdi topla",
+        "success": "Plex oturumları toplandı."
+      },
+      "TrigPlexSessionsCheck": {
+        "label": "Biten Plex oturumlarını denetle"
+      },
+      "TrigDashboard": {
+        "label": "Pano güncellemesi",
+        "button": "Panoyu güncelle",
+        "success": "Pano güncellemesi başlatıldı."
+      },
+      "TrigMDBListSync": {
+        "label": "MDB listesi eşitleme",
+        "button": "MDB listesini eşitle",
+        "success": "MDB listesi eşitlemesi başlatıldı."
+      },
+      "TrigCollectionGaps": {
+        "label": "Koleksiyon eksikleri",
+        "button": "Koleksiyon eksiklerini denetle",
+        "success": "Koleksiyon eksikleri denetimi başlatıldı."
+      },
+      "TrigCFSyncLidarr": {
+        "label": "Lidarr profil ve biçim eşitlemesi",
+        "button": "Tüm Lidarr örneklerini eşitle",
+        "success": "Lidarr profil ve biçim eşitlemesi başlatıldı."
+      },
+      "TrigCFSyncRadarr": {
+        "label": "Radarr profil ve biçim eşitlemesi",
+        "button": "Tüm Radarr örneklerini eşitle",
+        "success": "Radarr profil ve biçim eşitlemesi başlatıldı."
+      },
+      "TrigCFSyncSonarr": {
+        "label": "Sonarr profil ve biçim eşitlemesi",
+        "button": "Tüm Sonarr örneklerini eşitle",
+        "success": "Sonarr profil ve biçim eşitlemesi başlatıldı."
+      },
+      "TrigCFSyncSportarr": {
+        "label": "Sportarr profil ve biçim eşitlemesi",
+        "button": "Tüm Sportarr örneklerini eşitle",
+        "success": "Sportarr profil ve biçim eşitlemesi başlatıldı."
+      },
+      "TrigStop": {
+        "label": "İstemciyi yeniden yükleme",
+        "button": "İstemciyi yeniden yükle"
+      },
+      "TrigSnapshot": {
+        "label": "Anlık görüntü toplama",
+        "button": "Anlık görüntüyü güncelle",
+        "success": "Anlık görüntü toplama başlatıldı."
+      },
+      "TrigProwlarrCorrupt": {
+        "label": "Prowlarr veritabanı bozulması",
+        "button": "Prowlarr denetimi yap",
+        "success": "Prowlarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigLidarrCorrupt": {
+        "label": "Lidarr veritabanı bozulması",
+        "button": "Lidarr denetimi yap",
+        "success": "Lidarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigRadarrCorrupt": {
+        "label": "Radarr veritabanı bozulması",
+        "button": "Radarr denetimi yap",
+        "success": "Radarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigReadarrCorrupt": {
+        "label": "Readarr veritabanı bozulması",
+        "button": "Readarr denetimi yap",
+        "success": "Readarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigSonarrCorrupt": {
+        "label": "Sonarr veritabanı bozulması",
+        "button": "Sonarr denetimi yap",
+        "success": "Sonarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigSportarrCorrupt": {
+        "label": "Sportarr veritabanı bozulması",
+        "button": "Sportarr denetimi yap",
+        "success": "Sportarr veritabanı bozulma denetimi başlatıldı."
+      },
+      "TrigProwlarrBackup": {
+        "label": "Prowlarr veritabanı yedekleri",
+        "button": "Prowlarr denetimi yap",
+        "success": "Prowlarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigLidarrBackup": {
+        "label": "Lidarr veritabanı yedekleri",
+        "button": "Lidarr denetimi yap",
+        "success": "Lidarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigRadarrBackup": {
+        "label": "Radarr veritabanı yedekleri",
+        "button": "Radarr denetimi yap",
+        "success": "Radarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigReadarrBackup": {
+        "label": "Readarr veritabanı yedekleri",
+        "button": "Readarr denetimi yap",
+        "success": "Readarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigSonarrBackup": {
+        "label": "Sonarr veritabanı yedekleri",
+        "button": "Sonarr denetimi yap",
+        "success": "Sonarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigSportarrBackup": {
+        "label": "Sportarr veritabanı yedekleri",
+        "button": "Sportarr denetimi yap",
+        "success": "Sportarr veritabanı yedek denetimi başlatıldı."
+      },
+      "TrigUpCheck": {
+        "label": "İstemciden web sitesine erişim denetimi"
+      },
+      "TrigEndpointURL": {
+        "label": "Web sitesine aktarılan uç nokta URL'si: {name}",
+        "button": "Uç Noktayı Çalıştır",
+        "success": "Uç nokta URL'sinin aktarımı başlatıldı."
+      },
+      "TrigCustomCommand": {
+        "label": "Özel komut: {name}",
+        "button": "Komutu Çalıştır",
+        "success": "Özel komut başlatıldı."
+      },
+      "TrigAutoUpdate": {
+        "label": "Otomatik güncelleme denetimi"
+      },
+      "TrigCFSyncLidarrInt": {
+        "label": "Örnek başına Lidarr özel biçim eşitlemesi"
+      },
+      "TrigCFSyncRadarrInt": {
+        "label": "Örnek başına Radarr özel biçim eşitlemesi"
+      },
+      "TrigCFSyncSonarrInt": {
+        "label": "Örnek başına Sonarr özel biçim eşitlemesi"
+      },
+      "TrigCFSyncSportarrInt": {
+        "label": "Örnek başına Sportarr özel biçim eşitlemesi"
+      },
+      "TrigCustomCronTimer": {
+        "label": "Web sitesi zamanlayıcısı: {name}",
+        "button": "Zamanlayıcıyı Şimdi Çalıştır",
+        "success": "Web sitesi zamanlayıcısı başlatıldı."
+      },
+      "TrigDownloadingItems": {
+        "label": "İndirilen / tamamlanan öğeler"
+      },
+      "TrigLidarrQueue": {
+        "label": "Lidarr kuyruğunu önbelleğe alma"
+      },
+      "TrigRadarrQueue": {
+        "label": "Radarr kuyruğunu önbelleğe alma"
+      },
+      "TrigReadarrQueue": {
+        "label": "Readarr kuyruğunu önbelleğe alma"
+      },
+      "TrigSonarrQueue": {
+        "label": "Sonarr kuyruğunu önbelleğe alma"
+      },
+      "TrigSportarrQueue": {
+        "label": "Sportarr kuyruğunu önbelleğe alma"
+      },
+      "TrigStuckItems": {
+        "label": "Takılan öğe denetimi",
+        "button": "Takılan öğeleri denetle",
+        "success": "Takılan öğe denetimi başlatıldı."
+      },
+      "TrigPollSite": {
+        "label": "Site yoklayıcı"
+      }
+    }
+  },
+  "LogFiles": {
+    "titles": {
+      "Name": "Dosya Adı",
+      "Age": "Yaş",
+      "Bytes": "Bayt",
+      "InUse": "Kullanımda",
+      "Mode": "İzinler",
+      "Owner": "Sahip",
+      "Path": "Yol",
+      "Date": "Tarih",
+      "FileList": "Dosya Listesi",
+      "Details": "Ayrıntılar",
+      "FileContent": "Dosya İçeriği",
+      "FollowingFile": "Takip Edilen Dosya",
+      "LineCount": "Satır Sayısı",
+      "OpenFile": "{fileName} Dosyasını Aç",
+      "TailFile": "{fileName} Dosyasını Takip Et",
+      "Tailing": "Takip Ediliyor"
+    },
+    "button": {
+      "download": "İndir",
+      "upload": "Yükle",
+      "delete": "Sil",
+      "add": "Ekle",
+      "reload": "Yeniden Yükle",
+      "tooltip": "<b>İndir</b> düğmesi dosyayı bilgisayarınıza indirir. <b>Yükle</b> düğmesi dosyayı Notifiarr.com sunucusuna yükler. Yüklenen dosyaları yalnızca yöneticiler görebilir. <b>Sil</b> düğmesi dosyayı sabit diskinizden siler. Kullanımda olan dosyalar silinemez. Kullanımda olması, bu uygulamanın o anda dosyaya günlük kaydı yazdığı anlamına gelir."
+    },
+    "Error": "Günlük dosyası yüklenirken hata oluştu: {error}",
+    "DeleteFile": "Sil: {filePath}",
+    "deleteConfirm": "Bu dosyayı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "deleteError": "Günlük dosyası silinirken hata oluştu: {error}",
+    "deleteSuccess": "Günlük dosyası silindi: {file}",
+    "uploadError": "Günlük dosyası web sitesine yüklenirken hata oluştu: {error}",
+    "uploadSuccess": "Günlük dosyası web sitesine yükleniyor: {file}",
+    "NoFileSelected": "Dosya seçilmedi.",
+    "SelectFile": "İçeriğini görmek için bir dosya seçin!",
+    "FilesInDirs": "{dirCount} klasörde {fileCount} dosya",
+    "ToggleLinesOrder": "Satır sırasını değiştir",
+    "ToggleColors": "Varsayılan renkleri aç/kapat",
+    "AddMoreLines": "Daha fazla satır ekle",
+    "Reload": "Günlük dosyasını yeniden yükle",
+    "Highlight": "Vurgula",
+    "ToggleLineWrap": "Satır Kaydırmayı Aç/Kapat",
+    "FollowTooltip": "Bu sütundaki düğmeler, dosyayı yazıldığı sırada canlı olarak takip eder.",
+    "Tooltip": "<ol><li>Soldaki ilk turuncu düğme, dosyadaki satırların sırasını değiştirir. Varsayılan olarak satırlar yazıldıkları sırayla yukarıdan aşağıya gösterilir. Düğmeye tıkladığınızda dosya ters çevrilir. Bu, yazılmakta olan bir dosyayı takip ederken kullanışlıdır.</li><li>İkinci mor düğme, yerleşik satır vurgulama renklerini açar veya kapatır. Bir işlem sürerken de döner.</li><li>Sayı alanı, kaç satırın yükleneceğini veya ekleneceğini belirtir. Bir dosyayı takip ederken bu sayı, gösterilecek satır sayısını sınırlar.</li><li>Ekle düğmesi, mevcut satır sayısını başlangıç noktası alarak dosyanın başına belirtilen sayıda satır ekler. Son güncellemeden bu yana kaç satır yazıldığı bilinemeyeceği için kullanımda olan dosyalarda Ekle düğmesi devre dışıdır. Kullanımda olan dosyalar takip edilirken Ekle düğmesinin yerini bir gösterge alır.</li><li>Yeniden Yükle düğmesi, dosyanın sonundan itibaren belirtilen sayıda satırı yeniden yükler.</li><li>Belirli bir metni öne çıkarmak için vurgulama alanını kullanın.</li><li>Son düğme satır kaydırmayı açar veya kapatır.</li></ol>"
+  },
+  "Nodal": {
+    "button": {
+      "refresh": "Sayfa Verilerini Yenile",
+      "fullscreen": "Tam Ekranı Aç/Kapat",
+      "raw": "Ham Veriyi Göster/Gizle"
+    },
+    "noResponse": "Yanıt verisi yok."
+  },
+  "ProcessList": {
+    "title": "Çalışan Süreç Listesi",
+    "error": "Süreç listesi yüklenirken hata oluştu: {error}",
+    "noData": "Süreç listesi alınamadı.",
+    "footer": "{count} süreç bulundu.",
+    "button": {
+      "wrapOn": "Satır Kaydırmayı Aç",
+      "wrapOff": "Satır Kaydırmayı Kapat"
+    }
+  },
+  "ClientInfo": {
+    "title": "Başlangıç Verisi",
+    "error": "Başlangıç verisi yüklenirken hata oluştu: {error}",
+    "noData": "Başlangıç verisi alınamadı.",
+    "description": "Bu, istemci başlatıldığında Notifiarr.com'dan istemciye gönderilen veridir. İstemcinin yapılandırmasını ve diğer bilgileri içerir."
+  },
+  "Integrations": {
+    "titles": {
+      "Size": "Boyut",
+      "DashboardAge": "Pano Yaşı",
+      "CacheAge": "Önbellek Yaşı",
+      "StatusAge": "Durum Yaşı",
+      "Version": "Sürüm",
+      "Branch": "Dal",
+      "BuildTime": "Derleme Zamanı"
+    },
+    "DriveData": {
+      "title": "Sürücü Verileri",
+      "driveInformation": {
+        "title": "Sürücü Bilgileri"
+      },
+      "mdStatRaid": {
+        "title": "MDStat RAID"
+      },
+      "titles": {
+        "Drive": "Sürücü",
+        "Temp": "Sıcaklık",
+        "Health": "Sağlık",
+        "Age": "Yaş",
+        "Setting": "Ayar",
+        "Value": "Değer"
+      }
+    },
+    "Snapshot": {
+      "title": "Ham Anlık Görüntü Verileri",
+      "Age": "Anlık Görüntü Yaşı",
+      "Data": "Anlık Görüntü Verileri",
+      "Latest": "Son Anlık Görüntü",
+      "System": "Sistem Anlık Görüntüsü",
+      "titles": {
+        "CPUPercent": "CPU Yüzdesi",
+        "MemoryFree": "Boş Bellek",
+        "MemoryUsed": "Kullanılan Bellek",
+        "MemoryTotal": "Toplam Bellek",
+        "UserCPUTime": "Kullanıcı CPU Süresi",
+        "SystemCPUTime": "Sistem CPU Süresi",
+        "IdleCPUTime": "Boşta CPU Süresi",
+        "NvidiaGPUs": "Nvidia GPU'ları",
+        "MySQLServers": "MySQL Sunucuları",
+        "IPMISensors": "IPMI Sensörleri",
+        "Synology": "Synology",
+        "RaidConfigs": "RAID Yapılandırmaları",
+        "ZFSPools": "ZFS Havuzları",
+        "Processes": "Süreçler",
+        "DriveTemps": "Sürücü Sıcaklıkları",
+        "DriveHealth": "Sürücü Sağlığı",
+        "DiskUsage": "Disk Kullanımı",
+        "DiskQuotas": "Disk Kotaları",
+        "IOTop": "IO Top",
+        "IOStat": "IO Stat",
+        "IOStat2": "IO Stat 2"
+      }
+    },
+    "starrTitles": {
+      "QueueAge": "Kuyruk Yaşı",
+      "QueueSize": "Kuyruk Boyutu",
+      "Elapsed": "Geçen Süre",
+      "Shows": "Diziler",
+      "Episodes": "Bölümler",
+      "Movies": "Filmler",
+      "Books": "Kitaplar",
+      "Editions": "Baskılar",
+      "Tracks": "Parçalar",
+      "Artists": "Sanatçılar",
+      "OnDisk": "Diskte",
+      "Missing": "Eksik"
+    },
+    "downloadTitles": {
+      "Downloads": "İndirmeler",
+      "Incomplete": "Tamamlanmayan",
+      "Downloading": "İndiriliyor",
+      "Paused": "Duraklatıldı",
+      "TotalSize": "Toplam Boyut",
+      "Errors": "Hatalar",
+      "Downloaded": "İndirilen",
+      "Uploading": "Yükleniyor",
+      "Uploaded": "Yüklenen",
+      "Seeding": "Paylaşılıyor",
+      "Month": "Ay",
+      "Week": "Hafta",
+      "Day": "Gün"
+    },
+    "lidarrDashboard": {
+      "title": "Ham Lidarr Panosu"
+    },
+    "radarrDashboard": {
+      "title": "Ham Radarr Panosu"
+    },
+    "readarrDashboard": {
+      "title": "Ham Readarr Panosu"
+    },
+    "sonarrDashboard": {
+      "title": "Ham Sonarr Panosu"
+    },
+    "sportarrDashboard": {
+      "title": "Ham Sportarr Panosu"
+    },
+    "delugeDashboard": {
+      "title": "Ham Deluge Panosu"
+    },
+    "nzbgetDashboard": {
+      "title": "Ham NZBGet Panosu"
+    },
+    "qbitDashboard": {
+      "title": "Ham QBit Panosu"
+    },
+    "rtorrentDashboard": {
+      "title": "Ham rTorrent Panosu"
+    },
+    "transmissionDashboard": {
+      "title": "Ham Transmission Panosu"
+    },
+    "sabnzbdDashboard": {
+      "title": "Ham SabNZBD Panosu"
+    },
+    "sonarrQueue": {
+      "title": "Ham Sonarr Kuyruğu"
+    },
+    "sportarrQueue": {
+      "title": "Ham Sportarr Kuyruğu"
+    },
+    "radarrQueue": {
+      "title": "Ham Radarr Kuyruğu"
+    },
+    "readarrQueue": {
+      "title": "Ham Readarr Kuyruğu"
+    },
+    "lidarrQueue": {
+      "title": "Ham Lidarr Kuyruğu"
+    },
+    "prowlarrStatus": {
+      "title": "Ham Prowlarr Bilgileri"
+    },
+    "radarrStatus": {
+      "title": "Ham Radarr Bilgileri"
+    },
+    "readarrStatus": {
+      "title": "Ham Readarr Bilgileri"
+    },
+    "sonarrStatus": {
+      "title": "Ham Sonarr Bilgileri"
+    },
+    "sportarrStatus": {
+      "title": "Ham Sportarr Bilgileri"
+    },
+    "lidarrStatus": {
+      "title": "Ham Lidarr Bilgileri"
+    },
+    "tautulliStatus": {
+      "title": "Ham Tautulli Bilgileri"
+    },
+    "tautulliUsers": {
+      "title": "Tautulli Kullanıcıları"
+    },
+    "tautulliUsersJson": {
+      "title": "Ham Tautulli Kullanıcıları"
+    },
+    "plexStatus": {
+      "title": "Plex Media Server Bilgileri"
+    },
+    "plexSessions": {
+      "title": "Güncel Plex Media Server Oturumları",
+      "footer": "Önbellekteki veriler değil, güncel Plex oturumları gösteriliyor. Önbellekteki veriler için ham JSON penceresine bakın."
+    },
+    "plexSessionsJson": {
+      "title": "Ham Plex Media Server Oturumları"
+    },
+    "mediaTitles": {
+      "Country": "Ülke",
+      "PushNotifications": "Anlık Bildirimler",
+      "PlexPass": "Plex Pass",
+      "ServerOwner": "Sunucu Sahibi",
+      "Sessions": "Oturumlar",
+      "SessionsAge": "Oturum Yaşı",
+      "Users": "Kullanıcılar",
+      "User": "Kullanıcı",
+      "PlexUsername": "Plex Kullanıcı Adı",
+      "CustomName": "Özel Ad",
+      "Email": "E-posta",
+      "Session": "Oturum",
+      "Complete": "Tamamlanan",
+      "Encoding": "Kodlama",
+      "Title": "Başlık"
+    },
+    "phrases": {
+      "NoCachedSessions": "Önbellekte oturum yok.",
+      "NoPlexData": "Plex entegrasyon verisi yok.",
+      "StateForTime": "{state}, {timeDuration} süredir"
+    }
+  },
+  "Languages": {
+    "menuTitle": "Dil Yardımı",
+    "title": "Yerelleştirme Desteği",
+    "body": "Bu uygulama birden çok dilde kullanılabilir. Profil menüsündeki dil seçiciye tıklayarak dili değiştirebilirsiniz. Bazı dillerin etkin çevirmeni olmadığından bazı çeviriler eksik olabilir. Uygulamanın çevirisine yardım etmek isterseniz lütfen <a href=\"https://notifiarr.com/discord\" target=\"_blank\">Discord sunucumuza gelin</a>. <code>#role-request</code> kanalına gidip <code>!roleTranslate</code> yazın. Böylece <code>#translate</code> kanalına erişebilirsiniz. Lütfen oraya katılıp yardımcı olmak istediğinizi belirtin."
+  },
+  "ApiDocs": {
+    "Choose": "Görüntülenecek API'yi seçin",
+    "Contrast": "Bu sayfadaki kontrast sorunlarını lütfen bildirin.",
+    "BasePath": "<b>Temel Yol</b>: <code>{basePath}</code>",
+    "api": {
+      "title": "Özel API ({basePath})",
+      "body": "Bu, Notifiarr.com web sitesine yönelik API belirtimidir. Web sitesi, istemciyle etkileşim kurmak için bu API'yi kullanır."
+    },
+    "ui": {
+      "title": "Web Arayüzü ({basePath})",
+      "body": "Bu belirtim, Notifiarr istemcisinin ön ucunun arka uçla etkileşim kurmak için kullandığı yöntemleri kapsar. Şu anda ön ucu kullanıyorsunuz."
+    }
+  },
+  "TestAllInstances": {
+    "title": "Tüm Örnekleri Test Et",
+    "Instance": "Örnek",
+    "Message": "Mesaj",
+    "Status": "Durum",
+    "Updated": "<b>Test Güncellendi</b>: <code>{timeDuration}</code>",
+    "TestElapsed": "<b>Test Süresi</b>: <code>{timeDuration}</code>",
+    "Concurrency": "<b>Eşzamanlılık</b>: <code>{workerCount}</code>",
+    "Tested": "<b>Test Edilen Örnek</b>: <code>{testCount}</code>",
+    "clickRefresh": "Yeniden test etmek için sağ üstteki yenile düğmesine tıklayın.",
+    "footer": "Tüm örneklerinizin erişilebilir olduğunu ve doğru yapılandırıldığını doğrulamak için bu sorun giderme aracını kullanın. Zaman aşımı 15 saniye olarak sabitlenmiştir; web sitesi de yanıt için yaklaşık bu kadar bekler."
+  },
+  "FileBrowser": {
+    "tooltip": {
+      "Go": "<code>cd {path}</code><br />Belirtilen klasöre gidin.",
+      "SelectPath": "Yolu Seç: <code>{path}</code>",
+      "Up": "<code>cd ..</code><br />Üst klasöre gidin."
+    },
+    "FilterFiles": "Dosyaları Filtrele",
+    "CreateFileIn": "Dosya şu yolda oluşturulacak: <code>{path}</code>",
+    "CreateFolderIn": "Klasör şu yolda oluşturulacak: <code>{path}</code>",
+    "Files": "Dosya: {count}",
+    "Folders": "Klasör: {count}",
+    "FilesFiltered": "Dosya: {count}, filtrelenen: {filtered}",
+    "FoldersFiltered": "Klasör: {count}, filtrelenen: {filtered}",
+    "Selected": "Seçilen: <code>{path}</code>",
+    "Created": "Oluşturuldu: {path}",
+    "Creating": "Oluşturuluyor...",
+    "InvalidPath": "Geçersiz yol girildi. Eğik çizgi (<code>/</code> veya <code>\\</code>) kullanmayın.",
+    "FilterFilesDesc": "Görüntülenen dosyalar arasında hızlıca arama yapmak için dosya filtresini kullanın. Çok sayıda dosya içeren klasörlerde kullanışlıdır. Yeni bir klasör veya dosya oluşturmak için <code>Menü</code> düğmesini kullanın. Var olmayan bir dosyayı seçmek için adını <code>Yol</code> çubuğuna yazıp yeşil onay düğmesine tıklayın. Dilerseniz dosyayı <code>Dosya Oluştur</code> menü öğesiyle de oluşturabilirsiniz."
+  },
+  "Plex": {
+    "URLNotConfigured": "Plex URL'si yapılandırılmamış. <go-to page=\"mediaApps\" subPage=\"plex\">Buradan yapılandırın</go-to>.",
+    "TokenNotConfigured": "Plex token'ı yapılandırılmamış. <go-to page=\"mediaApps\" subPage=\"plex\">Buradan yapılandırın</go-to>.",
+    "Disabled": "Plex, yönetici tarafından devre dışı bırakılmış. <go-to page=\"mediaApps\" subPage=\"plex\">Buradan etkinleştirin</go-to>.",
+    "WaitingForWebhooks": "Plex webhook'ları bekleniyor...",
+    "WebhooksReceived": "Alınan Webhook: <code>{count}</code>",
+    "NoStatus": "Önbellekte Plex Media Server bilgisi yok. Bunun nedeni Plex URL'sinin veya token'ının geçersiz ya da zaman aşımının çok kısa olması olabilir. Daha fazla bilgi için <go-to page=\"logFiles\">uygulama günlüklerine</go-to> bakın.",
+    "WebhookNote": "<p><a href=\"https://notifiarr.wiki/pages/client/afterInstall/#plex-webhook\" target=\"_blank\">Plex webhook'unu yapılandırdınız mı</a>?</p><p>Bir diziyi duraklatıp oynattığınızda webhook sayacı artmıyorsa Plex Media Server'ı yeniden başlatmayı deneyin. İşe yaramazsa <go-to page=\"logFiles\">HTTP günlüklerinde</go-to> geçersiz istek olup olmadığına bakın. Hiç istek görmüyorsanız Plex'te yanlış webhook URL'si yapılandırılmış olabilir. URL şuna benzemelidir: <spoiler-toggle><code>{webhookUrl}</code></spoiler-toggle> ancak bu tam olarak doğru olmayabilir ve sunucu yapılandırmanıza bağlıdır.</p> Bazı web sağlayıcıları <code>{urlbase}plex</code> URI'sine erişimi engeller; bu nedenle uygulama, Plex webhook'larını <code>{urlbase}</code> ve <code>{urlbase}api/plex/post</code> URI'lerinde de kabul eder. Bildirimlerin kesintisiz çalışması için birden fazla seçenek sunuyoruz.",
+    "WebsiteSettings": "Web Sitesi Ayarları",
+    "AccountMap": "Hesap Eşlemesi",
+    "ActivityDelay": "Etkinlik Gecikmesi",
+    "WebhookCoolDown": "Webhook Bekleme Süresi",
+    "SessionsInterval": "Oturum Aralığı",
+    "MoviesFinished": "Biten Filmler",
+    "SeriesFinished": "Biten Diziler",
+    "NoActivity": "Etkinlik Yok"
+  }
+}

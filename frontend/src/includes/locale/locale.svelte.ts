@@ -26,6 +26,7 @@ export const Flags: Record<string, string> = {
   pl: '🇵🇱',
   pt: '🇵🇹',
   sv: '🇸🇪',
+  tr: '🇹🇷',
   'zh-Hant': '🇹🇼',
   'zh-Hans': '🇨🇳',
 }
