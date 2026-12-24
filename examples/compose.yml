@@ -15,11 +15,8 @@ services:
     volumes:
       - ${APPDATA}/notifiarr:/config
       - /etc/machine-id:/etc/machine-id
-      # Host login sessions for snapshots on systemd hosts such as Ubuntu and Debian.
-      # Omit this mapping if /run/systemd/sessions does not exist, or Docker will create a directory.
-      - /run/systemd/sessions:/run/systemd/sessions:ro
-      # Optional logged-in user count on hosts that still provide utmp.
-      # Mount only if the host file exists. Ubuntu 25.04+, Debian 13, and similar
-      # releases do not create /run/utmp. Docker then creates a directory at that
-      # path and the container can fail to start.
+      # Logged-in user count. Uncomment one mapping for the host OS.
+      # Ubuntu 24.04 LTS and earlier, Unraid, and other hosts with /var/run/utmp:
       # - /var/run/utmp:/var/run/utmp
+      # Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13:
+      # - /run/systemd/sessions:/run/systemd/sessions:ro
