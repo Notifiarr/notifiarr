@@ -124,7 +124,7 @@ export interface Snapshot {
     memUsed: number;
     memTotal: number;
     temperatures?: null | Record<string, number>;
-    users: number;
+    users?: null | number;
     cpuTime: TimesStat;
   };
   raid?: null | RaidData;

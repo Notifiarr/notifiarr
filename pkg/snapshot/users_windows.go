@@ -21,7 +21,7 @@ func (s *Snapshot) GetUsers(_ context.Context) error {
 		}
 
 		count := len(users)
-		s.System.Users = count
+		s.System.Users = &count
 
 		return nil
 		/**/

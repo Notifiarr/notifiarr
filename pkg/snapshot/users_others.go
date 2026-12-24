@@ -16,7 +16,8 @@ func (s *Snapshot) GetUsers(ctx context.Context) error {
 		return fmt.Errorf("getting userlist: %w", err)
 	}
 
-	s.System.Users = len(users)
+	count := len(users)
+	s.System.Users = &count
 
 	return nil
 }

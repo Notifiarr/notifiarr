@@ -79,7 +79,7 @@ type Snapshot struct {
 		MemUsed  uint64             `json:"memUsed"`
 		MemTotal uint64             `json:"memTotal"`
 		Temps    map[string]float64 `json:"temperatures,omitempty"`
-		Users    int                `json:"users"`
+		Users    *int               `json:"users,omitempty"`
 		*load.AvgStat
 		CPUTime cpu.TimesStat `json:"cpuTime"`
 	} `json:"system"`

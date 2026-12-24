@@ -14,5 +14,8 @@ services:
       - "5454:5454"
     volumes:
       - ${APPDATA}/notifiarr:/config
-      - /var/run/utmp:/var/run/utmp
       - /etc/machine-id:/etc/machine-id
+      # Optional logged-in user count. Mount only if the host file exists.
+      # Ubuntu 25.04+, Debian 13, and similar releases do not create /run/utmp.
+      # Docker then creates a directory at that path and the container can fail to start.
+      # - /var/run/utmp:/var/run/utmp
