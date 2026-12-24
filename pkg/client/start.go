@@ -116,6 +116,7 @@ func Start() error {
 		_, err := fmt.Println(Fortune())
 		return err
 	case client.Flags.Integrity: // print integrity payload and exit.
+		client.bindIntegrity(ctx)
 		return private.PrintIntegrity() //nolint:wrapcheck
 	case client.Flags.Curl != "": // curl a URL and exit.
 		return curlURL(client.Flags.Curl, client.Flags.Headers)
@@ -329,6 +330,27 @@ func (c *Client) Exit(ctx context.Context, reload func()) error {
 			}
 		}
 	}
+}
+
+func (c *Client) bindIntegrity(ctx context.Context) {
+	_ = c.Config.Get(c.Flags)
+
+	website.New(ctx, &website.Config{
+		Apps:       &apps.Apps{},
+		HostID:     c.Config.HostID,
+		ClientName: c.Config.ClientName,
+	})
+
+	info, err := website.GetHostInfo(ctx)
+	if err != nil || info == nil {
+		return
+	}
+
+	if name := strings.TrimSpace(c.Config.ClientName); name != "" {
+		info.Hostname = name
+	}
+
+	private.Bind(info)
 }
 
 // getConfig is the piece shared between loadConfiguration and reloadConfiguration.

@@ -45,6 +45,15 @@ func (h *httpClient) Do(req *http.Request) (*http.Response, error) { //nolint:cy
 	for retry := 0; ; retry++ {
 		mnd.Website.Add(req.Method+mnd.Requests, 1)
 
+		if retry > 0 && req.GetBody != nil {
+			body, bodyErr := req.GetBody()
+			if bodyErr != nil {
+				return nil, fmt.Errorf("resetting request body: %w", bodyErr)
+			}
+
+			req.Body = body
+		}
+
 		resp, err := h.Client.Do(req)
 		if err == nil {
 			for i, c := range resp.Cookies() {
@@ -160,11 +169,37 @@ func (s *server) sendPayload(ctx context.Context, uri string, payload any, log b
 	reqID := mnd.Log.Trace(mnd.GetID(ctx), "start: sendPayload", uri)
 	defer mnd.Log.Trace(reqID, "end: sendPayload", uri)
 
+	bodyBytes, err := s.encodePayload(ctx, payload, log)
+	if err != nil {
+		return nil, err
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, s.getTimeout())
+	defer cancel()
+
+	code, size, body, err := s.sendJSONBody(ctx, BaseURL+uri, bodyBytes, log, func() ([]byte, error) {
+		return s.encodePayload(ctx, payload, log)
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := unmarshalResponse(BaseURL+uri, code, body)
+	if resp != nil {
+		resp.sent = size
+	}
+
+	return resp, err
+}
+
+func (s *server) encodePayload(ctx context.Context, payload any, log bool) ([]byte, error) {
 	data, err := json.Marshal(payload)
 	if err == nil {
 		var torn map[string]any
 		if err := json.Unmarshal(data, &torn); err == nil {
-			torn["host"] = s.payloadHost(ctx)
+			host := s.payloadHost(ctx)
+			private.Bind(host)
+			torn["host"] = host
 			torn["private"] = private.Info()
 			torn["requestId"] = mnd.GetID(ctx)
 			payload = torn
@@ -182,20 +217,7 @@ func (s *server) sendPayload(ctx context.Context, uri string, payload any, log b
 		return nil, fmt.Errorf("encoding data to JSON (report this bug please): %w", err)
 	}
 
-	ctx, cancel := context.WithTimeout(ctx, s.getTimeout())
-	defer cancel()
-
-	code, size, body, err := s.sendJSON(ctx, BaseURL+uri, &buf, log)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := unmarshalResponse(BaseURL+uri, code, body)
-	if resp != nil {
-		resp.sent = size
-	}
-
-	return resp, err
+	return buf.Bytes(), nil
 }
 
 // compressBzip2 compresses a payload using bzip2 if it's larger than 768 bytes.
@@ -320,10 +342,14 @@ func saveBzipPanicPayload(data []byte) string {
 func (s *server) sendJSON(
 	ctx context.Context, url string, body *bytes.Buffer, log bool,
 ) (int, int, io.ReadCloser, error) {
+	return s.sendJSONBody(ctx, url, body.Bytes(), log, nil)
+}
+
+func (s *server) sendJSONBody(
+	ctx context.Context, url string, bodyBytes []byte, log bool, rebuild func() ([]byte, error),
+) (int, int, io.ReadCloser, error) {
 	reqID := mnd.Log.Trace(mnd.GetID(ctx), "start: sendJSON", url)
 	defer mnd.Log.Trace(reqID, "end: sendJSON", url)
-
-	bodyBytes := body.Bytes()
 
 	compressed, addHeader, err := s.compressBzip2(bodyBytes)
 	if err != nil {
@@ -344,6 +370,31 @@ func (s *server) sendJSON(
 
 	if addHeader {
 		req.Header.Set("Content-Encoding", "bzip2")
+	}
+
+	if rebuild != nil {
+		req.GetBody = func() (io.ReadCloser, error) {
+			fresh, rebuildErr := rebuild()
+			if rebuildErr != nil {
+				return nil, rebuildErr
+			}
+
+			next, compressedOK, compressErr := s.compressBzip2(fresh)
+			if compressErr != nil {
+				next = bytes.NewBuffer(fresh)
+				compressedOK = false
+			}
+
+			if compressedOK {
+				req.Header.Set("Content-Encoding", "bzip2")
+			} else {
+				req.Header.Del("Content-Encoding")
+			}
+
+			req.ContentLength = int64(next.Len())
+
+			return io.NopCloser(bytes.NewReader(next.Bytes())), nil
+		}
 	}
 
 	start := time.Now()
