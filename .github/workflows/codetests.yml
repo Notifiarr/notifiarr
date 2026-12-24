@@ -29,15 +29,22 @@ jobs:
           go test ./pkg/...
       - name: integrity
         if: matrix.os == 'ubuntu'
-        env:
-          SLIPPERS: ${{ secrets.SLIPPERS }}
         run: |
-          if [ -z "${SLIPPERS}" ]; then
-            exit 0
-          fi
-          eval "${SLIPPERS}"
+          set -euo pipefail
           go build -tags osusergo,netgo -o notifiarr .
-          ./notifiarr --integrity
+          set +e
+          output=$(./notifiarr --integrity 2>&1)
+          status=$?
+          set -e
+          if [ "${status}" -eq 0 ]; then
+            echo "custom build --integrity succeeded" >&2
+            exit 1
+          fi
+          if ! grep -Fq 'integrity payload is a custom build' <<<"${output}"; then
+            printf '%s\n' "${output}" >&2
+            echo "custom build --integrity failed for an unexpected reason" >&2
+            exit 1
+          fi
 
   codespell:
     runs-on: ubuntu-latest
