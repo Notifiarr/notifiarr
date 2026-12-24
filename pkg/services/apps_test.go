@@ -51,6 +51,7 @@ func collectorApps() *apps.Apps { //nolint:funlen
 		Radarr:   []apps.Radarr{{StarrApp: starrApp("Radarr", "http://radarr.example", "radkey", 0)}},
 		Readarr:  []apps.Readarr{{StarrApp: starrApp("Readarr", "http://readarr.example", "readkey", 0)}},
 		Sonarr:   []apps.Sonarr{{StarrApp: starrApp("Sonarr", "http://sonarr.example", "sonkey", 0)}},
+		Sportarr: []apps.Sportarr{{StarrApp: starrApp("Sportarr", "http://sportarr.example", "sportkey", 0)}},
 		Deluge: []apps.Deluge{{
 			ExtraConfig: extraConfig("Deluge", 0),
 			URL:         "http://deluge.example/json",
@@ -112,7 +113,7 @@ func TestAddAppsCollectors(t *testing.T) {
 	svc.AddApps(collectorApps(), nil)
 
 	got := resultsByName(svc.GetResults())
-	assert.Equal(14, svc.SvcCount())
+	assert.Equal(15, svc.SvcCount())
 
 	assert.Equal("http://lidarr.example/api/v1/system/status|X-API-Key:lidkey", got["Lidarr"].Check)
 	assert.Equal(services.MinimumCheckInterval, got["Lidarr"].IntervalDur, "short intervals bump to the minimum")
@@ -120,6 +121,7 @@ func TestAddAppsCollectors(t *testing.T) {
 	assert.Equal("http://radarr.example/api/v3/system/status|X-API-Key:radkey", got["Radarr"].Check)
 	assert.Equal("http://readarr.example/api/v1/system/status|X-API-Key:readkey", got["Readarr"].Check)
 	assert.Equal("http://sonarr.example/api/v3/system/status|X-API-Key:sonkey", got["Sonarr"].Check)
+	assert.Equal("http://sportarr.example/api/v3/system/status|X-API-Key:sportkey", got["Sportarr"].Check)
 	assert.Equal("http://deluge.example", got["Deluge"].Check, "deluge /json suffix is stripped")
 	assert.Equal("http://nzb%20user:p@ss@nzbget.example", got["NZBGet"].Check)
 	assert.Equal("http://qbit.example", got["qBittorrent"].Check)

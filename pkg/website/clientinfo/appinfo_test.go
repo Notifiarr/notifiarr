@@ -67,6 +67,9 @@ func TestGetAppConfigsIncludesDownloadersAndMedia(t *testing.T) {
 	require.Equal(t, []any{
 		map[string]any{"instance": float64(1), "name": "Films"},
 	}, decoded["radarr"])
+	require.Equal(t, []any{
+		map[string]any{"instance": float64(1), "name": "Sports"},
+	}, decoded["sportarr"])
 	require.Nil(t, decoded["lidarr"])
 }
 
@@ -119,6 +122,7 @@ func testApps() *Config {
 		SabNZB:       []apps.SabNZB{{Name: "News"}},
 		NZBGet:       []apps.NZBGet{{Name: "Usenet"}},
 		Radarr:       []apps.Radarr{{Name: "Films"}},
+		Sportarr:     []apps.Sportarr{{Name: "Sports"}},
 		Plex: apps.Plex{PlexConfig: apps.PlexConfig{
 			ExtraConfig: apps.ExtraConfig{Name: "Movies"},
 			Config:      plex.Config{URL: "http://plex.local", Token: "token"},

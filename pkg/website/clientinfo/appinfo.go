@@ -93,6 +93,7 @@ type AppConfigs struct {
 	Radarr       []*AppInfoAppConfig `json:"radarr"`
 	Readarr      []*AppInfoAppConfig `json:"readarr"`
 	Sonarr       []*AppInfoAppConfig `json:"sonarr"`
+	Sportarr     []*AppInfoAppConfig `json:"sportarr"`
 	Deluge       []*AppInfoAppConfig `json:"deluge"`
 	NZBGet       []*AppInfoAppConfig `json:"nzbget"`
 	Qbit         []*AppInfoAppConfig `json:"qbit"`
@@ -182,6 +183,7 @@ func (c *Config) Info(ctx context.Context, startup bool) *AppInfo { //nolint:fun
 			"tautulli":     numTautulli,
 			"sabnzbd":      len(c.SabNZB),
 			"sonarr":       len(c.Sonarr),
+			"sportarr":     len(c.Sportarr),
 		},
 		Config: AppInfoConfig{
 			WebsiteTimeout: webconf.Timeout.String(),
@@ -224,6 +226,10 @@ func (c *Config) getAppConfigs(ctx context.Context, startup bool) *AppConfigs {
 		item := add(i, app.Name)
 		item.Version = app.Version()
 		apps.Sonarr = append(apps.Sonarr, item)
+	}
+
+	for i, app := range c.Sportarr {
+		apps.Sportarr = append(apps.Sportarr, add(i, app.Name))
 	}
 
 	c.addDownloaderConfigs(apps, add)
