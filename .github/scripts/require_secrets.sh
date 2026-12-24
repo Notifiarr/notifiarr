@@ -25,6 +25,7 @@ need DOCKERHUB_PASSWORD
 need CODESIGN_URL
 need CODESIGN_CLIENT_CERT
 need CODESIGN_CLIENT_KEY
+need SLIPPERS
 
 # Nightly still builds linux/windows/freebsd and publishes Docker.
 # It skips Darwin, GitHub Releases, AUR, and packagecloud.
