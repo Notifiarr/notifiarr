@@ -1,12 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "config:recommended",
     "default:automergeDigest",
-    "helpers:pinGitHubActionDigestsToSemver"
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":enableVulnerabilityAlerts",
+    ":maintainLockFilesWeekly"
   ],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "Pin Dockerfile base image digests; leave compose examples unpinned",
