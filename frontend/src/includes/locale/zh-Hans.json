@@ -405,6 +405,11 @@
       "description": "Host ID 参数用于唯一标识此客户端安装。",
       "tooltip": "不建议更改此值；它应自动获取。请勿将此值复制到另一个 Notifiarr 客户端安装。"
     },
+    "clientName": {
+      "label": "客户端名称",
+      "description": "发送到 Notifiarr.com 的名称，而不是系统主机名。更改此值会在网站上重命名该客户端。",
+      "tooltip": "保存客户端名称后，即使系统主机名发生变化（例如重新创建 Docker 容器），也会保持相同的名称。"
+    },
     "serial": {
       "label": "并行线程",
       "description": "禁用此设置后，应用从已配置应用收集数据时将使用更少的 goroutine（线程）。",
@@ -722,7 +727,36 @@
         "placeholder": "password"
       }
     },
-    "Sportarr": { "title": "Sportarr" },
+    "Sportarr": {
+      "title": "Sportarr",
+      "addInstance": "添加 Sportarr 实例",
+      "name": {
+        "label": "实例名称",
+        "description": "Sportarr 实例的名称。",
+        "placeholder": "用于通知的自定义名称"
+      },
+      "url": {
+        "label": "URL",
+        "description": "Sportarr 实例的 URL。",
+        "placeholder": "http://sportarr.server.tv:1867"
+      },
+      "apiKey": {
+        "label": "API 密钥",
+        "description": "Sportarr 实例的 API 密钥。",
+        "placeholder": "sportarr-api-key"
+      },
+      "username": {
+        "label": "用户名",
+        "description": "Sportarr 实例的用户名。",
+        "placeholder": "admin",
+        "tooltip": "仅当你想检查数据库备份时才需要用户名和密码，因为备份无法通过 API 下载。"
+      },
+      "password": {
+        "label": "密码",
+        "description": "Sportarr 实例的密码。",
+        "placeholder": "password"
+      }
+    },
     "Readarr": {
       "title": "Readarr",
       "addInstance": "添加 Readarr 实例",
@@ -1433,6 +1467,11 @@
         "button": "同步所有 Sonarr 实例",
         "success": "Sonarr 配置文件和格式同步已启动。"
       },
+      "TrigCFSyncSportarr": {
+        "label": "Sportarr 配置文件和格式同步",
+        "button": "同步所有 Sportarr 实例",
+        "success": "Sportarr 配置文件和格式同步已启动。"
+      },
       "TrigStop": {
         "label": "客户端重新加载",
         "button": "重新加载客户端"
@@ -1467,6 +1506,11 @@
         "button": "检查 Sonarr",
         "success": "Sonarr 数据库损坏检查已启动。"
       },
+      "TrigSportarrCorrupt": {
+        "label": "Sportarr 数据库损坏",
+        "button": "检查 Sportarr",
+        "success": "Sportarr 数据库损坏检查已启动。"
+      },
       "TrigProwlarrBackup": {
         "label": "Prowlarr 数据库备份",
         "button": "检查 Prowlarr",
@@ -1491,6 +1535,11 @@
         "label": "Sonarr 数据库备份",
         "button": "检查 Sonarr",
         "success": "Sonarr 数据库备份检查已启动。"
+      },
+      "TrigSportarrBackup": {
+        "label": "Sportarr 数据库备份",
+        "button": "检查 Sportarr",
+        "success": "Sportarr 数据库备份检查已启动。"
       },
       "TrigUpCheck": {
         "label": "客户端到网站的在线检查"
@@ -1517,6 +1566,9 @@
       "TrigCFSyncSonarrInt": {
         "label": "Sonarr 每个实例的自定义格式同步"
       },
+      "TrigCFSyncSportarrInt": {
+        "label": "Sportarr 每个实例的自定义格式同步"
+      },
       "TrigCustomCronTimer": {
         "label": "网站定时器：{name}",
         "button": "立即运行定时器",
@@ -1536,6 +1588,9 @@
       },
       "TrigSonarrQueue": {
         "label": "Sonarr 队列缓存器"
+      },
+      "TrigSportarrQueue": {
+        "label": "Sportarr 队列缓存器"
       },
       "TrigStuckItems": {
         "label": "卡住条目检查",
@@ -1715,6 +1770,9 @@
     "sonarrDashboard": {
       "title": "原始 Sonarr 仪表板"
     },
+    "sportarrDashboard": {
+      "title": "原始 Sportarr 仪表板"
+    },
     "delugeDashboard": {
       "title": "原始 Deluge 仪表板"
     },
@@ -1736,6 +1794,9 @@
     "sonarrQueue": {
       "title": "原始 Sonarr 队列"
     },
+    "sportarrQueue": {
+      "title": "原始 Sportarr 队列"
+    },
     "radarrQueue": {
       "title": "原始 Radarr 队列"
     },
@@ -1756,6 +1817,9 @@
     },
     "sonarrStatus": {
       "title": "原始 Sonarr 信息"
+    },
+    "sportarrStatus": {
+      "title": "原始 Sportarr 信息"
     },
     "lidarrStatus": {
       "title": "原始 Lidarr 信息"

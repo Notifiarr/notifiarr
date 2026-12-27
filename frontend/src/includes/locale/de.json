@@ -248,6 +248,11 @@
             "description": "Der Parameter Host-ID identifiziert diese Client-Installation eindeutig.",
             "tooltip": "Es wird davon abgeraten, diesen Wert zu ändern; er sollte automatisch ermittelt werden. Kopiere diesen Wert nicht in eine andere Installation des Notifiarr-Clients."
         },
+        "clientName": {
+            "label": "Client-Name",
+            "description": "Name, der an Notifiarr.com statt des System-Hostnamens gesendet wird. Wenn du diesen Wert änderst, wird der Client auf der Website umbenannt.",
+            "tooltip": "Ein gespeicherter Client-Name bleibt gleich, wenn sich der System-Hostname ändert, zum Beispiel wenn ein Docker-Container neu erstellt wird."
+        },
         "serial": {
             "label": "Parallele Threads",
             "description": "Wenn du diese Einstellung deaktivierst, verwendet die Anwendung weniger Goroutinen (Threads), wenn sie Daten von konfigurierten Anwendungen sammelt.",
@@ -461,7 +466,36 @@
             "title": "Sonarr",
             "addInstance": "Sonarr Instanz hinzufügen"
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "apiKey": {
+                "description": "API-Schlüssel für die Sportarr Instanz.",
+                "label": "API-Schlüssel",
+                "placeholder": "sportarr-API-Schlüssel"
+            },
+            "name": {
+                "label": "Instanzname",
+                "description": "Name der Sportarr Instanz.",
+                "placeholder": "benutzerdefinierter Name für Benachrichtigungen"
+            },
+            "url": {
+                "label": "URL",
+                "description": "URL der Sportarr Instanz.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "username": {
+                "label": "Benutzername",
+                "description": "Benutzername für die Sportarr Instanz.",
+                "placeholder": "admin",
+                "tooltip": "Benutzername und Passwort brauchst du nur, wenn du Datenbanksicherungen prüfen willst, denn die lassen sich nicht über die API herunterladen."
+            },
+            "password": {
+                "label": "Passwort",
+                "description": "Passwort für die Sportarr Instanz.",
+                "placeholder": "Passwort"
+            },
+            "title": "Sportarr",
+            "addInstance": "Sportarr Instanz hinzufügen"
+        },
         "Lidarr": {
             "apiKey": {
                 "label": "API-Schlüssel",
@@ -1170,6 +1204,11 @@
                 "label": "Datenbanksicherungen von Sonarr",
                 "success": "Prüfung der Datenbanksicherungen von Sonarr gestartet."
             },
+            "TrigSportarrBackup": {
+                "button": "Sportarr prüfen",
+                "label": "Datenbanksicherungen von Sportarr",
+                "success": "Prüfung der Datenbanksicherungen von Sportarr gestartet."
+            },
             "TrigStuckItems": {
                 "success": "Prüfung hängender Elemente gestartet.",
                 "label": "Prüfung hängender Elemente",
@@ -1236,6 +1275,11 @@
                 "button": "Sonarr prüfen",
                 "success": "Prüfung auf Beschädigung der Sonarr-Datenbank gestartet."
             },
+            "TrigSportarrCorrupt": {
+                "label": "Beschädigung der Sportarr-Datenbank",
+                "button": "Sportarr prüfen",
+                "success": "Prüfung auf Beschädigung der Sportarr-Datenbank gestartet."
+            },
             "TrigProwlarrBackup": {
                 "label": "Datenbanksicherungen von Prowlarr",
                 "button": "Prowlarr prüfen",
@@ -1293,6 +1337,9 @@
             "TrigSonarrQueue": {
                 "label": "Warteschlangen-Cache für Sonarr"
             },
+            "TrigSportarrQueue": {
+                "label": "Warteschlangen-Cache für Sportarr"
+            },
             "TrigPollSite": {
                 "label": "Website-Poller"
             },
@@ -1301,8 +1348,16 @@
                 "button": "Alle Sonarr Instanzen synchronisieren",
                 "success": "Synchronisierung von Profil und Format bei Sonarr gestartet."
             },
+            "TrigCFSyncSportarr": {
+                "label": "Synchronisierung von Profil und Format bei Sportarr",
+                "button": "Alle Sportarr Instanzen synchronisieren",
+                "success": "Synchronisierung von Profil und Format bei Sportarr gestartet."
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Synchronisierung benutzerdefinierter Formate pro Sonarr Instanz"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Synchronisierung benutzerdefinierter Formate pro Sportarr Instanz"
             }
         },
         "titles": {
@@ -1715,6 +1770,9 @@
         "sonarrDashboard": {
             "title": "Rohes Sonarr-Dashboard"
         },
+        "sportarrDashboard": {
+            "title": "Rohes Sportarr-Dashboard"
+        },
         "delugeDashboard": {
             "title": "Rohes Deluge-Dashboard"
         },
@@ -1736,6 +1794,9 @@
         "sonarrQueue": {
             "title": "Rohe Sonarr-Warteschlange"
         },
+        "sportarrQueue": {
+            "title": "Rohe Sportarr-Warteschlange"
+        },
         "radarrQueue": {
             "title": "Rohe Radarr-Warteschlange"
         },
@@ -1756,6 +1817,9 @@
         },
         "sonarrStatus": {
             "title": "Rohe Sonarr-Informationen"
+        },
+        "sportarrStatus": {
+            "title": "Rohe Sportarr-Informationen"
         },
         "lidarrStatus": {
             "title": "Rohe Lidarr-Informationen"

@@ -727,7 +727,36 @@
         "placeholder": "كلمة المرور"
       }
     },
-    "Sportarr": { "title": "Sportarr" },
+    "Sportarr": {
+      "title": "Sportarr",
+      "addInstance": "إضافة نسخة Sportarr",
+      "name": {
+        "label": "اسم النسخة",
+        "description": "اسم نسخة Sportarr.",
+        "placeholder": "اسم مخصص للإشعارات"
+      },
+      "url": {
+        "label": "الرابط",
+        "description": "رابط نسخة Sportarr.",
+        "placeholder": "http://sportarr.server.tv:1867"
+      },
+      "apiKey": {
+        "label": "مفتاح API",
+        "description": "مفتاح API لنسخة Sportarr.",
+        "placeholder": "sportarr-api-key"
+      },
+      "username": {
+        "label": "اسم المستخدم",
+        "description": "اسم المستخدم لنسخة Sportarr.",
+        "placeholder": "admin",
+        "tooltip": "لا تحتاج إلى اسم مستخدم وكلمة مرور إلا إذا أردت فحص النسخ الاحتياطية لقاعدة البيانات، لأنها لا يمكن تنزيلها عبر API."
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "description": "كلمة المرور لنسخة Sportarr.",
+        "placeholder": "كلمة المرور"
+      }
+    },
     "Readarr": {
       "title": "Readarr",
       "addInstance": "إضافة نسخة Readarr",
@@ -1438,6 +1467,11 @@
         "button": "مزامنة كل نسخ Sonarr",
         "success": "بدأت مزامنة ملفات التعريف والتنسيقات في Sonarr."
       },
+      "TrigCFSyncSportarr": {
+        "label": "مزامنة ملفات التعريف والتنسيقات في Sportarr",
+        "button": "مزامنة كل نسخ Sportarr",
+        "success": "بدأت مزامنة ملفات التعريف والتنسيقات في Sportarr."
+      },
       "TrigStop": {
         "label": "إعادات تحميل العميل",
         "button": "إعادة تحميل العميل"
@@ -1472,6 +1506,11 @@
         "button": "فحص Sonarr",
         "success": "بدأ فحص تلف قاعدة بيانات Sonarr."
       },
+      "TrigSportarrCorrupt": {
+        "label": "تلف قاعدة بيانات Sportarr",
+        "button": "فحص Sportarr",
+        "success": "بدأ فحص تلف قاعدة بيانات Sportarr."
+      },
       "TrigProwlarrBackup": {
         "label": "نسخ قاعدة بيانات Prowlarr الاحتياطية",
         "button": "فحص Prowlarr",
@@ -1496,6 +1535,11 @@
         "label": "نسخ قاعدة بيانات Sonarr الاحتياطية",
         "button": "فحص Sonarr",
         "success": "بدأ فحص نسخ قاعدة بيانات Sonarr الاحتياطية."
+      },
+      "TrigSportarrBackup": {
+        "label": "نسخ قاعدة بيانات Sportarr الاحتياطية",
+        "button": "فحص Sportarr",
+        "success": "بدأ فحص نسخ قاعدة بيانات Sportarr الاحتياطية."
       },
       "TrigUpCheck": {
         "label": "فحص اتصال العميل بالموقع"
@@ -1522,6 +1566,9 @@
       "TrigCFSyncSonarrInt": {
         "label": "مزامنة التنسيقات المخصصة في Sonarr لكل نسخة"
       },
+      "TrigCFSyncSportarrInt": {
+        "label": "مزامنة التنسيقات المخصصة في Sportarr لكل نسخة"
+      },
       "TrigCustomCronTimer": {
         "label": "مؤقت الموقع: {name}",
         "button": "تشغيل المؤقت الآن",
@@ -1541,6 +1588,9 @@
       },
       "TrigSonarrQueue": {
         "label": "تخزين قائمة انتظار Sonarr مؤقتًا"
+      },
+      "TrigSportarrQueue": {
+        "label": "تخزين قائمة انتظار Sportarr مؤقتًا"
       },
       "TrigStuckItems": {
         "label": "فحص العناصر العالقة",
@@ -1720,6 +1770,9 @@
     "sonarrDashboard": {
       "title": "لوحة Sonarr الخام"
     },
+    "sportarrDashboard": {
+      "title": "لوحة Sportarr الخام"
+    },
     "delugeDashboard": {
       "title": "لوحة Deluge الخام"
     },
@@ -1741,6 +1794,9 @@
     "sonarrQueue": {
       "title": "قائمة انتظار Sonarr الخام"
     },
+    "sportarrQueue": {
+      "title": "قائمة انتظار Sportarr الخام"
+    },
     "radarrQueue": {
       "title": "قائمة انتظار Radarr الخام"
     },
@@ -1761,6 +1817,9 @@
     },
     "sonarrStatus": {
       "title": "معلومات Sonarr الخام"
+    },
+    "sportarrStatus": {
+      "title": "معلومات Sportarr الخام"
     },
     "lidarrStatus": {
       "title": "معلومات Lidarr الخام"

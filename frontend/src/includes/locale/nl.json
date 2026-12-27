@@ -424,6 +424,11 @@
             "label": "Herhalingen",
             "description": "Soms mislukken verbindingen met Notifiarr.com. Dit bepaalt hoe vaak elk verzoek wordt geprobeerd in geval van mislukkingen."
         },
+        "clientName": {
+            "label": "Clientnaam",
+            "description": "Naam die naar Notifiarr.com wordt gestuurd in plaats van de hostnaam van het systeem. Als u deze waarde wijzigt, wordt de client op de website hernoemd.",
+            "tooltip": "Als u een clientnaam opslaat, blijft dezelfde naam behouden wanneer de hostnaam van het systeem verandert, bijvoorbeeld wanneer een Docker-container opnieuw wordt gemaakt."
+        },
         "serial": {
             "description": "Als u deze instelling uitschakelt, gebruikt de toepassing minder go routines (threads) bij het verzamelen van gegevens uit geconfigureerde toepassingen.",
             "label": "Parallelle draden",
@@ -744,7 +749,36 @@
             },
             "title": "Sonarr"
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "name": {
+                "placeholder": "aangepaste naam voor meldingen",
+                "label": "Toepassing naam",
+                "description": "Naam van het Sportarr instantie."
+            },
+            "addInstance": "Sportarr instantie toevoegen",
+            "apiKey": {
+                "label": "API-sleutel",
+                "description": "API-sleutel voor de Sportarr instantie.",
+                "placeholder": "sportarr api-sleutel"
+            },
+            "username": {
+                "placeholder": "beheerder",
+                "label": "Gebruikersnaam",
+                "description": "Gebruikersnaam voor de Sportarr instantie.",
+                "tooltip": "Je hebt alleen een gebruikersnaam en wachtwoord nodig als je database back-ups wilt controleren, aangezien die niet via de API kunnen worden gedownload."
+            },
+            "url": {
+                "placeholder": "http://sportarr.server.tv:1867",
+                "label": "URL",
+                "description": "URL van de Sportarr instantie."
+            },
+            "password": {
+                "placeholder": "wachtwoord",
+                "label": "Wachtwoord",
+                "description": "Wachtwoord voor de Sportarr instantie."
+            },
+            "title": "Sportarr"
+        },
         "Prowlarr": {
             "apiKey": {
                 "label": "API-sleutel",
@@ -1361,6 +1395,11 @@
                 "label": "Sonarr database corruptie",
                 "success": "Sonarr database corruptie controle gestart."
             },
+            "TrigSportarrCorrupt": {
+                "button": "Controleer Sportarr",
+                "label": "Sportarr database corruptie",
+                "success": "Sportarr database corruptie controle gestart."
+            },
             "TrigPlexSessions": {
                 "label": "Verzamel Plex sessies",
                 "button": "Verzamel sessies nu",
@@ -1395,6 +1434,11 @@
                 "button": "Controleer Sonarr",
                 "label": "Sonarr database back-ups",
                 "success": "Controle Sonarr database back-ups gestart."
+            },
+            "TrigSportarrBackup": {
+                "button": "Controleer Sportarr",
+                "label": "Sportarr database back-ups",
+                "success": "Controle Sportarr database back-ups gestart."
             },
             "TrigUpCheck": {
                 "label": "Client naar website up-check"
@@ -1450,6 +1494,9 @@
             "TrigSonarrQueue": {
                 "label": "Sonarr wachtrij cacher"
             },
+            "TrigSportarrQueue": {
+                "label": "Sportarr wachtrij cacher"
+            },
             "TrigPollSite": {
                 "label": "Site poller"
             },
@@ -1458,8 +1505,16 @@
                 "button": "Sync alle Sonarr instanties",
                 "label": "Sonarr profiel en formaat sync"
             },
+            "TrigCFSyncSportarr": {
+                "success": "Sportarr profiel en formaat sync gestart.",
+                "button": "Sync alle Sportarr instanties",
+                "label": "Sportarr profiel en formaat sync"
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Sonarr aangepaste formaat sync per instantie"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Sportarr aangepaste formaat sync per instantie"
             }
         },
         "titles": {
@@ -1738,6 +1793,9 @@
         "sonarrDashboard": {
             "title": "Raw Sonarr Dashboard"
         },
+        "sportarrDashboard": {
+            "title": "Raw Sportarr Dashboard"
+        },
         "nzbgetDashboard": {
             "title": "Raw NZBGet Dashboard"
         },
@@ -1752,6 +1810,9 @@
         },
         "sonarrQueue": {
             "title": "Raw Sonarr Wachtrij"
+        },
+        "sportarrQueue": {
+            "title": "Raw Sportarr Wachtrij"
         },
         "transmissionDashboard": {
             "title": "Raw Transmission Dashboard"
@@ -1776,6 +1837,9 @@
         },
         "sonarrStatus": {
             "title": "Raw Sonarr Info"
+        },
+        "sportarrStatus": {
+            "title": "Raw Sportarr Info"
         },
         "tautulliStatus": {
             "title": "Raw Tautulli Info"
