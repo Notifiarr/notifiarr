@@ -90,7 +90,36 @@
                 "tooltip": "Vous n'avez besoin que d'un nom d'utilisateur et d'un mot de passe si vous souhaitez vérifier les sauvegardes de la base de données, car celles-ci ne peuvent pas être téléchargées via l'API."
             }
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "title": "Sportarr",
+            "addInstance": "Ajouter une instance Sportarr",
+            "apiKey": {
+                "label": "Clef API",
+                "placeholder": "clef-api-sportarr",
+                "description": "Clef API pour l'instance Sportarr."
+            },
+            "name": {
+                "placeholder": "nom personnalisé pour les notifications",
+                "label": "Nom de l'instance",
+                "description": "Nom de l'instance Sportarr."
+            },
+            "url": {
+                "label": "URL",
+                "description": "URL de l'instance Sportarr.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "password": {
+                "placeholder": "mot de passe",
+                "label": "Mot de passe",
+                "description": "Mot de passe pour l’instance Sportarr."
+            },
+            "username": {
+                "label": "Nom d'utilisateur",
+                "description": "Nom d’utilisateur pour l’instance Sportarr.",
+                "placeholder": "admin",
+                "tooltip": "Vous n’avez besoin d’un nom d’utilisateur et d’un mot de passe que si vous souhaitez consulter les sauvegardes de base de données, car celles-ci ne peuvent pas être téléchargées via l’API."
+            }
+        },
         "Lidarr": {
             "title": "Lidarr",
             "addInstance": "Ajouter une instance Lidarr",
@@ -122,7 +151,7 @@
             }
         },
         "Prowlarr": {
-            "title": "Rôdeur",
+            "title": "Prowlarr",
             "addInstance": "Ajouter une instance Prowlarr",
             "name": {
                 "label": "Nom de l'instance",
@@ -197,7 +226,7 @@
             "Network": "Réseau",
             "System": "Système",
             "WatchFile": "Regarder le fichier",
-            "Endpoint": "Point final",
+            "Endpoint": "Point de terminaison",
             "Command": "Commande",
             "SSLConfiguration": "Configuration SSL",
             "Services": "Services",
@@ -224,7 +253,7 @@
         "debug": {
             "label": "Journalisation de débogage",
             "description": "Activer ou désactiver la journalisation de débogage.",
-            "tooltip": "L'activation du débogage écrira beaucoup plus de données dans le journal. Utilisez les paramètres « Max Body » pour contrôler la taille des charges utiles."
+            "tooltip": "L'activation du débogage écrira beaucoup plus de données dans le journal. Utilisez les paramètres taille maximale du Corps pour contrôler la taille des charges utiles."
         },
         "quiet": {
             "label": "Enregistrement silencieux",
@@ -259,7 +288,7 @@
             "tooltip": "Lorsque ce paramètre est défini sur 0 ou 1, la rotation des fichiers journaux est désactivée. Ce paramètre s'applique à tous les fichiers journaux et conserve ce nombre sur le disque."
         },
         "noUploads": {
-            "label": "Refuser les téléchargements",
+            "label": "Refuser les téléversements",
             "description": "<b>Désactivé</b> permet aux administrateurs de Notifiarr.com de forcer ce client à télécharger des fichiers journaux sur le site Web. <b>Activé</b> empêche les téléchargements de fichiers journaux.",
             "tooltip": "Ce paramètre contrôle le site web Notifiarr.com et la capacité des administrateurs Notifiarr à déclencher le téléchargement des fichiers journaux sur le site web. Nous avons parfois besoin de consulter les entrées de journal lors du diagnostic de problèmes ; ce déclencheur nous permet de forcer le client à télécharger les fichiers journaux de l'application et de débogage."
         },
@@ -272,8 +301,8 @@
         "services": {
             "disabled": {
                 "label": "Contrôles de service",
-                "description": "Activer ou désactiver les contrôles de service.",
-                "tooltip": "Désactivez ou activez la surveillance de tous les contrôles de réseau et de service ici."
+                "description": "Activer ou désactiver les contrôles de santé.",
+                "tooltip": "Activez ou désactivez la surveillance pour tous les contrôles d’état directement ici."
             },
             "interval": {
                 "label": "Intervalle de mise à jour",
@@ -330,7 +359,7 @@
         },
         "serial": {
             "label": "Fils parallèles",
-            "description": "La désactivation de ce paramètre obligera l'application à utiliser moins de routines go (threads) lors de la collecte de données à partir d'applications configurées.",
+            "description": "La désactivation de ce paramètre obligera l'application à utiliser moins de routines go (fils d'exécution) lors de la collecte de données à partir d'applications configurées.",
             "tooltip": "Répartit l'utilisation du processeur et réduit l'empreinte mémoire."
         },
         "retries": {
@@ -361,6 +390,11 @@
             "label": "Journalisation de trace",
             "description": "Activer ou désactiver la journalisation de trace.",
             "tooltip": "L'activation de la trace écrira dans le journal un déroulement d'exécution très détaillé. À utiliser pour un débogage approfondi."
+        },
+        "clientName": {
+            "label": "Nom du client",
+            "description": "Nom envoyé à Notifiarr.com au lieu du nom d'hôte du système. La modification de cette valeur permet de renommer le client sur le site web.",
+            "tooltip": "L'enregistrement d'un nom de client permet de conserver le même nom lorsque le nom d'hôte du système change, par exemple lors de la recréation d'un conteneur Docker."
         }
     },
     "navigation": {
@@ -466,7 +500,7 @@
             "megabytes": "mégaoctets",
             "bytes": "octets",
             "Daily": "Tous les jours",
-            "custom": "coutume",
+            "custom": "Personnalisé",
             "ChecksDisabled": "Vérifications désactivées",
             "InstanceDisabled": "Instance désactivée",
             "NoTimeout": "Pas de délai d'attente",
@@ -926,7 +960,7 @@
             }
         },
         "Deluge": {
-            "title": "Inonder",
+            "title": "Deluge",
             "addInstance": "Ajouter une instance Déluge",
             "name": {
                 "label": "Nom de l'instance",
@@ -1017,7 +1051,7 @@
             "Addit": "Ajoutez-le.",
             "ShowMoreDesc": "Trois types d'authentification sont actuellement pris en charge. Auth Proxy et No Password ne sont disponibles que si la requête actuelle provient d'une adresse IP en amont valide et configurée.",
             "PasswordOnlyUsed": "Le nom d'utilisateur et le mot de passe ne sont utilisés que si le type d'authentification est défini sur Mot de passe.",
-            "HeaderOnlyUsed": "L'en-tête d'authentification n'est utilisé que si le type d'authentification n'est <b>pas</b> défini sur Mot de passe.",
+            "HeaderOnlyUsed": "L'en-tête d'authentification n'est utiliséd que si le type d'authentification est défini sur En-tête ou Sans mot de passe.",
             "AuthTypeChange": "Si le type d’authentification change, déconnectez-vous pour terminer le processus.",
             "ProfileUpdated": "Profil mis à jour avec succès il y a {timeDuration}!",
             "EnterCurrentPassword": "Saisissez votre mot de passe actuel pour apporter des modifications.",
@@ -1214,7 +1248,7 @@
         "title": "Fichiers surveillés",
         "description": "Vous devez activer la fonction Log Watcher et choisir un canal sur le site Web Notifiarr pour que cela fonctionne !",
         "addInstance": "Regarder un autre fichier",
-        "DeleteWatcher": "Supprimer Watcher",
+        "DeleteWatcher": "Supprimer l'observateur",
         "badges": {
             "CurrentlyWatching": "En train de regarder",
             "WatcherStopped": "L'observateur s'est arrêté"
@@ -1295,7 +1329,7 @@
             "title": "Données de stockage",
             "Total": "Total",
             "Used": "Utilisé",
-            "Free": "Gratuit",
+            "Free": "Libre",
             "FS": "FS",
             "ro": "calme",
             "Device": "Périphérique",
@@ -1544,6 +1578,27 @@
             },
             "TrigCFSyncSonarrInt": {
                 "label": "Synchronisation du format personnalisé Sonarr par instance"
+            },
+            "TrigCFSyncSportarr": {
+                "success": "Synchronisation du profil et du format Sportarr lancée.",
+                "button": "Synchroniser toutes les instances Sportarr",
+                "label": "Synchronisation du profil et du format dans Sportarr"
+            },
+            "TrigSportarrCorrupt": {
+                "button": "Contrôler Sportarr",
+                "label": "Corruption de la base de données Sportarr",
+                "success": "Vérification de la corruption de la base de données Sportarr lancée."
+            },
+            "TrigSportarrBackup": {
+                "button": "Contrôler Sportarr",
+                "label": "Sauvegardes de la base de données Sportarr",
+                "success": "Vérification des sauvegardes de la base de données Sportarr lancée."
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Synchronisation des formats personnalisés Sportarr par instance"
+            },
+            "TrigSportarrQueue": {
+                "label": "Sportarr queue cacher"
             }
         }
     },
@@ -1800,6 +1855,15 @@
             "NoCachedSessions": "Aucune session en cache.",
             "NoPlexData": "Aucune donnée d'intégration Plex.",
             "StateForTime": "{state} depuis {timeDuration}"
+        },
+        "sportarrDashboard": {
+            "title": "Tableau de bord Sportarr brut"
+        },
+        "sportarrStatus": {
+            "title": "Info Sportarr brutes"
+        },
+        "sportarrQueue": {
+            "title": "File d'attente Sportarr brute"
         }
     },
     "Languages": {
