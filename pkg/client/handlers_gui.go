@@ -103,13 +103,13 @@ func (c *Client) getUserName(request *http.Request) (string, bool) {
 		}
 	}
 
-	cookie, err := request.Cookie("session")
+	cookie, err := request.Cookie(sessionCookieName)
 	if err != nil {
 		return "", false
 	}
 
 	cookieValue := make(map[string]string)
-	if err = c.cookies.Decode("session", cookie.Value, &cookieValue); err != nil {
+	if err = c.cookies.Decode(sessionCookieName, cookie.Value, &cookieValue); err != nil {
 		return "", false
 	}
 
@@ -121,16 +121,12 @@ func (c *Client) setSession(userName string, response http.ResponseWriter, reque
 		"username": userName,
 	}
 
-	encoded, err := c.cookies.Encode("session", value)
+	encoded, err := c.cookies.Encode(sessionCookieName, value)
 	if err != nil {
 		return request
 	}
 
-	http.SetCookie(response, &http.Cookie{
-		Name:  "session",
-		Value: encoded,
-		Path:  "/",
-	})
+	http.SetCookie(response, c.sessionCookie(request, encoded, 0))
 
 	return request.WithContext(context.WithValue(request.Context(), userNameStr, []any{userName, true}))
 }
@@ -214,12 +210,7 @@ func (c *Client) updateToNewPasswordMD5(ctx context.Context, loggedinUsername, p
 }
 
 func (c *Client) logoutHandler(response http.ResponseWriter, request *http.Request) {
-	http.SetCookie(response, &http.Cookie{
-		Name:   "session",
-		Value:  "",
-		Path:   "/",
-		MaxAge: -1,
-	})
+	http.SetCookie(response, c.sessionCookie(request, "", -1))
 	http.Redirect(response, request, c.Config.URLBase, http.StatusFound)
 }
 
@@ -723,18 +714,24 @@ func (c *Client) getBrowsedDir(dir string) (*BrowseDir, error) {
 //	@Param			new		query		string		true	"Must be true to create a file"
 //	@Success		200		{object}	BrowseDir	"directory contents where file was created"
 //	@Failure		406		{string}	string		"error reading directory"
+//	@Failure		409		{string}	string		"file already exists"
 //	@Failure		500		{string}	string		"error creating file"
 //	@Router			/browse [post]
 func (c *Client) handleNewFile(response http.ResponseWriter, request *http.Request) {
 	filePath := mux.Vars(request)["file"]
 	logs.Log.Printf(mnd.GetID(request.Context()), "[user requested] Creating file: %s", filePath)
 
-	f, err := os.Create(filePath)
+	file, err := os.OpenFile(filePath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, mnd.Mode0666)
 	if err != nil {
+		if errors.Is(err, os.ErrExist) {
+			http.Error(response, "unable to create file: file already exists", http.StatusConflict)
+			return
+		}
+
 		http.Error(response, "unable to create file: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
-	f.Close()
+	file.Close()
 
 	output, err := c.getFileBrowserOutput(request.Context(), filepath.Dir(filePath))
 	if err != nil {
