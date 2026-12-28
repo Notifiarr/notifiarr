@@ -96,7 +96,11 @@ func IndexHandler(resp http.ResponseWriter, req *http.Request) {
 		strings.TrimPrefix(req.URL.Path, URLBase), "/"), "/assets/")
 
 	// The frontend uses this cookie to know what path to send API requests to.
-	http.SetCookie(resp, &http.Cookie{Name: "urlbase", Value: URLBase})
+	http.SetCookie(resp, &http.Cookie{ //nolint:gosec // Not a secret; the SPA must read the prefix.
+		Name:     "urlbase",
+		Value:    URLBase,
+		SameSite: http.SameSiteLaxMode,
+	})
 
 	response := &responseWriter{
 		ResponseWriter: resp,
