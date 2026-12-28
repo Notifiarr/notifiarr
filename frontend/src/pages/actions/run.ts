@@ -1,5 +1,5 @@
 import { get } from 'svelte/store'
-import { getUi, type BackendResponse } from '../../api/fetch'
+import { postUi, type BackendResponse } from '../../api/fetch'
 import { type CronJob, type TriggerInfo } from '../../api/notifiarrConfig'
 import { profile } from '../../api/profile.svelte'
 import { reload } from '../../header/Reload.svelte'
@@ -46,7 +46,7 @@ export const run = async (info: TriggerInfo, content?: any): Promise<BackendResp
   content = encodeURIComponent(content ?? option(info))
   const url = ['trigger', info.key, content].filter(v => v).join('/')
 
-  const resp = await getUi(url + '?ts=' + now, false)
+  const resp = await postUi(url + '?ts=' + now, null, false)
   if (resp.ok) await profile.refresh()
   else return resp
 

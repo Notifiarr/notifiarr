@@ -1,7 +1,7 @@
 <!-- Test every configured instance for reachability. -->
 <script lang="ts" module>
   import { CardBody, CardTitle, Card, Table, CardHeader } from '@sveltestrap/sveltestrap'
-  import { getUi } from '../../api/fetch'
+  import { postUi } from '../../api/fetch'
   import type { CheckAllOutput, TestResult } from '../../api/notifiarrConfig'
   import Nodal from '../../includes/Nodal.svelte'
   import { age } from '../../includes/util'
@@ -16,7 +16,7 @@
 
 <script lang="ts">
   let isOpen = $state(false)
-  const get = async () => await getUi('checkAllInstances', true, 16000)
+  const get = async () => await postUi('checkAllInstances', null, true, 16000)
   export const toggle = () => (isOpen = !isOpen)
   let expanded = $state<number[]>([])
 

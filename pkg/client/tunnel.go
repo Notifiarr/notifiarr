@@ -86,16 +86,17 @@ func (c *Client) makeTunnel(ctx context.Context, info *clientinfo.ClientInfo) {
 
 	//nolint:mnd // just attempting a tiny bit of splay.
 	c.tunnel = mulery.NewClient(&mulery.Config{
-		Name:             hostname,
-		ID:               c.Config.HostID,
-		ClientIDs:        []any{info.User.ID},
-		Targets:          getTunnels(info),
-		PoolIdleSize:     1,
-		PoolMaxSize:      c.poolMax(info),
-		CleanInterval:    time.Second + time.Duration(c.triggers.Rand().Intn(1000))*time.Millisecond,
-		Backoff:          600*time.Millisecond + time.Duration(c.triggers.Rand().Intn(600))*time.Millisecond,
-		SecretKey:        c.Config.APIKey,
-		Handler:          remWs.Wrap(c.prefixURLbase(c.apps.Router), logs.Log.HTTPLog.Writer()).ServeHTTP,
+		Name:          hostname,
+		ID:            c.Config.HostID,
+		ClientIDs:     []any{info.User.ID},
+		Targets:       getTunnels(info),
+		PoolIdleSize:  1,
+		PoolMaxSize:   c.poolMax(info),
+		CleanInterval: time.Second + time.Duration(c.triggers.Rand().Intn(1000))*time.Millisecond,
+		Backoff:       600*time.Millisecond + time.Duration(c.triggers.Rand().Intn(600))*time.Millisecond,
+		SecretKey:     c.Config.APIKey,
+		Handler: c.withCrossOriginGuard(c.withTunnelRequest(
+			remWs.Wrap(c.prefixURLbase(c.apps.Router), logs.Log.HTTPLog.Writer()))).ServeHTTP,
 		RoundRobinConfig: c.roundRobinConfig(info),
 		Logger: &tunnelLogger{
 			ctx:            mnd.SetID(ctx),
@@ -156,6 +157,20 @@ func getTunnels(info *clientinfo.ClientInfo) []string {
 	}
 
 	return tunnels
+}
+
+// withTunnelRequest marks a mulery-tunneled request. GUI auth ignores proxy
+// headers and noauth for these requests, so a future user-facing tunnel must log in.
+func (c *Client) withTunnelRequest(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(response http.ResponseWriter, request *http.Request) {
+		ctx := context.WithValue(request.Context(), tunnelRequestStr, true)
+		next.ServeHTTP(response, request.WithContext(ctx))
+	})
+}
+
+func tunneledRequest(request *http.Request) bool {
+	tunneled, _ := request.Context().Value(tunnelRequestStr).(bool)
+	return tunneled
 }
 
 // prefixURLbase adds a prefix to an http request.

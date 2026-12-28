@@ -5873,6 +5873,45 @@
         },
         "/browse": {
             "get": {
+                "description": "Returns a list of files and folders in the specified directory path.",
+                "parameters": [
+                    {
+                        "description": "Directory path to browse",
+                        "in": "query",
+                        "name": "dir",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/client.BrowseDir"
+                                }
+                            }
+                        },
+                        "description": "directory contents"
+                    },
+                    "406": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "error reading directory"
+                    }
+                },
+                "summary": "Browse file system",
+                "tags": [
+                    "Files"
+                ]
+            },
+            "post": {
                 "description": "Creates a new folder at the specified path.",
                 "parameters": [
                     {
@@ -5933,7 +5972,7 @@
             }
         },
         "/checkAllInstances": {
-            "get": {
+            "post": {
                 "description": "Checks all the starr, media and downloader apps and returns the results.",
                 "responses": {
                     "200": {
@@ -6005,7 +6044,7 @@
             }
         },
         "/deleteFile/{source}/{id}": {
-            "get": {
+            "post": {
                 "description": "Deletes a log or config file.",
                 "parameters": [
                     {
@@ -6618,7 +6657,7 @@
             }
         },
         "/reload": {
-            "get": {
+            "post": {
                 "description": "Triggers an immediate reload of the application configuration.",
                 "responses": {
                     "200": {
@@ -6702,7 +6741,7 @@
             }
         },
         "/services/check/{service}": {
-            "get": {
+            "post": {
                 "description": "Runs a specific service check by name.",
                 "parameters": [
                     {
@@ -6775,7 +6814,7 @@
             }
         },
         "/services/{action}": {
-            "get": {
+            "post": {
                 "description": "Pauses or resumes all service checks.",
                 "parameters": [
                     {
@@ -6821,7 +6860,7 @@
             }
         },
         "/shutdown": {
-            "get": {
+            "post": {
                 "description": "Initiates graceful shutdown of the application.",
                 "responses": {
                     "200": {
@@ -6842,7 +6881,7 @@
             }
         },
         "/startFileWatch/{index}": {
-            "get": {
+            "post": {
                 "description": "Starts monitoring a specific file for changes.",
                 "parameters": [
                     {
@@ -6904,7 +6943,7 @@
             }
         },
         "/stopFileWatch/{index}": {
-            "get": {
+            "post": {
                 "description": "Stops monitoring a specific file for changes.",
                 "parameters": [
                     {
@@ -6966,7 +7005,7 @@
             }
         },
         "/trigger/{trigger}": {
-            "get": {
+            "post": {
                 "description": "Executes a specific trigger action.",
                 "parameters": [
                     {
@@ -7016,7 +7055,7 @@
             }
         },
         "/trigger/{trigger}/{content}": {
-            "get": {
+            "post": {
                 "description": "Executes a specific trigger action.",
                 "parameters": [
                     {
@@ -7154,7 +7193,7 @@
             }
         },
         "/uploadFile/{source}/{id}": {
-            "get": {
+            "post": {
                 "description": "Uploads a log file to notifiarr.com.",
                 "parameters": [
                     {

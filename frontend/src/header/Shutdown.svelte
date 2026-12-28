@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button } from '@sveltestrap/sveltestrap'
-  import { getUi } from '../api/fetch'
+  import { postUi } from '../api/fetch'
   import { _ } from '../includes/Translate.svelte'
   import Power from 'phosphor-svelte/lib/Power'
   import Fa from '../includes/Fa.svelte'
@@ -8,7 +8,7 @@
 
   let isOpen = $state(false)
   let shutdown: any = $state()
-  const onclick = () => (shutdown = async () => await getUi('shutdown', false))
+  const onclick = () => (shutdown = async () => await postUi('shutdown', null, false))
 </script>
 
 <a href="#shutdown" onclick={e => (e.preventDefault(), (isOpen = true))} title="shutdown">

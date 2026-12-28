@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import { _ } from '../includes/Translate.svelte'
   import { get } from 'svelte/store'
-  import { getUi, checkReloaded } from '../api/fetch'
+  import { postUi, checkReloaded } from '../api/fetch'
   import { updateBackend, showMsg } from './Index.svelte'
   import { Button } from '@sveltestrap/sveltestrap'
   import { Spinner } from '@sveltestrap/sveltestrap'
@@ -26,7 +26,7 @@
     reloading = true
 
     try {
-      await getUi('reload', false) // reload
+      await postUi('reload', null, false) // reload
       await checkReloaded() // wait for reload
     } catch (err) {
       showMsg(

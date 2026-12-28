@@ -31,6 +31,10 @@ func (c *Client) cookieSecure(request *http.Request) bool {
 		return false
 	}
 
+	if tunneledRequest(request) {
+		return true
+	}
+
 	if request.TLS != nil {
 		return true
 	}

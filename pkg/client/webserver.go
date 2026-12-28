@@ -53,7 +53,7 @@ func (c *Client) RunWebServer() {
 	c.Lock() // StopWebServer() may still be running, so we need to lock.
 	// Create a server.
 	c.server = &http.Server{
-		Handler:           c.mux,
+		Handler:           c.withCrossOriginGuard(c.mux),
 		Addr:              c.Config.BindAddr,
 		IdleTimeout:       mnd.DefaultTimeout,
 		WriteTimeout:      c.Config.Timeout.Duration,
