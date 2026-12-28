@@ -90,7 +90,36 @@
                 "placeholder": "lösenord"
             }
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "url": {
+                "label": "URL",
+                "description": "URL till Sportarr-instansen.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "title": "Sportarr",
+            "addInstance": "Lägg till Sportarr-instans",
+            "name": {
+                "label": "Instansnamn",
+                "description": "Namn på Sportarr-instansen.",
+                "placeholder": "eget namn för aviseringar"
+            },
+            "apiKey": {
+                "label": "API-nyckel",
+                "description": "API-nyckel för Sportarr-instansen.",
+                "placeholder": "sportarr-api-key"
+            },
+            "username": {
+                "label": "Användarnamn",
+                "description": "Användarnamn för Sportarr-instansen.",
+                "placeholder": "admin",
+                "tooltip": "Du behöver bara användarnamn och lösenord om du vill kontrollera säkerhetskopior av databasen, eftersom de inte kan hämtas via API:et."
+            },
+            "password": {
+                "label": "Lösenord",
+                "description": "Lösenord för Sportarr-instansen.",
+                "placeholder": "lösenord"
+            }
+        },
         "Prowlarr": {
             "username": {
                 "placeholder": "admin",
@@ -574,6 +603,11 @@
                 "button": "Kontrollera Sonarr",
                 "success": "Kontroll av skadad Sonarr-databas har startat."
             },
+            "TrigSportarrCorrupt": {
+                "label": "Skadad Sportarr-databas",
+                "button": "Kontrollera Sportarr",
+                "success": "Kontroll av skadad Sportarr-databas har startat."
+            },
             "TrigProwlarrBackup": {
                 "label": "Säkerhetskopior av Prowlarr-databasen",
                 "button": "Kontrollera Prowlarr",
@@ -598,6 +632,11 @@
                 "label": "Säkerhetskopior av Sonarr-databasen",
                 "button": "Kontrollera Sonarr",
                 "success": "Kontroll av säkerhetskopior av Sonarr-databasen har startat."
+            },
+            "TrigSportarrBackup": {
+                "label": "Säkerhetskopior av Sportarr-databasen",
+                "button": "Kontrollera Sportarr",
+                "success": "Kontroll av säkerhetskopior av Sportarr-databasen har startat."
             },
             "TrigUpCheck": {
                 "label": "Uppe-kontroll från klient till webbplats"
@@ -640,6 +679,9 @@
             },
             "TrigSonarrQueue": {
                 "label": "Cache för Sonarr-kö"
+            },
+            "TrigSportarrQueue": {
+                "label": "Cache för Sportarr-kö"
             },
             "TrigStuckItems": {
                 "label": "Kontroll av fastnade objekt",
@@ -686,8 +728,16 @@
                 "button": "Synka alla Sonarr-instanser",
                 "success": "Synk av Sonarr-profil och format har startat."
             },
+            "TrigCFSyncSportarr": {
+                "label": "Synk av Sportarr-profil och format",
+                "button": "Synka alla Sportarr-instanser",
+                "success": "Synk av Sportarr-profil och format har startat."
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Synk av anpassat Sonarr-format per instans"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Synk av anpassat Sportarr-format per instans"
             }
         },
         "titles": {
@@ -1224,6 +1274,11 @@
             "description": "Parametern Värd-ID används för att unikt identifiera den här klientinstallationen.",
             "tooltip": "Du bör inte ändra det här värdet. Det ska hittas automatiskt. Kopiera inte värdet till en annan installation av Notifiarr-klienten."
         },
+        "clientName": {
+            "label": "Klientnamn",
+            "description": "Namn som skickas till Notifiarr.com i stället för systemets värdnamn. Om du ändrar det här värdet byter klienten namn på webbplatsen.",
+            "tooltip": "Om du sparar ett klientnamn behålls samma namn när systemets värdnamn ändras, till exempel när en Docker-container återskapas."
+        },
         "serial": {
             "label": "Parallella trådar",
             "description": "Om du inaktiverar den här inställningen använder programmet färre goroutines (trådar) när det hämtar data från konfigurerade program.",
@@ -1715,6 +1770,9 @@
         "sonarrDashboard": {
             "title": "Rå Sonarr-instrumentpanel"
         },
+        "sportarrDashboard": {
+            "title": "Rå Sportarr-instrumentpanel"
+        },
         "delugeDashboard": {
             "title": "Rå Deluge-instrumentpanel"
         },
@@ -1736,6 +1794,9 @@
         "sonarrQueue": {
             "title": "Rå Sonarr-kö"
         },
+        "sportarrQueue": {
+            "title": "Rå Sportarr-kö"
+        },
         "radarrQueue": {
             "title": "Rå Radarr-kö"
         },
@@ -1756,6 +1817,9 @@
         },
         "sonarrStatus": {
             "title": "Rå Sonarr-information"
+        },
+        "sportarrStatus": {
+            "title": "Rå Sportarr-information"
         },
         "lidarrStatus": {
             "title": "Rå Lidarr-information"

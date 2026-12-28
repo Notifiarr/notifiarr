@@ -559,6 +559,11 @@
             "description": "O parâmetro ID do host identifica de forma única esta instalação do cliente.",
             "tooltip": "Não se recomenda alterar este valor; deve ser obtido automaticamente. Não copie este valor para outra instalação do cliente Notifiarr."
         },
+        "clientName": {
+            "label": "Nome do cliente",
+            "description": "Nome enviado para o Notifiarr.com em vez do nome do host do sistema. Alterar este valor muda o nome do cliente no site.",
+            "tooltip": "Guardar um nome de cliente mantém o mesmo nome quando o nome do host do sistema muda, por exemplo quando um contentor Docker é recriado."
+        },
         "serial": {
             "label": "Threads paralelas",
             "description": "Desativar esta definição faz com que a aplicação utilize menos goroutines (threads) ao recolher dados das aplicações configuradas.",
@@ -820,7 +825,36 @@
                 "placeholder": "sonarr-api-key"
             }
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "name": {
+                "description": "Nome da instância Sportarr.",
+                "placeholder": "nome personalizado para notificações",
+                "label": "Nome da instância"
+            },
+            "url": {
+                "label": "URL",
+                "description": "URL da instância Sportarr.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "username": {
+                "placeholder": "admin",
+                "label": "Nome de utilizador",
+                "description": "Nome de utilizador da instância Sportarr.",
+                "tooltip": "Só é necessário um nome de utilizador e uma palavra-passe para verificar cópias de segurança da base de dados, pois estas não podem ser transferidas através da API."
+            },
+            "password": {
+                "label": "Palavra-passe",
+                "description": "Palavra-passe da instância Sportarr.",
+                "placeholder": "palavra-passe"
+            },
+            "title": "Sportarr",
+            "addInstance": "Adicionar instância Sportarr",
+            "apiKey": {
+                "label": "Chave de API",
+                "description": "Chave de API da instância Sportarr.",
+                "placeholder": "sportarr-api-key"
+            }
+        },
         "Lidarr": {
             "title": "Lidarr",
             "addInstance": "Adicionar instância Lidarr",
@@ -1462,6 +1496,11 @@
                 "button": "Verificar Sonarr",
                 "success": "Verificação de corrupção da base de dados Sonarr iniciada."
             },
+            "TrigSportarrCorrupt": {
+                "label": "Corrupção da base de dados Sportarr",
+                "button": "Verificar Sportarr",
+                "success": "Verificação de corrupção da base de dados Sportarr iniciada."
+            },
             "TrigProwlarrBackup": {
                 "label": "Cópias de segurança da base de dados Prowlarr",
                 "button": "Verificar Prowlarr",
@@ -1486,6 +1525,11 @@
                 "label": "Cópias de segurança da base de dados Sonarr",
                 "button": "Verificar Sonarr",
                 "success": "Verificação das cópias de segurança da base de dados Sonarr iniciada."
+            },
+            "TrigSportarrBackup": {
+                "label": "Cópias de segurança da base de dados Sportarr",
+                "button": "Verificar Sportarr",
+                "success": "Verificação das cópias de segurança da base de dados Sportarr iniciada."
             },
             "TrigUpCheck": {
                 "label": "Verificação de ligação do cliente ao site"
@@ -1529,6 +1573,9 @@
             "TrigSonarrQueue": {
                 "label": "Cache da fila Sonarr"
             },
+            "TrigSportarrQueue": {
+                "label": "Cache da fila Sportarr"
+            },
             "TrigStuckItems": {
                 "label": "Verificação de itens presos",
                 "button": "Verificar itens presos",
@@ -1542,8 +1589,16 @@
                 "button": "Sincronizar todas as instâncias Sonarr",
                 "success": "Sincronização de perfis e formatos Sonarr iniciada."
             },
+            "TrigCFSyncSportarr": {
+                "label": "Sincronização de perfis e formatos Sportarr",
+                "button": "Sincronizar todas as instâncias Sportarr",
+                "success": "Sincronização de perfis e formatos Sportarr iniciada."
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Sincronização de formatos personalizados Sonarr por instância"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Sincronização de formatos personalizados Sportarr por instância"
             }
         }
     },
@@ -1715,6 +1770,9 @@
         "sonarrDashboard": {
             "title": "Painel em bruto do Sonarr"
         },
+        "sportarrDashboard": {
+            "title": "Painel em bruto do Sportarr"
+        },
         "delugeDashboard": {
             "title": "Painel em bruto do Deluge"
         },
@@ -1736,6 +1794,9 @@
         "sonarrQueue": {
             "title": "Fila em bruto do Sonarr"
         },
+        "sportarrQueue": {
+            "title": "Fila em bruto do Sportarr"
+        },
         "radarrQueue": {
             "title": "Fila em bruto do Radarr"
         },
@@ -1756,6 +1817,9 @@
         },
         "sonarrStatus": {
             "title": "Informação em bruto do Sonarr"
+        },
+        "sportarrStatus": {
+            "title": "Informação em bruto do Sportarr"
         },
         "lidarrStatus": {
             "title": "Informação em bruto do Lidarr"

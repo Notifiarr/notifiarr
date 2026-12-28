@@ -315,7 +315,36 @@
                 "placeholder": "hasło"
             }
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "apiKey": {
+                "label": "Klucz API",
+                "description": "Klucz API instancji Sportarr.",
+                "placeholder": "sportarr-api-key"
+            },
+            "url": {
+                "label": "URL",
+                "description": "URL instancji Sportarr.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "title": "Sportarr",
+            "addInstance": "Dodaj instancję Sportarr",
+            "name": {
+                "label": "Nazwa instancji",
+                "description": "Nazwa instancji Sportarr.",
+                "placeholder": "własna nazwa do powiadomień"
+            },
+            "username": {
+                "label": "Nazwa użytkownika",
+                "description": "Nazwa użytkownika instancji Sportarr.",
+                "placeholder": "admin",
+                "tooltip": "Nazwa użytkownika i hasło są potrzebne tylko wtedy, gdy chcesz sprawdzać kopie zapasowe bazy danych, bo nie da się ich pobrać przez API."
+            },
+            "password": {
+                "label": "Hasło",
+                "description": "Hasło do instancji Sportarr.",
+                "placeholder": "hasło"
+            }
+        },
         "Lidarr": {
             "apiKey": {
                 "description": "Klucz API instancji Lidarr.",
@@ -587,6 +616,11 @@
             "label": "ID hosta",
             "description": "Parametr ID hosta jednoznacznie identyfikuje tę instalację klienta.",
             "tooltip": "Nie zaleca się zmiany tej wartości; powinna zostać znaleziona automatycznie. Nie kopiuj jej do innej instalacji klienta Notifiarr."
+        },
+        "clientName": {
+            "label": "Nazwa klienta",
+            "description": "Nazwa wysyłana do Notifiarr.com zamiast systemowej nazwy hosta. Zmiana tej wartości zmienia nazwę klienta na stronie.",
+            "tooltip": "Zapisanie nazwy klienta zachowuje tę samą nazwę, gdy zmieni się systemowa nazwa hosta, na przykład po ponownym utworzeniu kontenera Docker."
         },
         "serial": {
             "label": "Wątki równoległe",
@@ -1289,6 +1323,11 @@
                 "button": "Sprawdź Sonarr",
                 "success": "Rozpoczęto sprawdzanie uszkodzenia bazy danych Sonarr."
             },
+            "TrigSportarrCorrupt": {
+                "label": "Uszkodzenie bazy danych Sportarr",
+                "button": "Sprawdź Sportarr",
+                "success": "Rozpoczęto sprawdzanie uszkodzenia bazy danych Sportarr."
+            },
             "TrigProwlarrBackup": {
                 "label": "Kopie zapasowe bazy danych Prowlarr",
                 "button": "Sprawdź Prowlarr",
@@ -1313,6 +1352,11 @@
                 "label": "Kopie zapasowe bazy danych Sonarr",
                 "button": "Sprawdź Sonarr",
                 "success": "Rozpoczęto sprawdzanie kopii zapasowych bazy danych Sonarr."
+            },
+            "TrigSportarrBackup": {
+                "label": "Kopie zapasowe bazy danych Sportarr",
+                "button": "Sprawdź Sportarr",
+                "success": "Rozpoczęto sprawdzanie kopii zapasowych bazy danych Sportarr."
             },
             "TrigUpCheck": {
                 "label": "Sprawdzenie dostępności klienta wobec strony"
@@ -1356,6 +1400,9 @@
             "TrigSonarrQueue": {
                 "label": "Bufor kolejki Sonarr"
             },
+            "TrigSportarrQueue": {
+                "label": "Bufor kolejki Sportarr"
+            },
             "TrigStuckItems": {
                 "label": "Sprawdzenie utkniętych elementów",
                 "button": "Sprawdź utknięte elementy",
@@ -1369,8 +1416,16 @@
                 "button": "Synchronizuj wszystkie instancje Sonarr",
                 "success": "Rozpoczęto synchronizację profilu i formatu Sonarr."
             },
+            "TrigCFSyncSportarr": {
+                "label": "Synchronizacja profilu i formatu Sportarr",
+                "button": "Synchronizuj wszystkie instancje Sportarr",
+                "success": "Rozpoczęto synchronizację profilu i formatu Sportarr."
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Synchronizacja własnego formatu Sonarr dla instancji"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Synchronizacja własnego formatu Sportarr dla instancji"
             }
         }
     },
@@ -1715,6 +1770,9 @@
         "sonarrDashboard": {
             "title": "Surowy panel Sonarr"
         },
+        "sportarrDashboard": {
+            "title": "Surowy panel Sportarr"
+        },
         "delugeDashboard": {
             "title": "Surowy panel Deluge"
         },
@@ -1736,6 +1794,9 @@
         "sonarrQueue": {
             "title": "Surowa kolejka Sonarr"
         },
+        "sportarrQueue": {
+            "title": "Surowa kolejka Sportarr"
+        },
         "radarrQueue": {
             "title": "Surowa kolejka Radarr"
         },
@@ -1756,6 +1817,9 @@
         },
         "sonarrStatus": {
             "title": "Surowe informacje Sonarr"
+        },
+        "sportarrStatus": {
+            "title": "Surowe informacje Sportarr"
         },
         "lidarrStatus": {
             "title": "Surowe informacje Lidarr"

@@ -339,6 +339,11 @@
             "label": "記錄檔數量",
             "tooltip": "此設定為 0 或 1 時，會停用記錄檔輪替。此設定適用於所有記錄檔，並會在磁碟上各保留此數量。"
         },
+        "clientName": {
+            "label": "用戶端名稱",
+            "description": "傳送至 Notifiarr.com 的名稱，而非系統主機名稱。變更此值會重新命名網站上的用戶端。",
+            "tooltip": "儲存用戶端名稱後，即使系統主機名稱變更（例如重新建立 Docker 容器），也會保留相同名稱。"
+        },
         "serial": {
             "label": "平行執行緒",
             "description": "停用此設定後，應用程式在從已設定的應用程式收集資料時，會使用較少的 goroutine（執行緒）。",
@@ -1136,7 +1141,36 @@
                 "placeholder": "密碼"
             }
         },
-        "Sportarr": { "title": "Sportarr" }
+        "Sportarr": {
+            "title": "Sportarr",
+            "addInstance": "新增 Sportarr 執行個體",
+            "name": {
+                "label": "執行個體名稱",
+                "description": "Sportarr 執行個體的名稱。",
+                "placeholder": "用於通知的自訂名稱"
+            },
+            "url": {
+                "label": "URL",
+                "description": "Sportarr 執行個體的 URL。",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "apiKey": {
+                "label": "API 金鑰",
+                "description": "Sportarr 執行個體的 API 金鑰。",
+                "placeholder": "sportarr-api-key"
+            },
+            "username": {
+                "label": "使用者名稱",
+                "description": "Sportarr 執行個體的使用者名稱。",
+                "placeholder": "admin",
+                "tooltip": "只有在您想檢查資料庫備份時才需要使用者名稱與密碼，因為那些備份無法透過 API 下載。"
+            },
+            "password": {
+                "label": "密碼",
+                "description": "Sportarr 執行個體的密碼。",
+                "placeholder": "密碼"
+            }
+        }
     },
     "RegexTester": {
         "testRegex": {
@@ -1462,6 +1496,11 @@
                 "button": "檢查 Sonarr",
                 "success": "已開始檢查 Sonarr 資料庫損毀。"
             },
+            "TrigSportarrCorrupt": {
+                "label": "Sportarr 資料庫損毀",
+                "button": "檢查 Sportarr",
+                "success": "已開始檢查 Sportarr 資料庫損毀。"
+            },
             "TrigProwlarrBackup": {
                 "label": "Prowlarr 資料庫備份",
                 "button": "檢查 Prowlarr",
@@ -1486,6 +1525,11 @@
                 "label": "Sonarr 資料庫備份",
                 "button": "檢查 Sonarr",
                 "success": "已開始檢查 Sonarr 資料庫備份。"
+            },
+            "TrigSportarrBackup": {
+                "label": "Sportarr 資料庫備份",
+                "button": "檢查 Sportarr",
+                "success": "已開始檢查 Sportarr 資料庫備份。"
             },
             "TrigUpCheck": {
                 "label": "用戶端對網站的上線檢查"
@@ -1529,6 +1573,9 @@
             "TrigSonarrQueue": {
                 "label": "Sonarr 佇列快取"
             },
+            "TrigSportarrQueue": {
+                "label": "Sportarr 佇列快取"
+            },
             "TrigStuckItems": {
                 "label": "卡住的項目檢查",
                 "button": "檢查卡住的項目",
@@ -1542,8 +1589,16 @@
                 "button": "同步所有 Sonarr 執行個體",
                 "success": "已開始同步 Sonarr 設定檔與格式。"
             },
+            "TrigCFSyncSportarr": {
+                "label": "Sportarr 設定檔與格式同步",
+                "button": "同步所有 Sportarr 執行個體",
+                "success": "已開始同步 Sportarr 設定檔與格式。"
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "依執行個體同步 Sonarr 自訂格式"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "依執行個體同步 Sportarr 自訂格式"
             }
         }
     },
@@ -1715,6 +1770,9 @@
         "sonarrDashboard": {
             "title": "原始 Sonarr 儀表板"
         },
+        "sportarrDashboard": {
+            "title": "原始 Sportarr 儀表板"
+        },
         "delugeDashboard": {
             "title": "原始 Deluge 儀表板"
         },
@@ -1736,6 +1794,9 @@
         "sonarrQueue": {
             "title": "原始 Sonarr 佇列"
         },
+        "sportarrQueue": {
+            "title": "原始 Sportarr 佇列"
+        },
         "radarrQueue": {
             "title": "原始 Radarr 佇列"
         },
@@ -1756,6 +1817,9 @@
         },
         "sonarrStatus": {
             "title": "原始 Sonarr 資訊"
+        },
+        "sportarrStatus": {
+            "title": "原始 Sportarr 資訊"
         },
         "lidarrStatus": {
             "title": "原始 Lidarr 資訊"

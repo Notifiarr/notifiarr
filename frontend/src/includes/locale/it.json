@@ -246,6 +246,11 @@
             "description": "Il parametro ID Host identifica in modo univoco questa installazione del client.",
             "tooltip": "È sconsigliato modificare questo valore; dovrebbe essere trovato automaticamente. Non copiare questo valore su un'altra installazione del client Notifiarr."
         },
+        "clientName": {
+            "label": "Nome client",
+            "description": "Nome inviato a Notifiarr.com al posto del nome host di sistema. La modifica di questo valore rinomina il client sul sito web.",
+            "tooltip": "Salvare un nome client mantiene lo stesso nome quando cambia il nome host di sistema, ad esempio quando un container Docker viene ricreato."
+        },
         "serial": {
             "label": "Thread Paralleli",
             "description": "Disattivando questa impostazione l'applicazione usa meno goroutine (thread) quando raccoglie i dati dalle applicazioni configurate.",
@@ -409,7 +414,36 @@
                 "placeholder": "password"
             }
         },
-        "Sportarr": { "title": "Sportarr" },
+        "Sportarr": {
+            "title": "Sportarr",
+            "addInstance": "Aggiungi Istanza Sportarr",
+            "name": {
+                "label": "Nome Istanza",
+                "description": "Nome per l'istanza di Sportarr.",
+                "placeholder": "nome personalizzato per le notifiche"
+            },
+            "url": {
+                "label": "URL",
+                "description": "URL dell'istanza di Sportarr.",
+                "placeholder": "http://sportarr.server.tv:1867"
+            },
+            "apiKey": {
+                "label": "Chiave API",
+                "description": "Chiave API per l'istanza di Sportarr.",
+                "placeholder": "sportarr-api-key"
+            },
+            "username": {
+                "label": "Username",
+                "description": "Username dell'istanza di Sportarr.",
+                "placeholder": "admin",
+                "tooltip": "Sono necessari un username e una password solo se si desidera controllare i backup del database, poiché questi non possono essere scaricati tramite l'API."
+            },
+            "password": {
+                "label": "Password",
+                "description": "Password per l'istanza di Sportarr.",
+                "placeholder": "password"
+            }
+        },
         "Readarr": {
             "title": "Readarr",
             "addInstance": "Aggiungi Istanza Readarr",
@@ -975,6 +1009,11 @@
                 "button": "Controlla Sonarr",
                 "success": "È stato avviato il controllo della corruzione del database di Sonarr."
             },
+            "TrigSportarrCorrupt": {
+                "label": "Corruzione del database Sportarr",
+                "button": "Controlla Sportarr",
+                "success": "È stato avviato il controllo della corruzione del database di Sportarr."
+            },
             "TrigProwlarrBackup": {
                 "label": "Backup database di Prowlarr",
                 "button": "Controlla Prowlarr",
@@ -999,6 +1038,11 @@
                 "label": "Backup database di Sonarr",
                 "button": "Controlla Sonarr",
                 "success": "Controllo dei backup del database Sonarr avviato."
+            },
+            "TrigSportarrBackup": {
+                "label": "Backup database di Sportarr",
+                "button": "Controlla Sportarr",
+                "success": "Controllo dei backup del database Sportarr avviato."
             },
             "TrigUpCheck": {
                 "label": "Controllo di raggiungibilità dal client al sito"
@@ -1042,6 +1086,9 @@
             "TrigSonarrQueue": {
                 "label": "Cache della coda Sonarr"
             },
+            "TrigSportarrQueue": {
+                "label": "Cache della coda Sportarr"
+            },
             "TrigStuckItems": {
                 "label": "Controllo elementi bloccati",
                 "button": "Controlla per elementi bloccati",
@@ -1052,8 +1099,16 @@
                 "label": "Sincronizzazione di profili e formati in Sonarr",
                 "success": "Sincronizzazione di profili e formati in Sonarr inizializzata."
             },
+            "TrigCFSyncSportarr": {
+                "button": "Sincronizza tutte le istanze Sportarr",
+                "label": "Sincronizzazione di profili e formati in Sportarr",
+                "success": "Sincronizzazione di profili e formati in Sportarr inizializzata."
+            },
             "TrigCFSyncSonarrInt": {
                 "label": "Sincronizzazione del formato personalizzato Sonarr per istanza"
+            },
+            "TrigCFSyncSportarrInt": {
+                "label": "Sincronizzazione del formato personalizzato Sportarr per istanza"
             }
         },
         "titles": {
@@ -1722,6 +1777,9 @@
         "sonarrDashboard": {
             "title": "Dashboard Sonarr grezza"
         },
+        "sportarrDashboard": {
+            "title": "Dashboard Sportarr grezza"
+        },
         "delugeDashboard": {
             "title": "Dashboard Deluge grezza"
         },
@@ -1743,6 +1801,9 @@
         "sonarrQueue": {
             "title": "Coda Sonarr grezza"
         },
+        "sportarrQueue": {
+            "title": "Coda Sportarr grezza"
+        },
         "radarrQueue": {
             "title": "Coda Radarr grezza"
         },
@@ -1763,6 +1824,9 @@
         },
         "sonarrStatus": {
             "title": "Informazioni Sonarr grezze"
+        },
+        "sportarrStatus": {
+            "title": "Informazioni Sportarr grezze"
         },
         "lidarrStatus": {
             "title": "Informazioni Lidarr grezze"
