@@ -12,6 +12,7 @@ const (
 	Mode0750        = 0o750
 	Mode0600        = 0o600
 	Mode0644        = 0o644
+	Mode0666        = 0o666
 	Kilobyte        = 1024
 	Megabyte        = Kilobyte * Kilobyte
 	KB100           = Kilobyte * 100
