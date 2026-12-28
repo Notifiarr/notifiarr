@@ -26,23 +26,27 @@ func TestTunnelCookieSecure(t *testing.T) {
 	}
 }
 
-func TestTunnelStripsAuthHeader(t *testing.T) {
+func TestTunnelRejectsProxyAuthHeader(t *testing.T) {
 	t.Parallel()
 
 	client := &Client{
 		Config:     configfile.NewConfig(),
 		webauth:    true,
-		authHeader: configfile.DefaultHeader,
+		authHeader: "X-Api-Key",
 		allow:      configfile.MakeIPs([]string{"192.0.2.1/32"}),
 	}
 
 	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/ui/ping", nil)
 	req.RemoteAddr = "192.0.2.1:9999"
-	req.Header.Set(configfile.DefaultHeader, "admin")
+	req.Header.Set("X-Api-Key", "admin")
 
 	handler := client.withTunnelRequest(http.HandlerFunc(func(_ http.ResponseWriter, request *http.Request) {
 		if userName, _ := client.getUserName(request); userName != "" {
 			t.Errorf("tunneled auth header accepted as %q", userName)
+		}
+
+		if request.Header.Get("X-Api-Key") != "admin" {
+			t.Error("tunneled API key header was removed")
 		}
 
 		if !tunneledRequest(request) {
@@ -51,6 +55,34 @@ func TestTunnelStripsAuthHeader(t *testing.T) {
 	}))
 
 	handler.ServeHTTP(httptest.NewRecorder(), req)
+}
+
+func TestTunnelRejectsNoauth(t *testing.T) {
+	t.Parallel()
+
+	client := &Client{
+		Config:  configfile.NewConfig(),
+		webauth: true,
+		noauth:  true,
+		allow:   configfile.MakeIPs([]string{"192.0.2.1/32"}),
+	}
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/ui/ping", nil)
+	req.RemoteAddr = "192.0.2.1:9999"
+
+	handler := client.withTunnelRequest(http.HandlerFunc(func(_ http.ResponseWriter, request *http.Request) {
+		if userName, _ := client.getUserName(request); userName != "" {
+			t.Errorf("tunneled noauth accepted as %q", userName)
+		}
+	}))
+
+	handler.ServeHTTP(httptest.NewRecorder(), req)
+
+	local := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/ui/ping", nil)
+	local.RemoteAddr = "192.0.2.1:9999"
+	if userName, _ := client.getUserName(local); userName != configfile.DefaultUsername {
+		t.Fatalf("local noauth username %q", userName)
+	}
 }
 
 func TestTunnelOriginGuard(t *testing.T) {

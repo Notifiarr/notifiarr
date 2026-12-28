@@ -97,7 +97,7 @@ func (c *Client) getUserName(request *http.Request) (string, bool) {
 		return username, found
 	}
 
-	if c.allow.Contains(request.RemoteAddr) && c.webauth {
+	if !tunneledRequest(request) && c.allow.Contains(request.RemoteAddr) && c.webauth {
 		// If the upstream is allowed and gave us a username header, use it.
 		if userName := request.Header.Get(c.authHeader); userName != "" {
 			return userName, true

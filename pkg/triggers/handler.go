@@ -1,9 +1,11 @@
 package triggers
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"path"
 	"strconv"
@@ -595,10 +597,18 @@ func (a *Actions) uploadlog(input *common.ActionInput, file string) (int, string
 func (a *Actions) reconfig(req *http.Request, input *common.ActionInput) (int, string) {
 	var actions *clientinfo.Actions
 
-	if req.Method == http.MethodPost {
-		actions = new(clientinfo.Actions)
-		if err := json.NewDecoder(req.Body).Decode(actions); err != nil {
+	if req.Method == http.MethodPost && req.Body != nil {
+		body, err := io.ReadAll(req.Body)
+		if err != nil {
 			return http.StatusBadRequest, "decoding client info actions: " + err.Error()
+		}
+
+		// An empty POST body means fetch settings from the website, same as GET.
+		if len(bytes.TrimSpace(body)) > 0 {
+			actions = new(clientinfo.Actions)
+			if err := json.Unmarshal(body, actions); err != nil {
+				return http.StatusBadRequest, "decoding client info actions: " + err.Error()
+			}
 		}
 	}
 

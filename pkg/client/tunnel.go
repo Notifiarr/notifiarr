@@ -13,7 +13,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Notifiarr/notifiarr/pkg/configfile"
 	"github.com/Notifiarr/notifiarr/pkg/logs"
 	"github.com/Notifiarr/notifiarr/pkg/mnd"
 	"github.com/Notifiarr/notifiarr/pkg/triggers/data"
@@ -160,22 +159,13 @@ func getTunnels(info *clientinfo.ClientInfo) []string {
 	return tunnels
 }
 
-// withTunnelRequest marks a mulery-tunneled request and drops browser-supplied
-// auth-proxy headers. Future user-facing tunnel sessions must log in.
+// withTunnelRequest marks a mulery-tunneled request. GUI auth ignores proxy
+// headers and noauth for these requests, so a future user-facing tunnel must log in.
 func (c *Client) withTunnelRequest(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(response http.ResponseWriter, request *http.Request) {
-		request.Header.Del(c.tunnelAuthHeader())
 		ctx := context.WithValue(request.Context(), tunnelRequestStr, true)
 		next.ServeHTTP(response, request.WithContext(ctx))
 	})
-}
-
-func (c *Client) tunnelAuthHeader() string {
-	if c.authHeader != "" {
-		return c.authHeader
-	}
-
-	return configfile.DefaultHeader
 }
 
 func tunneledRequest(request *http.Request) bool {
