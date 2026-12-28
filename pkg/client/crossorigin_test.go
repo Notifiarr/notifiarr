@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -140,17 +141,31 @@ func TestMutatingUIRoutesRejectGET(t *testing.T) {
 
 	handler := testGUIHandler(t)
 
+	createPath := filepath.Join(t.TempDir(), "should-not-exist.txt")
+	folderPath := filepath.Join(t.TempDir(), "should-not-exist-dir")
+
 	for _, target := range []string{
 		"/ui/reload",
 		"/ui/shutdown",
-		"/ui/browse?new=true&file=/tmp/notifiarr-csrf-test",
+		"/ui/browse?new=true&file=" + createPath,
 		"/ui/services/stop",
 		"/logout",
 	} {
 		rec := serveGUI(t, handler, http.MethodGet, target, nil)
-		if rec.Code == http.StatusOK {
-			t.Fatalf("GET %s succeeded: %d %s", target, rec.Code, rec.Body.String())
+		if rec.Code != http.StatusNotFound && rec.Code != http.StatusMethodNotAllowed {
+			t.Fatalf("GET %s: %d %s", target, rec.Code, rec.Body.String())
 		}
+	}
+
+	// GET browse with dir= is the read-only listing route, even when new=true.
+	serveGUI(t, handler, http.MethodGet, "/ui/browse?new=true&dir="+folderPath, nil)
+
+	if _, err := os.Stat(createPath); !os.IsNotExist(err) {
+		t.Fatalf("GET browse created file %s: %v", createPath, err)
+	}
+
+	if _, err := os.Stat(folderPath); !os.IsNotExist(err) {
+		t.Fatalf("GET browse created folder %s: %v", folderPath, err)
 	}
 }
 

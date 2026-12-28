@@ -56,8 +56,14 @@ const fileSourceLogs = "logs"
 // userNameValue is used as a context value key.
 type userNameValue int
 
-//nolint:gochecknoglobals // used as context value key.
-var userNameStr = userNameValue(1)
+// tunnelRequestValue marks requests that arrived through the mulery tunnel.
+type tunnelRequestValue int
+
+//nolint:gochecknoglobals // used as context value keys.
+var (
+	userNameStr      = userNameValue(1)
+	tunnelRequestStr = tunnelRequestValue(1)
+)
 
 var ErrConfigVersionMismatch = errors.New("config version mismatch")
 
