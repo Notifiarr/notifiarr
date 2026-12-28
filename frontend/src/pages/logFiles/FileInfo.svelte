@@ -8,7 +8,7 @@
   import Trash from 'phosphor-svelte/lib/Trash'
   import UploadSimple from 'phosphor-svelte/lib/UploadSimple'
   import Fa from '../../includes/Fa.svelte'
-  import { getUi, urlbase } from '../../api/fetch'
+  import { postUi, urlbase } from '../../api/fetch'
   import { success, warning } from '../../includes/util'
   import { slide } from 'svelte/transition'
   import Nodal from '../../includes/Nodal.svelte'
@@ -22,7 +22,7 @@
   const deleteFile = async () => {
     if (file.used) return
 
-    const resp = await getUi(`deleteFile/logs/${file.id}`, false)
+    const resp = await postUi(`deleteFile/logs/${file.id}`, null, false)
     if (resp.ok) {
       success($_('LogFiles.deleteSuccess', { values: { file: file.path } }))
       list = list.filter(f => f?.id !== file.id)
@@ -34,7 +34,7 @@
   }
 
   const uploadFile = async () => {
-    const resp = await getUi(`uploadFile/logs/${file.id}`, false)
+    const resp = await postUi(`uploadFile/logs/${file.id}`, null, false)
     if (resp.ok) {
       success($_('LogFiles.uploadSuccess', { values: { file: file.path } }))
     } else {

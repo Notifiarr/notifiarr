@@ -1,5 +1,5 @@
 import { get } from 'svelte/store'
-import { getUi } from '../../api/fetch'
+import { getUi, postUi } from '../../api/fetch'
 import type { BrowseDir } from '../../api/notifiarrConfig'
 import { rtrim, success } from '../util'
 import { _ } from '../Translate.svelte'
@@ -52,7 +52,11 @@ export class FileBrowser {
 
     this.loading = true
     path = rtrim(this.wd.path, this.wd.sep) + this.wd.sep + path
-    const resp = await getUi(`browse?new=true&${dir ? 'dir' : 'file'}=${path}`, true)
+    const resp = await postUi(
+      `browse?new=true&${dir ? 'dir' : 'file'}=${path}`,
+      null,
+      true,
+    )
     this.loading = false
     if (!resp.ok) return (this.respErr = resp.body)
 

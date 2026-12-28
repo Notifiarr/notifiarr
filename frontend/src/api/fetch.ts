@@ -37,7 +37,7 @@ export async function getUi(
  */
 export async function postUi(
   uri: string,
-  body: BodyInit,
+  body: BodyInit | null = null,
   json: boolean = true,
   timeout: number = 5000,
 ): Promise<BackendResponse> {

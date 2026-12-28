@@ -19,7 +19,7 @@
   import { profile } from '../../api/profile.svelte'
   import Table from './Table.svelte'
   import { age, warning } from '../../includes/util'
-  import { getUi } from '../../api/fetch'
+  import { postUi } from '../../api/fetch'
   import { Monitor as chk } from './page.svelte'
   import Cards from './Cards.svelte'
   import Fa from '../../includes/Fa.svelte'
@@ -47,7 +47,7 @@
   const toggle = async (e: Event, action: string) => {
     e.preventDefault()
     disabled = true
-    const resp = await getUi('services/' + action, false)
+    const resp = await postUi('services/' + action, null, false)
     if (!resp.ok) warning($_('monitoring.' + action + 'Failed'))
     else await chk.updateBackend(e)
     disabled = false

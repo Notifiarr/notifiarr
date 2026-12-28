@@ -234,7 +234,7 @@ func (c *Client) logoutHandler(response http.ResponseWriter, request *http.Reque
 //	@Success		200		{string}	string	"ok"
 //	@Failure		400		{string}	string	"bad input"
 //	@Failure		500		{string}	string	"error removing file"
-//	@Router			/deleteFile/{source}/{id} [get]
+//	@Router			/deleteFile/{source}/{id} [post]
 func (c *Client) getFileDeleteHandler(response http.ResponseWriter, req *http.Request) {
 	if mux.Vars(req)["source"] != fileSourceLogs {
 		http.Error(response, "invalid source", http.StatusBadRequest)
@@ -277,7 +277,7 @@ func (c *Client) getFileDeleteHandler(response http.ResponseWriter, req *http.Re
 //	@Success		200		{string}	string	"ok"
 //	@Failure		400		{string}	string	"bad input"
 //	@Failure		500		{string}	string	"error uploading file"
-//	@Router			/uploadFile/{source}/{id} [get]
+//	@Router			/uploadFile/{source}/{id} [post]
 func (c *Client) uploadFileHandler(response http.ResponseWriter, req *http.Request) {
 	if mux.Vars(req)["source"] != fileSourceLogs {
 		http.Error(response, "invalid source", http.StatusBadRequest)
@@ -368,7 +368,7 @@ func (c *Client) getFileDownloadHandler(response http.ResponseWriter, req *http.
 //	@Tags			System
 //	@Produce		text/plain
 //	@Success		200	{string}	string	"OK"
-//	@Router			/shutdown [get]
+//	@Router			/shutdown [post]
 func (c *Client) handleShutdown(response http.ResponseWriter, _ *http.Request) {
 	defer func() {
 		c.sigkil <- &update.Signal{Text: "shutdown gui triggered"}
@@ -384,7 +384,7 @@ func (c *Client) handleShutdown(response http.ResponseWriter, _ *http.Request) {
 //	@Tags			System
 //	@Produce		text/plain
 //	@Success		200	{string}	string	"OK"
-//	@Router			/reload [get]
+//	@Router			/reload [post]
 func (c *Client) handleReload(response http.ResponseWriter, _ *http.Request) {
 	c.reloadAppNow()
 	http.Error(response, "OK", http.StatusOK)
@@ -425,7 +425,7 @@ func (c *Client) handlePing(response http.ResponseWriter, _ *http.Request) {
 //	@Param			action	path		string	true	"Action to perform"	Enums(stop, start)
 //	@Success		200		{string}	string	"Service Checks Paused or Service Checks Resumed"
 //	@Failure		400		{string}	string	"invalid action"
-//	@Router			/services/{action} [get]
+//	@Router			/services/{action} [post]
 func (c *Client) handleServicesStopStart(response http.ResponseWriter, req *http.Request) {
 	user, _ := c.getUserName(req)
 
@@ -460,7 +460,7 @@ func (c *Client) handleServicesStopStart(response http.ResponseWriter, req *http
 //	@Param			service	path		string	true	"Service name to check"
 //	@Success		200		{string}	string	"Service Check Initiated"
 //	@Failure		400		{string}	string	"error running service check"
-//	@Router			/services/check/{service} [get]
+//	@Router			/services/check/{service} [post]
 func (c *Client) handleServicesCheck(response http.ResponseWriter, req *http.Request) {
 	svc := mux.Vars(req)["service"]
 	if err := c.Services.RunCheck(req.Context(), website.EventAPI, svc); err != nil {
@@ -562,7 +562,7 @@ func (c *Client) handleInstanceCheck(response http.ResponseWriter, request *http
 //	@Tags			Integrations
 //	@Produce		application/json
 //	@Success		200	{object}	checkapp.CheckAllOutput	"all check results"
-//	@Router			/checkAllInstances [get]
+//	@Router			/checkAllInstances [post]
 func (c *Client) handleCheckAll(response http.ResponseWriter, request *http.Request) {
 	input := &checkapp.CheckAllInput{
 		Sonarr:       c.Config.Sonarr,
@@ -724,7 +724,7 @@ func (c *Client) getBrowsedDir(dir string) (*BrowseDir, error) {
 //	@Success		200		{object}	BrowseDir	"directory contents where file was created"
 //	@Failure		406		{string}	string		"error reading directory"
 //	@Failure		500		{string}	string		"error creating file"
-//	@Router			/browse [get]
+//	@Router			/browse [post]
 func (c *Client) handleNewFile(response http.ResponseWriter, request *http.Request) {
 	filePath := mux.Vars(request)["file"]
 	logs.Log.Printf(mnd.GetID(request.Context()), "[user requested] Creating file: %s", filePath)
@@ -756,7 +756,7 @@ func (c *Client) handleNewFile(response http.ResponseWriter, request *http.Reque
 //	@Success		200	{object}	BrowseDir	"directory contents where file was created"
 //	@Failure		406	{string}	string		"error reading directory"
 //	@Failure		500	{string}	string		"error creating folder"
-//	@Router			/browse [get]
+//	@Router			/browse [post]
 func (c *Client) handleNewFolder(response http.ResponseWriter, request *http.Request) {
 	dirPath := mux.Vars(request)["dir"]
 	logs.Log.Printf(mnd.GetID(request.Context()), "[user requested] Creating folder: %s", dirPath)
@@ -1052,7 +1052,7 @@ func (c *Client) handleProcessList(response http.ResponseWriter, request *http.R
 //	@Failure		400		{string}	string	"invalid or unknown index"
 //	@Failure		406		{string}	string	"watcher already running"
 //	@Failure		500		{string}	string	"error starting watcher"
-//	@Router			/startFileWatch/{index} [get]
+//	@Router			/startFileWatch/{index} [post]
 func (c *Client) handleStartFileWatcher(response http.ResponseWriter, request *http.Request) {
 	idx, err := strconv.Atoi(mux.Vars(request)["index"])
 	if err != nil {
@@ -1090,7 +1090,7 @@ func (c *Client) handleStartFileWatcher(response http.ResponseWriter, request *h
 //	@Failure		400		{string}	string	"invalid or unknown index"
 //	@Failure		406		{string}	string	"watcher already stopped"
 //	@Failure		500		{string}	string	"error stopping watcher"
-//	@Router			/stopFileWatch/{index} [get]
+//	@Router			/stopFileWatch/{index} [post]
 func (c *Client) handleStopFileWatcher(response http.ResponseWriter, request *http.Request) {
 	idx, err := strconv.Atoi(mux.Vars(request)["index"])
 	if err != nil {

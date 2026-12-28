@@ -39,8 +39,8 @@ func (a *Actions) APIHandler(req *http.Request) (int, any) {
 //	@Param			content	path		string	false	"Optional content for the trigger"
 //	@Success		200		{string}	string	"trigger result"
 //	@Failure		400		{string}	string	"unknown trigger"
-//	@Router			/trigger/{trigger} [get]
-//	@Router			/trigger/{trigger}/{content} [get]
+//	@Router			/trigger/{trigger} [post]
+//	@Router			/trigger/{trigger}/{content} [post]
 func (a *Actions) Handler(response http.ResponseWriter, req *http.Request) {
 	code, data := a.handleTrigger(req, website.EventGUI)
 	http.Error(response, data, code)

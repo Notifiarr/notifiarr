@@ -13,7 +13,7 @@ vi.mock('../../api/profile.svelte', async () => {
   }
 })
 
-vi.mock('../../api/fetch', () => ({ getUi: vi.fn() }))
+vi.mock('../../api/fetch', () => ({ postUi: vi.fn() }))
 
 vi.mock('../../header/Reload.svelte', () => ({ reload: vi.fn() }))
 

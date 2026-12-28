@@ -1,4 +1,4 @@
-import { getUi } from '../../api/fetch'
+import { getUi, postUi } from '../../api/fetch'
 import { delay, success, warning } from '../../includes/util'
 import { get } from 'svelte/store'
 import { _ } from 'svelte-i18n'
@@ -45,7 +45,7 @@ class Mon {
     e?.preventDefault?.()
     if (this.checking[name]) return
     this.checking[name] = true
-    const resp = await getUi('services/check/' + name, false)
+    const resp = await postUi('services/check/' + name, null, false)
     if (!resp.ok) warning(get(_)('monitoring.recheckFailed'))
     else {
       success(get(_)('monitoring.checkInitiated'))
