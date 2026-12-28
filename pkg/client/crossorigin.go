@@ -14,7 +14,7 @@ func (c *Client) withCrossOriginGuard(next http.Handler) http.Handler {
 
 	return http.HandlerFunc(func(response http.ResponseWriter, request *http.Request) {
 		if err := guard.Check(request); err != nil {
-			mnd.Log.Errorf(mnd.GetID(request.Context()),
+			mnd.Log.ErrorfNoShare(mnd.GetID(request.Context()),
 				"Rejected cross-origin %s %s from %s: %v",
 				request.Method, request.URL.Path, request.Header.Get("Origin"), err)
 			http.Error(response, "cross-origin request rejected", http.StatusForbidden)

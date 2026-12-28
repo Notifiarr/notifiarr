@@ -3,21 +3,29 @@ package client //nolint:testpackage // route setup and the origin guard are unex
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 
 	"github.com/Notifiarr/notifiarr/pkg/apps"
 	"github.com/Notifiarr/notifiarr/pkg/configfile"
+	"github.com/Notifiarr/notifiarr/pkg/logs"
+	"github.com/Notifiarr/notifiarr/pkg/mnd"
 	"github.com/Notifiarr/notifiarr/pkg/triggers"
 	"github.com/gorilla/mux"
 )
+
+func TestMain(m *testing.M) {
+	mnd.Log = logs.Log
+	os.Exit(m.Run())
+}
 
 const testAPIKey = "abcdefghijklmnopqrstuvwxyz1234567890"
 
 func testGUIHandler(t *testing.T) http.Handler {
 	t.Helper()
 
-	client := newDefaults()
+	client := &Client{Config: configfile.NewConfig()}
 	client.Config.URLBase = "/"
 	client.Config.APIKey = testAPIKey
 	client.Config.UIPassword = "noauth"
@@ -99,7 +107,7 @@ func TestCrossOriginGuard(t *testing.T) {
 		t.Fatalf("GET without Origin: %d %s", bare.Code, bare.Body.String())
 	}
 
-	sameOriginPost := newDefaults().withCrossOriginGuard(http.HandlerFunc(
+	sameOriginPost := (&Client{}).withCrossOriginGuard(http.HandlerFunc(
 		func(response http.ResponseWriter, _ *http.Request) {
 			response.WriteHeader(http.StatusNoContent)
 		}))
@@ -116,7 +124,7 @@ func TestCrossOriginGuardAllowsHeaderlessPOST(t *testing.T) {
 	t.Parallel()
 
 	reached := false
-	handler := newDefaults().withCrossOriginGuard(http.HandlerFunc(func(response http.ResponseWriter, _ *http.Request) {
+	handler := (&Client{}).withCrossOriginGuard(http.HandlerFunc(func(response http.ResponseWriter, _ *http.Request) {
 		reached = true
 		response.WriteHeader(http.StatusNoContent)
 	}))
