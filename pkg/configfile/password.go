@@ -30,12 +30,13 @@ const (
 	authPassword = "!!cryptd!!"
 	authHeader   = "webauth"
 	authNone     = "noauth"
+	authDisabled = "disabled"
 )
 
 // setupPassword runs on startup to make sure the password is encrypted with a username.
 func (c *Config) setupPassword() error {
 	pass := c.UIPassword.Val()
-	if pass == "" || c.UIPassword.IsCrypted() || c.UIPassword.Webauth() {
+	if pass == "" || c.UIPassword.IsCrypted() || c.UIPassword.Webauth() || c.UIPassword.Disabled() {
 		return nil
 	}
 
@@ -132,6 +133,11 @@ func (p CryptPass) Header() string {
 // Noauth returns true if the password indicates skipping authentication.
 func (p CryptPass) Noauth() bool {
 	return p == authNone || strings.HasPrefix(p.Val(), authNone+":")
+}
+
+// Disabled returns true if the password indicates the Web UI is turned off.
+func (p CryptPass) Disabled() bool {
+	return p == authDisabled
 }
 
 // Val returns the string representation of the current password.

@@ -49,8 +49,8 @@ func (c *Client) httpHandlers() {
 		c.apps.Router.Handle(base, gzip(c.loginDelayHandler)).Methods("POST")
 	}
 
-	// If api key is set to "disabled", then the Web UI gets turned off.
-	if c.Config.UIPassword == "disabled" {
+	// If ui_password is set to "disabled", then the Web UI gets turned off.
+	if c.Config.UIPassword.Disabled() {
 		return
 	}
 
