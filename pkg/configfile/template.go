@@ -49,6 +49,7 @@ extra_keys = [{{range $s := .ExKeys}}'''{{$s}}''',{{end}}]{{end}}
 ## Your auth proxy must pass the x-webauth-user header if you set this to "webauth".
 ## You may also set a custom auth header by setting to "webauth:<header>" e.g. "webauth:remote-user"
 ## Disable auth by setting this to "noauth". Not recommended and requires "upstreams" being set.
+## Turn off the Web UI by setting this to "disabled".
 ## If you leave this unset the password will be set to the API key defined at the top of this file.
 ## Changing the password in the Web UI encrypts it, and that is recommended.
 ui_password = '''{{.UIPassword}}'''

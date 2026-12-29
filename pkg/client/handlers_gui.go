@@ -157,7 +157,7 @@ func (c *Client) loginHandler(response http.ResponseWriter, request *http.Reques
 	reqID := mnd.GetID(request.Context())
 
 	switch {
-	case c.Config.UIPassword == "disabled":
+	case c.Config.UIPassword.Disabled():
 		http.Error(response, "Web UI is disabled.", http.StatusForbidden)
 		return false
 	case loggedinUsername != "": // already logged in.
