@@ -31,10 +31,16 @@ const (
 	authHeader   = "webauth"
 	authNone     = "noauth"
 	authDisabled = "disabled"
+	// authDisabledMD5 is the md5 of authDisabled.
+	authDisabledMD5 = "075ae3d2fc31640504f814f60e5ef713"
 )
 
 // setupPassword runs on startup to make sure the password is encrypted with a username.
 func (c *Config) setupPassword() error {
+	if c.UIPassword.hashedDisabled() {
+		c.UIPassword = authDisabled
+	}
+
 	pass := c.UIPassword.Val()
 	if pass == "" || c.UIPassword.IsCrypted() || c.UIPassword.Webauth() || c.UIPassword.Disabled() {
 		return nil
@@ -138,6 +144,14 @@ func (p CryptPass) Noauth() bool {
 // Disabled returns true if the password indicates the Web UI is turned off.
 func (p CryptPass) Disabled() bool {
 	return p == authDisabled
+}
+
+// hashedDisabled returns true if this is "disabled" encrypted as the default user's password.
+// Versions 0.9.2 through 0.11.0 did that instead of turning the Web UI off, and could save it to the config file.
+// The web browser sends an md5 of the password, so either form may have been saved.
+func (p CryptPass) hashedDisabled() bool {
+	return p.IsCrypted() &&
+		(p.Valid(DefaultUsername, authDisabledMD5) || p.Valid(DefaultUsername, authDisabled))
 }
 
 // Val returns the string representation of the current password.

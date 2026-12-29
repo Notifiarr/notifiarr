@@ -42,6 +42,20 @@ func newConfigFileClient(t *testing.T, password string) *Client {
 	return client
 }
 
+// disabledMD5 is what the web browser sends, and the client saves, for the password "disabled".
+const disabledMD5 = "075ae3d2fc31640504f814f60e5ef713"
+
+func encrypted(t *testing.T, username, password string) string {
+	t.Helper()
+
+	var pass configfile.CryptPass
+	if err := pass.Set(username, password); err != nil {
+		t.Fatalf("encrypting password: %v", err)
+	}
+
+	return pass.Val()
+}
+
 func postForm(t *testing.T, target string, form url.Values) *http.Request {
 	t.Helper()
 
@@ -78,6 +92,9 @@ func TestDisabledPasswordTurnsOffWebUI(t *testing.T) {
 	for _, test := range []struct{ name, file, env string }{
 		{name: "config file", file: "disabled"},
 		{name: "environment variable", file: "some-password", env: "disabled"},
+		// Older versions encrypted "disabled" and could save the result to the config file.
+		{name: "encrypted", file: encrypted(t, configfile.DefaultUsername, "disabled")},
+		{name: "encrypted md5", file: encrypted(t, configfile.DefaultUsername, disabledMD5)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			if test.env != "" {
@@ -95,19 +112,29 @@ func TestDisabledPasswordTurnsOffWebUI(t *testing.T) {
 }
 
 //nolint:paralleltest // sets the frontend's global URL base.
-func TestDisabledAsUserPasswordKeepsWebUI(t *testing.T) {
-	client := newConfigFileClient(t, "alice:disabled")
-	loadTestConfig(t, client)
+func TestOtherPasswordsKeepWebUI(t *testing.T) {
+	const other = "some-password"
 
-	if !client.Config.UIPassword.Valid("alice", "disabled") {
-		t.Error("alice:disabled must remain a valid login")
-	}
+	for _, test := range []struct{ name, file, user, pass string }{
+		{name: "alice", file: "alice:disabled", user: "alice", pass: "disabled"},
+		{name: "alice encrypted md5", file: encrypted(t, "alice", disabledMD5), user: "alice", pass: disabledMD5},
+		{name: "admin encrypted", file: encrypted(t, "admin", other), user: "admin", pass: other},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			client := newConfigFileClient(t, test.file)
+			loadTestConfig(t, client)
 
-	// The route exists, so a request without a session is redirected to the login page.
-	rec := httptest.NewRecorder()
-	client.mux.ServeHTTP(rec, postForm(t, "/ui/reload", nil))
+			if !client.Config.UIPassword.Valid(test.user, test.pass) {
+				t.Errorf("%s must remain a valid login", test.user)
+			}
 
-	if rec.Code != http.StatusFound {
-		t.Errorf("POST /ui/reload: got %d, want %d", rec.Code, http.StatusFound)
+			// The route exists, so a request without a session is redirected to the login page.
+			rec := httptest.NewRecorder()
+			client.mux.ServeHTTP(rec, postForm(t, "/ui/reload", nil))
+
+			if rec.Code != http.StatusFound {
+				t.Errorf("POST /ui/reload: got %d, want %d", rec.Code, http.StatusFound)
+			}
+		})
 	}
 }
