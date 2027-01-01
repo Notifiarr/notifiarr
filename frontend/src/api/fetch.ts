@@ -18,6 +18,7 @@ export type BackendResponse = { ok: boolean; body: any }
  * Get a UI resource.
  * @param uri The URI of the resource to get.
  * @param json Whether to parse the response as JSON.
+ * @param timeout Request timeout in milliseconds.
  * @returns A promise that resolves to the response body as either text or JSON.
  */
 export async function getUi(
@@ -25,7 +26,7 @@ export async function getUi(
   json: boolean = true,
   timeout: number = 5000,
 ): Promise<BackendResponse> {
-  return await request('ui/' + uri, 'GET', null, json)
+  return await request('ui/' + uri, 'GET', null, json, timeout)
 }
 
 /**

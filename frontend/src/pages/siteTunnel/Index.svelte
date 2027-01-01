@@ -27,7 +27,7 @@
     e?.preventDefault()
     pinging = true
     pingError = ''
-    const resp = await getUi('tunnel/ping', true)
+    const resp = await getUi('tunnel/ping', true, 8000)
     if (!resp.ok) {
       warning('Ping Error: ' + resp.body)
       pingError = resp.body
